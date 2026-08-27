@@ -1,11 +1,9 @@
 import { Restaurant } from "@/types";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { CircleChevronDown, CircleChevronUp, Clock, Dot, MapPin, MapPinned, Truck } from "lucide-react";
-import { useAppSelector } from "@/statemgmt/hooks";
 import { useGetcodingStaticMap } from "@/api/GeocodingApi";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
 import { Collapsible, CollapsibleContent } from "./ui/collapsible";
 import { AccordionAnimation } from "@/animotion/AnimatedPage";
 import { Skeleton } from "./ui/skeleton";
@@ -15,9 +13,8 @@ type Props = {
 }
 
 const RestaurantInfo = ({restaurant}: Props) => {
-    const navigate = useNavigate();
     const [isMoreInfoOpen, setIsMoreInfoOpen] = useState<boolean>(false);
-    const profileState = useAppSelector((x) => x.profile);
+    const toggleMoreInfo = () => setIsMoreInfoOpen((prev) => !prev);
 
     const address = restaurant.address[0];
     const latitude = address ? address.lat.toFixed(4) : "";
@@ -25,26 +22,18 @@ const RestaurantInfo = ({restaurant}: Props) => {
     const showinMap = address ? `https://www.google.com/maps?q=${address.lat},${address.lon}` : "";
     const { data: staticMap, isLoading } = useGetcodingStaticMap(longitude, latitude);
 
-    useEffect(() => {
-        if(profileState.full_value === ''){
-            navigate({ pathname: `/` });
-        }
-    },[]);
-
     if(isLoading){
         return (
-           <>
-           <Card className="border-1">
+            <Card className="border-1">
                 <CardHeader>
                     <CardTitle>
-                        <Skeleton className="h-[30px] w-[300px]"></Skeleton>
+                        <Skeleton className="h-[30px] w-[300px]" />
                     </CardTitle>
                     <CardContent>
-                        <Skeleton className="h-[50px] w-full"></Skeleton>
+                        <Skeleton className="h-[50px] w-full" />
                     </CardContent>
                 </CardHeader>
-           </Card>
-           </>
+            </Card>
         )
     }
 
@@ -54,18 +43,10 @@ const RestaurantInfo = ({restaurant}: Props) => {
                 <CardTitle className='text-3xl font-bold tracking-tight'>
                     <div className="flex flex-row gap-2 items-center">
                         {restaurant.restaurantName}
-                        {(staticMap) === "" ? (
-                            null
-                        ): isMoreInfoOpen ? (
-                            <CircleChevronUp 
-                                className="text-green-400 cursor-pointer hover:text-green-500" 
-                                onClick={() => {setIsMoreInfoOpen(!isMoreInfoOpen)}}
-                                />
-                        ) : (
-                            <CircleChevronDown 
-                                className="text-green-400 cursor-pointer hover:text-green-500" 
-                                onClick={() => {setIsMoreInfoOpen(!isMoreInfoOpen)}}
-                                />
+                        {address && (
+                            isMoreInfoOpen
+                                ? <CircleChevronUp className="text-green-400 cursor-pointer hover:text-green-500" onClick={toggleMoreInfo} />
+                                : <CircleChevronDown className="text-green-400 cursor-pointer hover:text-green-500" onClick={toggleMoreInfo} />
                         )}
                         
                     </div>
@@ -83,10 +64,8 @@ const RestaurantInfo = ({restaurant}: Props) => {
                                     <div className="flex flex-col">
                                         <span className="text-xs">Address</span>
                                         <span className="md:text-xl">
-                                            {`${
-                                                restaurant.address[0] !== undefined ?
-                                                restaurant.address[0].display_name : ""
-                                            }`}</span> 
+                                            {address ? address.display_name : ""}
+                                        </span>
                                     </div>
                                     <div className="flex flex-row gap-1 items-center py-2">
                                         <MapPinned size={15} />
@@ -98,9 +77,7 @@ const RestaurantInfo = ({restaurant}: Props) => {
                                         </a> 
                                     </div>
                                     <div className="flex flex-col w-full items-center">
-                                        {isLoading ? (
-                                            <Skeleton className="h-[200px] w-full rounded-md" />
-                                        ) : staticMap ? (
+                                        {staticMap && (
                                             <motion.img
                                                 src={staticMap}
                                                 className="rounded-md shadow-md"
@@ -108,7 +85,7 @@ const RestaurantInfo = ({restaurant}: Props) => {
                                                 animate={{ opacity: 1, scale: 1 }}
                                                 transition={{ duration: 0.4, ease: "easeOut" }}
                                             />
-                                        ) : null}
+                                        )}
                                     </div>
                                 </div>
                             </AccordionAnimation>

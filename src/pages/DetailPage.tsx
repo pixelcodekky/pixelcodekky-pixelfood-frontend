@@ -6,6 +6,7 @@ import RestaurantInfo from "@/components/RestaurantInfo";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Card, CardFooter } from "@/components/ui/card";
 import { useEffect, useState } from "react";
+import { useAppSelector } from "@/statemgmt/hooks";
 import { useNavigate, useParams } from "react-router-dom";
 import { MenuItem as MenuItemType } from '../types';
 import CheckoutButton from "@/components/CheckoutButton";
@@ -24,9 +25,16 @@ export type CartItem = {
 
 const DetailPage = () => {
     const navigate = useNavigate();
+    const profileState = useAppSelector((x) => x.profile);
 
     const {restaurantId} = useParams();
     const {restaurant, isLoading: isRestaurantLoading} = useGetRestaurant(restaurantId);
+
+    useEffect(() => {
+        if (profileState.full_value === '') {
+            navigate({ pathname: `/` });
+        }
+    }, [profileState.full_value, navigate]);
     const { createCheckoutSession, isLoading: isCheckoutLoading } = useCreateCheckoutSession();
 
     const [cartItems, setCardItems] = useState<CartItem[]>(() => {
@@ -38,27 +46,23 @@ const DetailPage = () => {
         sessionStorage.setItem(`cartItems-${restaurantId}`, JSON.stringify(cartItems));
     }, [cartItems, restaurantId]);
 
-    const gstvalue = import.meta.env.VITE_GST_PERCENT;
+    const gstvalue = parseFloat(import.meta.env.VITE_GST_PERCENT);
     
     const addToCart = (menuItem: MenuItemType, isAdd: boolean) => {
         setCardItems((prev) => {
-            const existingCartItem = prev.find((cartItem) => cartItem._id == menuItem._id);
+            const existingCartItem = prev.find((cartItem) => cartItem._id === menuItem._id);
             let updatedCartItem;
 
             if(existingCartItem){
                 if(isAdd){
-                    updatedCartItem = prev.map((cartItem)=> cartItem._id == menuItem._id ? {...cartItem, quantity: cartItem.quantity + 1} : cartItem);
-                }else if(!isAdd){
-                    const updatedQty = cartItems.find((x) => x._id === menuItem._id)?.quantity ?? 0;
+                    updatedCartItem = prev.map((cartItem)=> cartItem._id === menuItem._id ? {...cartItem, quantity: cartItem.quantity + 1} : cartItem);
+                }else{
+                    const updatedQty = prev.find((x) => x._id === menuItem._id)?.quantity ?? 0;
                     if((updatedQty - 1) <= 0){
-                        //remove from cart list
                         updatedCartItem = prev.filter((item) => item._id !== menuItem._id);
                     }else{
-                        updatedCartItem = prev.map((cartItem)=> cartItem._id == menuItem._id ? {...cartItem, quantity: cartItem.quantity - 1} : cartItem);
+                        updatedCartItem = prev.map((cartItem)=> cartItem._id === menuItem._id ? {...cartItem, quantity: cartItem.quantity - 1} : cartItem);
                     }
-                    
-                }else{
-                    updatedCartItem = prev;
                 }
             }else{
                 updatedCartItem = [
@@ -76,13 +80,7 @@ const DetailPage = () => {
     }
 
     const removeFromCart = (cartItem: CartItem) => {
-        setCardItems((prev) => {
-            const updatedCartItems = prev.filter((item) => cartItem._id !== item._id);
-            
-            sessionStorage.setItem(`cartItems-${restaurantId}`,JSON.stringify(updatedCartItems));
-
-            return updatedCartItems;
-        });
+        setCardItems((prev) => prev.filter((item) => cartItem._id !== item._id));
     }
 
     const onCheckout = async (checkoutFormData: CheckoutAddressFormData) => {
@@ -138,10 +136,8 @@ const DetailPage = () => {
     }
 
     const getTotalCostWithGST = () => {
-        const gettotal = parseFloat(getTotalCost());
-        const getgst = getGSTcost();
-        const total = parseFloat(gettotal.toString()) + parseFloat(getgst);
-        return parseFloat(total.toString()).toFixed(2);
+        const total = parseFloat(getTotalCost()) + parseFloat(getGSTcost());
+        return total.toFixed(2);
     }
     
     const getGSTcost = () => {
@@ -173,71 +169,63 @@ const DetailPage = () => {
     }
 
     return (
-        <>
-            {isRestaurantLoading && !restaurant ? (
-                null
-            ): (
-                <div className="flex flex-col relative gap-4">
-                    <AspectRatio ratio={16/4}>
-                        <img src={restaurant.imageUrl} className="rounded-md object-cover h-full w-full" />
-                    </AspectRatio>
-                    <div className="flex flex-col gap-1">
-                        <div className="flex justify-normal">
-                            <Button variant='link' className="text-green-500 gap-2" onClick={handleRedirectPrevPage}>
-                                <CircleArrowLeft  />
-                                Restaurants List
-                            </Button>
-                        </div>
-                    </div>
-                    <RestaurantInfo restaurant={restaurant} />
-                    <div className="grid lg:grid-cols-[4fr_2fr] sm:grid-col relative gap-5 md:px-3">
-                        <div className="flex flex-col gap-4">
-                            <span className="text-2xl font-bold tracking-tight">Menu</span>
-                            <ul className="grid md:grid-cols-2 gap-4"> 
-                                {restaurant.menuItems.map((item) => (
-                                    <li key={item._id}>
-                                        <MenuItem menuItem={item}
-                                            addquantity={() => addToCart(item, true)}
-                                            minusquantity={() => addToCart(item, false)}
-                                            currentQty={cartItems.find((x) => x._id === item._id)?.quantity ?? 0}
-                                        />
-                                    </li>
-                                    
-                                ))}
-                            </ul>
-                        </div>
-                        <div className="hidden lg:block">
-                            {renderOrderSummary("")}
-                        </div>
-                    </div>
-                    <div className="lg:hidden fixed inset-x-0 bottom-0 w-full h-auto bg-white p-2">
-                        <Dialog>
-                            <DialogTrigger asChild>
-                            <Button className="w-full h-15 bg-green-700 hover:bg-green-600 justify-between shadow-md">
-                                <div className="relative">
-                                    <span className="absolute w-5 h-5 bottom-6 left-8 bg-white text-green-400 border-black rounded-full font-sm">
-                                        {cartItems.reduce((total, item) => total + item.quantity, 0)}
-                                    </span>
-                                    <ShoppingBasket size={40} />
-                                </div>
-                                <span className="text-xl">View Order</span>
-                                <div className="flex flex-col">
-                                    <span className="font-bold text-xl">
-                                        S$ {getTotalCostWithGST()}
-                                    </span>
-                                    <small className="text-xs">Delivery & GST inclusive</small>
-                                </div>
-                                
-                            </Button>
-                            </DialogTrigger>
-                            <DialogContent className="max-w-[625px] md:min-w-[700px] bg-gray-50">
-                                {renderOrderSummary("mt-5")}
-                            </DialogContent>
-                        </Dialog>
-                    </div>
+        <div className="flex flex-col relative gap-4">
+            <AspectRatio ratio={16/4}>
+                <img src={restaurant.imageUrl} className="rounded-md object-cover h-full w-full" />
+            </AspectRatio>
+            <div className="flex flex-col gap-1">
+                <div className="flex justify-normal">
+                    <Button variant='link' className="text-green-500 gap-2" onClick={handleRedirectPrevPage}>
+                        <CircleArrowLeft  />
+                        Restaurants List
+                    </Button>
                 </div>
-            )}
-        </>
+            </div>
+            <RestaurantInfo restaurant={restaurant} />
+            <div className="grid lg:grid-cols-[4fr_2fr] sm:grid-col relative gap-5 md:px-3">
+                <div className="flex flex-col gap-4">
+                    <span className="text-2xl font-bold tracking-tight">Menu</span>
+                    <ul className="grid md:grid-cols-2 gap-4">
+                        {restaurant.menuItems.map((item) => (
+                            <li key={item._id}>
+                                <MenuItem menuItem={item}
+                                    addquantity={() => addToCart(item, true)}
+                                    minusquantity={() => addToCart(item, false)}
+                                    currentQty={cartItems.find((x) => x._id === item._id)?.quantity ?? 0}
+                                />
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+                <div className="hidden lg:block">
+                    {renderOrderSummary("")}
+                </div>
+            </div>
+            <div className="lg:hidden fixed inset-x-0 bottom-0 w-full h-auto bg-white p-2">
+                <Dialog>
+                    <DialogTrigger asChild>
+                        <Button className="w-full h-15 bg-green-700 hover:bg-green-600 justify-between shadow-md">
+                            <div className="relative">
+                                <span className="absolute w-5 h-5 bottom-6 left-8 bg-white text-green-400 border-black rounded-full font-sm">
+                                    {cartItems.reduce((total, item) => total + item.quantity, 0)}
+                                </span>
+                                <ShoppingBasket size={40} />
+                            </div>
+                            <span className="text-xl">View Order</span>
+                            <div className="flex flex-col">
+                                <span className="font-bold text-xl">
+                                    S$ {getTotalCostWithGST()}
+                                </span>
+                                <small className="text-xs">Delivery & GST inclusive</small>
+                            </div>
+                        </Button>
+                    </DialogTrigger>
+                    <DialogContent className="max-w-[625px] md:min-w-[700px] bg-gray-50">
+                        {renderOrderSummary("mt-5")}
+                    </DialogContent>
+                </Dialog>
+            </div>
+        </div>
     )
 }
 

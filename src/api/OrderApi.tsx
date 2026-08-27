@@ -42,11 +42,11 @@ export const useGetMyOrders = () => {
         return res.json();
     }
 
-    const { data: orders, isLoading } = useQuery('fetchMyOrders', getMyOrdersRequest, {
+    const { data: orders, isLoading, isError } = useQuery('fetchMyOrders', getMyOrdersRequest, {
         refetchInterval: 5000,
     });
 
-    return { orders, isLoading };
+    return { orders, isLoading, isError };
 }
 
 export const useCreateCheckoutSession = () => {
