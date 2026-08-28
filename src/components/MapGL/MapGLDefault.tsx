@@ -22,7 +22,7 @@ const TOKEN = import.meta.env.VITE_MAPBOX_API_KEY;
 const EMPTY_RESTAURANT: Restaurant = {
     _id: '', user: '', restaurantName: '', city: '', country: '',
     deliveryPrice: 0, estimatedDeliveryTime: 0, cuisines: [], menuItems: [], imageUrl: '',
-    address: [{ display_name: '', name: '', lat: 0, lon: 0, city: '', country: '', country_code: '', postcode: '' }]
+    address: { display_name: '', name: '', lat: 0, lon: 0, city: '', country: '', country_code: '', postcode: '' }
 };
 
 interface PopupState {
@@ -78,7 +78,7 @@ export const MapGLDefault = () => {
 
     const RenderPopup = useMemo(() => {
       if (!popupInfo.isOpen) return null;
-      const popupAddress: RestaurantAddress = popupInfo.data?.address[0] as RestaurantAddress;
+      const popupAddress: RestaurantAddress = popupInfo.data?.address as RestaurantAddress;
       return (
         <Popup
           latitude={popupAddress.lat}
@@ -107,7 +107,7 @@ export const MapGLDefault = () => {
 
     const RenderMarker = useMemo(() => {
       return results?.data.map((d, i) => {
-          const address: RestaurantAddress = d.address[0];
+          const address: RestaurantAddress = d.address;
           if (!address) return null;
           return (
             <Marker

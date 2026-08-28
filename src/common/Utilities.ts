@@ -82,8 +82,8 @@ export const calculateDistanceHelper = (profile: SearchResultType, restaurants?:
         let pointA: [number, number] = [profile.lng, profile.lat];
         for(let restaurant of restaurants.data){
             let tmpRestaurant = {...restaurant}
-            if(tmpRestaurant.address[0] !== undefined){
-                let pointB: [number, number] = [tmpRestaurant.address[0].lon, tmpRestaurant.address[0].lat ]
+            if(tmpRestaurant.address !== undefined){
+                let pointB: [number, number] = [tmpRestaurant.address.lon, tmpRestaurant.address.lat ]
                 let distance = haversineDistance(pointA, pointB);
                 
                 tmpRestaurant.distance = distance;
