@@ -19,8 +19,8 @@ const mapViewSlice = createSlice({
         setViewport: (state, action:PayloadAction<ViewMapState>) => {
             state.viewState = action.payload.viewState;
         },
-        setMapStyle: (state, action:PayloadAction<ViewMapState>) => {
-            state.mapStyle = action.payload.mapStyle;
+        setMapStyle: (state, action: PayloadAction<string>) => {
+            state.mapStyle = action.payload;
         }
     },
 });

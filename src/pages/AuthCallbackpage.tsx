@@ -8,18 +8,18 @@ export const AuthCallbackpage = () => {
     const navigate = useNavigate();
     const location = useLocation();
     const queryParams = new URLSearchParams(location.search);
-    const returnTo = queryParams.get('returnTo');
+    const returnTo = decodeURIComponent(queryParams.get('returnTo') || '/');
     const { user } = useAuth0();
     const { createUser } = useCreateMyUser();
 
     const hasCreatedUser = useRef(false);
     useEffect(() => {
-        if(user?.sub && user?.email && !hasCreatedUser.current){
-            createUser({auth0Id: user.sub, email: user.email});
+        if (user?.sub && user?.email && !hasCreatedUser.current) {
+            createUser({ auth0Id: user.sub, email: user.email });
             hasCreatedUser.current = true;
         }
-          navigate(`/${returnTo}`);
-    }, [createUser, navigate, user]);
+        navigate(returnTo || '/');
+    }, [createUser, navigate, user, returnTo]);
 
   return <>Loading...</>
 }

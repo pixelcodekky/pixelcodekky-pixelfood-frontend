@@ -15,6 +15,7 @@ import { useAppSelector } from '@/statemgmt/hooks';
 import { useSearchRestaurants } from '@/api/RestaurantApi';
 import SearchResultCard from '../SearchResultCard';
 import CurrentPin from '../MapResource/CurrentPin';
+import Pin from '../MapResource/Pin';
 
 const TOKEN = import.meta.env.VITE_MAPBOX_API_KEY;
 
@@ -120,38 +121,46 @@ export const MapGLDefault = () => {
                   setPopupInfo({ isOpen: true, data: d });
                   mapRef.current?.flyTo({ center: [address.lon, address.lat] });
               }}
-            />
+            >
+              <Pin size={28} />
+            </Marker>
           );
       });
     }, [results]);
 
+    const restaurantCount = results?.data.length ?? 0;
+
     return (
-    <>
-        {isLoading && <div>Loading...</div>}
+        <div className="relative">
+            {!isLoading && results && (
+                <div className="absolute top-4 right-4 z-10 bg-white rounded-full px-3 py-1 shadow-md text-sm font-semibold text-green-700 pointer-events-none">
+                    {restaurantCount} restaurant{restaurantCount !== 1 ? 's' : ''} nearby
+                </div>
+            )}
 
-        <Map
-          initialViewState={mapState.viewState}
-          ref={mapRef}
-          style={{ width: '100%', height: '43rem', position: 'relative', zIndex: 0 }}
-          reuseMaps={true}
-          mapStyle={mapState.mapStyle}
-          mapboxAccessToken={TOKEN}
-          onMoveEnd={onMoveEnd}
-          testMode={true}
-        >
-          <NavigationControl position='top-right' showCompass={false} />
-          <GeolocateControl
-            position='top-right'
-            showAccuracyCircle={false}
-            showUserLocation={true}
-            showUserHeading={true}
-          />
+            <Map
+              initialViewState={mapState.viewState}
+              ref={mapRef}
+              style={{ width: '100%', height: '43rem', position: 'relative', zIndex: 0 }}
+              reuseMaps={true}
+              mapStyle={mapState.mapStyle}
+              mapboxAccessToken={TOKEN}
+              onMoveEnd={onMoveEnd}
+              testMode={true}
+            >
+              <NavigationControl position='bottom-right' showCompass={false} />
+              <GeolocateControl
+                position='bottom-right'
+                showAccuracyCircle={false}
+                showUserLocation={true}
+                showUserHeading={true}
+              />
 
-          {!isLoading && RenderMarker}
-          {popupInfo.isOpen && RenderPopup}
-          {RenderCurrentLocation}
-        </Map>
-    </>
+              {!isLoading && RenderMarker}
+              {popupInfo.isOpen && RenderPopup}
+              {RenderCurrentLocation}
+            </Map>
+        </div>
     );
 }
 

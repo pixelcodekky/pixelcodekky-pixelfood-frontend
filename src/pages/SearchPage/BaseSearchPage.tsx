@@ -1,7 +1,7 @@
 import { useGeocodingReverse } from '@/api/GeocodingApi';
 import { useAppSelector } from '@/statemgmt/hooks';
 import { setProfile } from '@/statemgmt/profile/ProfileReducer';
-import React, { useEffect } from 'react'
+import { useEffect } from 'react'
 import { useDispatch } from 'react-redux';
 import { useParams } from 'react-router-dom';
 
@@ -18,31 +18,21 @@ const BaseSearchPage = ({children}: Props) => {
     const dispatch = useDispatch();
     const profileState = useAppSelector((x) => x.profile);
     const { lng, lat } = useParams<SearchParams>();
-    const { data, isLoading: _ } = useGeocodingReverse(lng || "", lat || "");
+    const { data } = useGeocodingReverse(lng || "", lat || "");
     
     useEffect(() => {
-        const load = async () => {
-          if((lng !== undefined || lng !== "") && (lat !== undefined || lat !== "")){
-            let profile = data.payload; //await getMapGeocodingReverse(lng ?? "", lat ?? "");
-            
-            if(profile !== undefined){
-              let searchResult = {
-                  value: profile[0].properties.name,
-                  key: profile[0].properties.mapbox_id,
-                  full_value: profile[0].properties.full_address,
-                  lat: profile[0].properties.coordinates.latitude,
-                  lng: profile[0].properties.coordinates.longitude
-              };
-              dispatch(setProfile(searchResult));
-            }
+        if (profileState.lat !== 0 || profileState.lng !== 0) return;
+        if (!data?.payload?.length) return;
 
-          }
-        }
-        if(profileState.lat === 0 && profileState.lat === 0){
-          load();
-        } 
-        
-    }, [])
+        const profile = data.payload[0];
+        dispatch(setProfile({
+            value: profile.properties.name,
+            key: profile.properties.mapbox_id,
+            full_value: profile.properties.full_address,
+            lat: profile.properties.coordinates.latitude,
+            lng: profile.properties.coordinates.longitude,
+        }));
+    }, [data, profileState.lat, profileState.lng, dispatch])
 
     return (
         <div>

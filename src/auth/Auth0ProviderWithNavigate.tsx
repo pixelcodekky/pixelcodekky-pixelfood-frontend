@@ -6,38 +6,36 @@ type Props = {
     children: React.ReactNode;
 }
 
-const Auth0ProviderWithNavigate = ({children}: Props) => {
-    
+const Auth0ProviderWithNavigate = ({ children }: Props) => {
     const navigate = useNavigate();
-    //const { getAccessTokenSilently } = useAuth0();
     const domain = import.meta.env.VITE_AUTH0_DOMAIN;
     const clientId = import.meta.env.VITE_AUTH0_CLIENT_ID;
     const redirectUri = import.meta.env.VITE_AUTH0_CALLBACK_URL;
     const audience = import.meta.env.VITE_AUTH0_AUDIENCE;
 
-    if(!domain || !clientId || !redirectUri || !audience){
-        throw new Error('unable to initialize auth0');
+    if (!domain || !clientId || !redirectUri || !audience) {
+        throw new Error('Unable to initialize Auth0: missing environment variables.');
     }
 
-    const onRedirectcallback = async (appState?: AppState) => {
-        //navigate(appState?.returnTo || '/auth_callback');
-        navigate(`/auth_callback?returnto=${appState?.returnTo}`);
+    const onRedirectCallback = (appState?: AppState) => {
+        navigate(`/auth_callback?returnTo=${encodeURIComponent(appState?.returnTo || '/')}`);
     }
 
-    return(
-        <Auth0Provider 
-            domain={domain} 
-            clientId={clientId} 
+    return (
+        <Auth0Provider
+            domain={domain}
+            clientId={clientId}
             authorizationParams={{
                 redirect_uri: redirectUri,
-                audience: audience
+                audience: audience,
+                scope: 'openid profile email',
             }}
-            onRedirectCallback={onRedirectcallback}
-            >
-                {children}
-            </Auth0Provider>
+            cacheLocation="localstorage"
+            onRedirectCallback={onRedirectCallback}
+        >
+            {children}
+        </Auth0Provider>
     )
-
 }
 
 export default Auth0ProviderWithNavigate

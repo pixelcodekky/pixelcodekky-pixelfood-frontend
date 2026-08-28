@@ -18,11 +18,10 @@ export const MapFilter = ({children}: Props) => {
     const [searchState, setSearchState] = useState<SearchState>(searchStateSelector);
     const [isExpanded, setIsExpanded] = useState<boolean>(false);
 
-    const setSelectedCuisines = async (_selectedCuisines: string[]) => {
-        let newState = {...searchState}; //copy object to new one;
-        newState.selectedCuisines = _selectedCuisines;
-        await dispatch(dataSelectedCuisines(newState));
-        await setSearchState({ ...newState});
+    const setSelectedCuisines = (_selectedCuisines: string[]) => {
+        const newState = { ...searchState, selectedCuisines: _selectedCuisines };
+        dispatch(dataSelectedCuisines(newState));
+        setSearchState(newState);
     }
 
     return (

@@ -1,6 +1,5 @@
 import { ShowonMap } from "@/types";
 import { createSlice } from "@reduxjs/toolkit";
-import { RootState } from "../store";
 
 const initShowonMap: ShowonMap = {
     current: false,
@@ -18,5 +17,4 @@ const showOnMapSlice = createSlice({
 });
 
 export default showOnMapSlice.reducer;
-export const ShowOnMapSelector = (state: RootState) => state.showOnMap;
 export const {setShowonMap} = showOnMapSlice.actions;

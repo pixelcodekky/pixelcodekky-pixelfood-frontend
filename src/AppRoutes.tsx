@@ -7,7 +7,7 @@ import { ProtectedRoute } from "./auth/ProtectedRoute";
 import { ManageRestaurantPage } from "./pages/ManageRestaurantPage";
 import { SearchPage } from "./pages/SearchPage/SearchPage";
 import SearchPageLayout from "./pages/SearchPage/layout";
-
+import { MapPage } from "./pages/MapPage";
 import DetailPage from "./pages/DetailPage";
 import OrderStatusPage from "./pages/OrderStatusPage";
 import { AnimatedPage } from "./animotion/AnimatedPage";
@@ -23,16 +23,28 @@ const AppRoutes = () => {
         <Routes key={location.pathname} location={location}>
             <Route path="/" element={<Layout showHero><HomePage/></Layout>} />
             <Route path='/auth_callback/:returnTo?' element={<AuthCallbackpage/>} />
-            <Route path='/search/:lng/:lat' 
+            <Route path='/search/:lng/:lat'
                 element={
-                    <SearchPageLayout 
-                    showHero={false}>
+                    <SearchPageLayout showHero={false}>
                         <AnimatedPage>
                             <BaseSearchPage>
                                 <SearchPage />
                             </BaseSearchPage>
                         </AnimatedPage>
-                    </SearchPageLayout> } />
+                    </SearchPageLayout>
+                }
+            />
+            <Route path='/search/:lng/:lat/map'
+                element={
+                    <SearchPageLayout showHero={false}>
+                        <AnimatedPage>
+                            <BaseSearchPage>
+                                <MapPage />
+                            </BaseSearchPage>
+                        </AnimatedPage>
+                    </SearchPageLayout>
+                }
+            />
             <Route path='/detail/:restaurantId' element={<Layout showHero={false}><DetailPage /></Layout> } />
             <Route element={
                 <ProtectedRoute />
