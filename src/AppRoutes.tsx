@@ -10,6 +10,7 @@ import SearchPageLayout from "./pages/SearchPage/layout";
 import { MapPage } from "./pages/MapPage";
 import DetailPage from "./pages/DetailPage";
 import OrderStatusPage from "./pages/OrderStatusPage";
+import OrderTrackingPage from "./pages/Orders/OrderTrackingPage";
 import { AnimatedPage } from "./animotion/AnimatedPage";
 import BaseSearchPage from "./pages/SearchPage/BaseSearchPage";
 import OrderPageLayout from "./pages/Orders/OrderPageLayout";
@@ -49,12 +50,22 @@ const AppRoutes = () => {
             <Route element={
                 <ProtectedRoute />
             }>
-                <Route 
-                    path="/order_status" 
-                    element={ 
+                <Route
+                    path="/order_status"
+                    element={
                         <OrderPageLayout showHero={false}>
                             <OrderStatusPage />
-                        </OrderPageLayout> } />
+                        </OrderPageLayout>
+                    }
+                />
+                <Route
+                    path="/order/:orderId/track"
+                    element={
+                        <OrderPageLayout showHero={false}>
+                            <OrderTrackingPage />
+                        </OrderPageLayout>
+                    }
+                />
                 <Route 
                     path="/user_profile" 
                     element={ <Layout showHero={false}>
