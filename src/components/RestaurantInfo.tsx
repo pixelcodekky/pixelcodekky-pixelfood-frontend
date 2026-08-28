@@ -16,7 +16,7 @@ const RestaurantInfo = ({restaurant}: Props) => {
     const [isMoreInfoOpen, setIsMoreInfoOpen] = useState<boolean>(false);
     const toggleMoreInfo = () => setIsMoreInfoOpen((prev) => !prev);
 
-    const address = restaurant.address[0];
+    const address = restaurant.address;
     const latitude = address ? address.lat.toFixed(4) : "";
     const longitude = address ? address.lon.toFixed(4) : "";
     const showinMap = address ? `https://www.google.com/maps?q=${address.lat},${address.lon}` : "";
