@@ -6,14 +6,15 @@ import RestaurantInfo from "@/components/RestaurantInfo";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Card, CardFooter } from "@/components/ui/card";
 import { useEffect, useState } from "react";
-import { useAppSelector } from "@/statemgmt/hooks";
+import { useAppSelector, useAppDispatch } from "@/statemgmt/hooks";
+import { updateCart, clearCart } from "@/statemgmt/cart/CartSlice";
 import { useNavigate, useParams } from "react-router-dom";
 import { MenuItem as MenuItemType } from '../types';
 import CheckoutButton from "@/components/CheckoutButton";
 import { useCreateCheckoutSession } from "@/api/OrderApi";
 import { Button } from "@/components/ui/button";
 import { CircleArrowLeft, ShoppingBasket } from "lucide-react";
-import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTrigger, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { CheckoutAddressFormData } from "@/common/FormSchemas";
 
 export type CartItem = {
@@ -25,7 +26,9 @@ export type CartItem = {
 
 const DetailPage = () => {
     const navigate = useNavigate();
+    const dispatch = useAppDispatch();
     const profileState = useAppSelector((x) => x.profile);
+    const cartState = useAppSelector((x) => x.cart);
 
     const {restaurantId} = useParams();
     const {restaurant, isLoading: isRestaurantLoading} = useGetRestaurant(restaurantId);
@@ -37,6 +40,10 @@ const DetailPage = () => {
     }, [profileState.full_value, navigate]);
     const { createCheckoutSession, isLoading: isCheckoutLoading } = useCreateCheckoutSession();
 
+    const [showCartWarning, setShowCartWarning] = useState(
+        () => !!(cartState.restaurantId && cartState.restaurantId !== restaurantId && cartState.totalItems > 0)
+    );
+
     const [cartItems, setCardItems] = useState<CartItem[]>(() => {
         const storedCartItems = sessionStorage.getItem(`cartItems-${restaurantId}`);
         return storedCartItems ? JSON.parse(storedCartItems) : []
@@ -45,6 +52,16 @@ const DetailPage = () => {
     useEffect(() => {
         sessionStorage.setItem(`cartItems-${restaurantId}`, JSON.stringify(cartItems));
     }, [cartItems, restaurantId]);
+
+    useEffect(() => {
+        if (!restaurantId || showCartWarning) return;
+        const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+        if (totalItems > 0) {
+            dispatch(updateCart({ restaurantId, totalItems }));
+        } else {
+            dispatch(clearCart());
+        }
+    }, [cartItems, restaurantId, dispatch, showCartWarning]);
 
     const gstvalue = parseFloat(import.meta.env.VITE_GST_PERCENT);
     
@@ -150,6 +167,16 @@ const DetailPage = () => {
         navigate(-1);
     }
 
+    const handleCartWarningConfirm = () => {
+        sessionStorage.removeItem(`cartItems-${cartState.restaurantId}`);
+        dispatch(clearCart());
+        setShowCartWarning(false);
+    }
+
+    const handleCartWarningCancel = () => {
+        navigate(-1);
+    }
+
     const renderOrderSummary = (classname:string) => {
         return (
             <Card className={classname}>
@@ -170,6 +197,20 @@ const DetailPage = () => {
 
     return (
         <div className="flex flex-col relative gap-4">
+            <Dialog open={showCartWarning} onOpenChange={() => {}}>
+                <DialogContent className="max-w-sm" onInteractOutside={(e) => e.preventDefault()}>
+                    <DialogHeader>
+                        <DialogTitle>Start a new order?</DialogTitle>
+                        <DialogDescription>
+                            Your current cart items from a previous restaurant will be removed. Do you want to continue?
+                        </DialogDescription>
+                    </DialogHeader>
+                    <DialogFooter className="flex-row justify-end gap-2 sm:gap-2">
+                        <Button variant="outline" onClick={handleCartWarningCancel}>Cancel</Button>
+                        <Button className="bg-green-700 hover:bg-green-600" onClick={handleCartWarningConfirm}>OK</Button>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
             <AspectRatio ratio={16/4}>
                 <img src={restaurant.imageUrl} className="rounded-md object-cover h-full w-full" />
             </AspectRatio>

@@ -9,7 +9,7 @@ import Map, {
 } from 'react-map-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
 import { useDispatch } from 'react-redux';
-import { Restaurant, RestaurantAddress, SearchState } from '@/types';
+import { Restaurant, SearchState } from '@/types';
 import { MapViewSelector, setViewport } from '@/statemgmt/map/MapViewSlice';
 import { useAppSelector } from '@/statemgmt/hooks';
 import { useSearchRestaurants } from '@/api/RestaurantApi';
@@ -78,7 +78,8 @@ export const MapGLDefault = () => {
 
     const RenderPopup = useMemo(() => {
       if (!popupInfo.isOpen) return null;
-      const popupAddress: RestaurantAddress = popupInfo.data?.address as RestaurantAddress;
+      const popupAddress = popupInfo.data?.address;
+      if (!popupAddress?.lat || !popupAddress?.lon) return null;
       return (
         <Popup
           latitude={popupAddress.lat}
@@ -93,7 +94,7 @@ export const MapGLDefault = () => {
     }, [popupInfo]);
 
     const RenderCurrentLocation = useMemo(() => {
-      if (profileState.full_value === '') return null;
+      if (!profileState.full_value || !profileState.lat || !profileState.lng) return null;
       return (
         <Marker
           latitude={profileState.lat}
@@ -107,8 +108,8 @@ export const MapGLDefault = () => {
 
     const RenderMarker = useMemo(() => {
       return results?.data.map((d, i) => {
-          const address: RestaurantAddress = d.address;
-          if (!address) return null;
+          const address = d.address;
+          if (!address?.lat || !address?.lon) return null;
           return (
             <Marker
               key={`${d._id}_${i}`}
@@ -139,7 +140,11 @@ export const MapGLDefault = () => {
             )}
 
             <Map
-              initialViewState={mapState.viewState}
+              initialViewState={{
+                latitude: mapState.viewState?.latitude ?? 1.3521,
+                longitude: mapState.viewState?.longitude ?? 103.8198,
+                zoom: mapState.viewState?.zoom ?? 14,
+              }}
               ref={mapRef}
               style={{ width: '100%', height: '43rem', position: 'relative', zIndex: 0 }}
               reuseMaps={true}

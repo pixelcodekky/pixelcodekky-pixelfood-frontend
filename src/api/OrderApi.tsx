@@ -42,9 +42,7 @@ export const useGetMyOrders = () => {
         return res.json();
     }
 
-    const { data: orders, isLoading, isError } = useQuery('fetchMyOrders', getMyOrdersRequest, {
-        refetchInterval: 5000,
-    });
+    const { data: orders, isLoading, isError } = useQuery('fetchMyOrders', getMyOrdersRequest);
 
     return { orders, isLoading, isError };
 }

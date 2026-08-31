@@ -16,6 +16,7 @@ import SearchPageReducer from "./map/SearchPageSlice";
 import RestaurantReducer from "./restaurant/RestaurantReducer";
 import ProfileReducer from "./profile/ProfileReducer";
 import EditLocationSlice from "./location/EditLocationSlice";
+import CartReducer from "./cart/CartSlice";
 
 //Redux config
 // export const store = configureStore({
@@ -41,6 +42,7 @@ const rootReducer = combineReducers({
     restaurants: RestaurantReducer,
     profile: ProfileReducer,
     location: EditLocationSlice,
+    cart: CartReducer,
 });
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);
