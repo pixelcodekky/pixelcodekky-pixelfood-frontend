@@ -308,7 +308,7 @@ Done when
 - [x] `location` / map (MapGL, MapSideBar, geocoding, pins)
 - [x] `address`
 - [x] `checkout` (delivery form, Stripe session)
-- [ ] `orders` (status, history, tracking)
+- [x] `orders` (status, history, tracking)
 - [ ] `profile` (fix `String` types, `!response` bug in `useCreateMyUser`)
 - [ ] `manage-restaurant`
 

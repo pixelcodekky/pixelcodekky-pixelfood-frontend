@@ -29,7 +29,7 @@ paths: ['src/**/*.tsx']
 
 - Keep components presentational; fetch data through the feature's `api/` hooks (legacy `src/api`), never `fetch`.
 - Read Redux via typed hooks from `src/statemgmt/hooks.ts`.
-- Money is in cents; format only at render with `formatSGD(cents)` from `@/features/cart`.
+- Money is in cents; format only at render with `formatSGD(cents)` from `@/shared/lib/money`.
 
 ## TypeScript & files
 

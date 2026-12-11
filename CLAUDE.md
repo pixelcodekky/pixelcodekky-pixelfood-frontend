@@ -36,16 +36,17 @@ React Hook Form + Zod, Sonner toasts, framer-motion.
   (delivery location `profile` slice, geocoding, location picker, map page, `/search/:lng/:lat`
   shell — the URL location wins over the saved one), `address` (saved addresses: list, add/edit
   map → details steps sharing `addressContext`; `useGetUserAddress` is used by checkout and location),
-  `checkout` (delivery form + `useStartCheckout`: cart → session request → Stripe redirect).
+  `checkout` (delivery form + `useStartCheckout`: cart → session request → Stripe redirect),
+  `orders` (`/order_status`, `/order/:orderId/track`; `getOrderAmounts` — order totals already
+  include GST — and `getOrderStatusInfo`).
 - **Feature dependencies point one way** (no cycles): restaurants → cart, checkout; checkout → cart,
   address, location. When a lower feature needs to show a higher one's UI, give it a slot prop
   (e.g. `CartPanel checkout={<CheckoutButton restaurant />}`) instead of importing it.
 - `src/shared/` — never imports from `features/`. `shared/config/env.ts` (validated env),
   `shared/api` (`apiRequest`, `useAuthedApi`, `ApiError`), `shared/components/map` (pins),
-  `shared/hooks/useDebounce`.
+  `shared/hooks/useDebounce`, `shared/lib/money` (`formatSGD`).
 - `src/app/queryClient.ts` — QueryClient factory (global error toasts, retry policy).
-- `src/components/` (pending 3c moves): `layout/`, `common/`, `orders/`, `manage-restaurant/`;
-  `ui/` = shadcn.
+- `src/components/` (pending 3c moves): `layout/`, `common/`, `manage-restaurant/`; `ui/` = shadcn.
 - Not yet migrated (Phase 3c): `src/api/*.ts` (hooks per resource), `src/statemgmt/` (store + typed
   hooks only), `src/pages/`, `src/forms/`, `src/common/`, `src/config/`.
 - `src/main.tsx` providers · `src/AppRoutes.tsx` routes · `src/auth/` Auth0 provider + `ProtectedRoute`
@@ -76,7 +77,7 @@ React Hook Form + Zod, Sonner toasts, framer-motion.
 - Restaurant search city: `env.searchCity` (optional `VITE_SEARCH_CITY`, default `Singapore`) →
   `/api/restaurant/search/<city>`.
 - GST % from `VITE_GST_PERCENT` (`env.gstPercent`), charged on items + delivery. Prices are stored in
-  **cents**; format with `formatSGD(cents)` from `@/features/cart`.
+  **cents**; format with `formatSGD(cents)` from `@/shared/lib/money` (always `S$x.xx`).
 
 ## Conventions
 
