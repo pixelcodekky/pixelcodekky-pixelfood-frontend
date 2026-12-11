@@ -1,8 +1,8 @@
 import { useAuth0 } from '@auth0/auth0-react';
 import { useLocation } from 'react-router-dom';
-import { Button } from './ui/button';
-import { LoadingButton } from './LoadingButton';
-import { Dialog, DialogTrigger, DialogContent } from './ui/dialog';
+import { Button } from '@/components/ui/button';
+import { LoadingButton } from '@/components/LoadingButton';
+import { Dialog, DialogTrigger, DialogContent } from '@/components/ui/dialog';
 import { useGetUser } from '@/api/MyUserApi';
 import CheckoutDelivery from '@/forms/checkout_delivery_form/CheckoutDelivery';
 import { CheckoutAddressFormData } from '@/common/FormSchemas';

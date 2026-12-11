@@ -16,7 +16,7 @@ import SearchPageReducer from './map/SearchPageSlice';
 import RestaurantReducer from './restaurant/RestaurantReducer';
 import ProfileReducer from './profile/ProfileReducer';
 import EditLocationSlice from './location/EditLocationSlice';
-import CartReducer from './cart/CartSlice';
+import { cartReducer } from '@/features/cart/cartSlice';
 
 //Redux config
 // export const store = configureStore({
@@ -33,7 +33,7 @@ import CartReducer from './cart/CartSlice';
 const persistConfig = {
     key: 'pixelfoodStateRoot',
     storage,
-    whitelist: ['map', 'profile'],
+    whitelist: ['map', 'profile', 'cart'],
 };
 
 export const rootReducer = combineReducers({
@@ -42,7 +42,7 @@ export const rootReducer = combineReducers({
     restaurants: RestaurantReducer,
     profile: ProfileReducer,
     location: EditLocationSlice,
-    cart: CartReducer,
+    cart: cartReducer,
 });
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);
