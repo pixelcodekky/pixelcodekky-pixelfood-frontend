@@ -1,13 +1,13 @@
 import { useAuth0 } from '@auth0/auth0-react';
 import { QueryClientProvider } from '@tanstack/react-query';
-import { renderHook, waitFor } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import type { ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { createQueryClient } from '@/app/queryClient';
 import { mockAuth0 } from '@/test/auth0';
 import { server } from '@/test/msw/server';
-import { useCreateMyUser, useGetUser } from './useUserApi';
+import { useCreateMyUser, useGetUser, useUpdateMyUser } from './useUserApi';
 
 vi.mock('@auth0/auth0-react', () => ({ useAuth0: vi.fn() }));
 
@@ -59,5 +59,43 @@ describe('useCreateMyUser', () => {
         await expect(
             result.current.createUser({ auth0Id: 'auth0|1', email: 'a@b.sg' }),
         ).rejects.toMatchObject({ status: 409, message: 'Duplicate user' });
+    });
+});
+
+describe('useUpdateMyUser', () => {
+    it('saves the profile and refetches the current user', async () => {
+        vi.mocked(useAuth0).mockReturnValue(mockAuth0({ isAuthenticated: true }));
+        let user = {
+            _id: 'u1',
+            email: 'a@b.sg',
+            name: 'Ah Kow',
+            mobileNumber: 91234567,
+            countryCode: 'SG',
+        };
+        let body: unknown;
+        server.use(
+            http.get('http://api.test/api/my/user', () => HttpResponse.json(user)),
+            http.put('http://api.test/api/my/user', async ({ request }) => {
+                body = await request.json();
+                user = { ...user, ...(body as object) };
+                return HttpResponse.json(user);
+            }),
+        );
+
+        const { result } = renderHook(() => ({ me: useGetUser(), update: useUpdateMyUser() }), {
+            wrapper,
+        });
+        await waitFor(() => expect(result.current.me.currentUser?.name).toBe('Ah Kow'));
+
+        await act(() =>
+            result.current.update.updateUser({
+                name: 'Tan Ah Kow',
+                mobileNumber: 81234567,
+                countryCode: 'SG',
+            }),
+        );
+
+        expect(body).toEqual({ name: 'Tan Ah Kow', mobileNumber: 81234567, countryCode: 'SG' });
+        await waitFor(() => expect(result.current.me.currentUser?.name).toBe('Tan Ah Kow'));
     });
 });

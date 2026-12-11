@@ -1,4 +1,3 @@
-import { generateuuid } from '@/common/Utilities';
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import {
@@ -23,7 +22,7 @@ const UserContactFields = () => {
                         name="email"
                         render={({ field }) => (
                             <FormItem className="flex-1">
-                                <FormLabel>Emal</FormLabel>
+                                <FormLabel>Email</FormLabel>
                                 <FormControl>
                                     <Input {...field} disabled className="bg-white" />
                                 </FormControl>
@@ -67,11 +66,9 @@ const UserContactFields = () => {
                                         </SelectTrigger>
                                     </FormControl>
                                     <SelectContent position="popper">
-                                        <SelectItem key={`${generateuuid()}`} value="NA">
-                                            Select Country Code
-                                        </SelectItem>
-                                        {COUNTRY_CODE.map((code, index) => (
-                                            <SelectItem key={index} value={code.code}>
+                                        <SelectItem value="NA">Select Country Code</SelectItem>
+                                        {COUNTRY_CODE.map((code) => (
+                                            <SelectItem key={code.code} value={code.code}>
                                                 {code.dialcode} {code.country}
                                             </SelectItem>
                                         ))}

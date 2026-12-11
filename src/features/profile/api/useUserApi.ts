@@ -1,5 +1,5 @@
 import { useAuth0 } from '@auth0/auth0-react';
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { useAuthedApi } from '@/shared/api';
 import { User } from '@/types';
@@ -51,12 +51,15 @@ type UpdateUserRequest = {
 
 export const useUpdateMyUser = () => {
     const api = useAuthedApi();
+    const queryClient = useQueryClient();
 
     const { mutateAsync: updateUser, isPending } = useMutation({
         mutationFn: (formData: UpdateUserRequest) =>
             api<User>('/api/my/user', { method: 'PUT', body: formData }),
         onSuccess: () => {
             toast.success('Profile updated successfully!');
+            // Header menu and checkout prefill read the current user
+            return queryClient.invalidateQueries({ queryKey: userKeys.all });
         },
         onError: (error: Error) => {
             toast.error(error.message);
