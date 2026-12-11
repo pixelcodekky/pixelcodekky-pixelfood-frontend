@@ -29,15 +29,20 @@ React Hook Form + Zod, Sonner toasts, framer-motion.
 
 - `src/features/<name>/` — `api/`, `components/`, `hooks/`, `lib/`, `pages/`, `types.ts`, `index.ts`.
   **Reference implementations: `features/cart` and `features/restaurants`** — copy their pattern.
-  Other features import a feature **only via its `index.ts`**.
+  Other features import a feature **only via its `index.ts`** (`@/features/location`); files inside
+  a feature import each other with **relative** paths. Slices type their selectors with a local
+  `{ sliceKey: State }` type (never import the store); `store.ts` imports the reducers.
+- Features so far: `cart`, `restaurants` (detail + search + `searchPage` filters), `location`
+  (delivery location `profile` slice, geocoding, location picker, map page, `/search/:lng/:lat`
+  shell — the URL location wins over the saved one).
 - `src/shared/` — never imports from `features/`. `shared/config/env.ts` (validated env),
-  `shared/api` (`apiRequest`, `useAuthedApi`, `ApiError`).
+  `shared/api` (`apiRequest`, `useAuthedApi`, `ApiError`), `shared/components/map` (pins),
+  `shared/hooks/useDebounce`.
 - `src/app/queryClient.ts` — QueryClient factory (global error toasts, retry policy).
-- `src/components/` is grouped by domain, ready to move into features in 3c: `layout/`, `common/`,
-  `location/` (delivery-location picker), `map/` (+ `pins/`),
-  `address/`, `orders/`, `manage-restaurant/`; `ui/` = shadcn. No loose files at the top level.
-- Not yet migrated (Phase 3c): `src/api/*.ts` (hooks per resource), `src/statemgmt/` (store, slices,
-  typed hooks in `hooks.ts`), `src/pages/`, `src/forms/`, `src/common/`, `src/config/`.
+- `src/components/` (pending 3c moves): `layout/`, `common/`, `address/`, `orders/`,
+  `manage-restaurant/`; `ui/` = shadcn.
+- Not yet migrated (Phase 3c): `src/api/*.ts` (hooks per resource), `src/statemgmt/` (store + typed
+  hooks only), `src/pages/`, `src/forms/`, `src/common/`, `src/config/`.
 - `src/main.tsx` providers · `src/AppRoutes.tsx` routes · `src/auth/` Auth0 provider + `ProtectedRoute`
 - `src/types.ts` — shared API types (split per feature in 3d)
 
