@@ -1,4 +1,4 @@
-import { Button } from '@/components/ui/button';
+import { Button } from '@/shared/ui/button';
 import { Loader2 } from 'lucide-react';
 
 export const LoadingButton = () => {

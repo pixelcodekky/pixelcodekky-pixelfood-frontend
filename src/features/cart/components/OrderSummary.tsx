@@ -1,7 +1,7 @@
 import { Trash } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
-import { CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Separator } from '@/components/ui/separator';
+import { Badge } from '@/shared/ui/badge';
+import { CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
+import { Separator } from '@/shared/ui/separator';
 import type { CartRestaurant } from '../types';
 import { useCart } from '../hooks/useCart';
 import { formatSGD } from '@/shared/lib/money';

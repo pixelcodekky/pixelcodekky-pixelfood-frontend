@@ -1,4 +1,4 @@
-import { FormDescription, FormField, FormItem, FormMessage } from '@/components/ui/form';
+import { FormDescription, FormField, FormItem, FormMessage } from '@/shared/ui/form';
 import { useFormContext } from 'react-hook-form';
 import { cuisineList } from '@/features/restaurants';
 import { CuisineCheckbox } from './CuisineCheckbox';

@@ -1,6 +1,6 @@
 import { RestaurantSearchResponse } from '@/types';
 import SearchResultCard from './SearchResultCard';
-import PaginationSelector from '@/components/common/PaginationSelector';
+import PaginationSelector from '@/shared/components/PaginationSelector';
 import { motion } from 'framer-motion';
 
 type Props = {

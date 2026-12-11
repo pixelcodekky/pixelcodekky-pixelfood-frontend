@@ -3,7 +3,7 @@ import { env } from '@/shared/config/env';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Map, { Marker, ViewStateChangeEvent, MapRef } from 'react-map-gl';
 import SearchBarGeolocation from './SearchBarGeolocation';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/shared/ui/button';
 import { Locate, Search } from 'lucide-react';
 import SearchResultList from './SearchResultList';
 import { useDispatch } from 'react-redux';

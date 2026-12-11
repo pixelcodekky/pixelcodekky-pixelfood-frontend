@@ -4,7 +4,7 @@ import MainNav from '@/app/layout/MainNav';
 import pixelfootphoto from '@/assets/pixel_food_logo.png';
 import { MapPin, Pencil, X } from 'lucide-react';
 import { useAppSelector } from '@/app/hooks';
-import { HoverItem } from '@/animotion/AnimatedPage';
+import { HoverItem } from '@/shared/animation/AnimatedPage';
 import { useDispatch } from 'react-redux';
 import { EditLocationSelector, setIsEdit } from '@/features/location';
 

@@ -1,7 +1,7 @@
 import { useSearchRestaurants } from '@/features/restaurants';
 import CuisineFilter from '../components/CuisineFilter';
 import { SearchBar, SearchForm } from '../components/SearchBar';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/shared/ui/button';
 import { ListFilter, Loader, Map } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
@@ -15,10 +15,10 @@ import {
     dataSelectedCuisines,
 } from '../searchSlice';
 import { useAppSelector } from '@/app/hooks';
-import { AnimatedPage, LoadingAnimation } from '@/animotion/AnimatedPage';
+import { AnimatedPage, LoadingAnimation } from '@/shared/animation/AnimatedPage';
 import RestaurantList from '../components/RestaurantList';
 import SortOptionRadio from '../components/SortOptionRadio';
-import { Collapsible, CollapsibleContent } from '@/components/ui/collapsible';
+import { Collapsible, CollapsibleContent } from '@/shared/ui/collapsible';
 import SearchFooter from '../components/SearchFooter';
 
 export const SearchPage = () => {

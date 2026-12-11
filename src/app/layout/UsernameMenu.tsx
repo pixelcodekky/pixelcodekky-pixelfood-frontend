@@ -3,13 +3,13 @@ import {
     DropdownMenuContent,
     DropdownMenuItem,
     DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+} from '@/shared/ui/dropdown-menu';
 import { CircleUserRound, LogOut } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/shared/ui/button';
 import { useAuth0 } from '@auth0/auth0-react';
 import { useGetUser } from '@/features/profile';
-import { Separator } from '@/components/ui/separator';
+import { Separator } from '@/shared/ui/separator';
 import { useEffect, useState } from 'react';
 
 export const UsernameMenu = () => {

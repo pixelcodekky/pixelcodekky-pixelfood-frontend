@@ -22,7 +22,7 @@ export default mergeConfig(
             coverage: {
                 provider: 'v8',
                 include: ['src/**/*.{ts,tsx}'],
-                exclude: ['src/components/ui/**', 'src/test/**', 'src/**/*.test.{ts,tsx}'],
+                exclude: ['src/shared/ui/**', 'src/test/**', 'src/**/*.test.{ts,tsx}'],
             },
         },
     }),

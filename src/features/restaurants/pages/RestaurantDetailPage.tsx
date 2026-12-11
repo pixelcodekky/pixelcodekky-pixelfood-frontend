@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { CircleArrowLeft } from 'lucide-react';
-import LoadingSkeleton from '@/components/common/LoadingSkeleton';
-import { AspectRatio } from '@/components/ui/aspect-ratio';
-import { Button } from '@/components/ui/button';
+import LoadingSkeleton from '@/shared/components/LoadingSkeleton';
+import { AspectRatio } from '@/shared/ui/aspect-ratio';
+import { Button } from '@/shared/ui/button';
 import { CartPanel, MobileCartBar, ReplaceCartDialog, useCart } from '@/features/cart';
 import { CheckoutButton } from '@/features/checkout';
 import { useAppSelector } from '@/app/hooks';

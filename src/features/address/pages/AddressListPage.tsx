@@ -1,5 +1,5 @@
 import { useGetUserAddress, useRemoveAddress } from '../api/useAddressApi';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/shared/ui/button';
 import { Edit, Plus, Trash } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 

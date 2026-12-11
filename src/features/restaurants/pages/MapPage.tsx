@@ -1,6 +1,6 @@
 import MapSideBar from '../components/map/MapSideBar';
 import { MapGLDefault } from '../components/map/MapGLDefault';
-import { AnimatedPage } from '@/animotion/AnimatedPage';
+import { AnimatedPage } from '@/shared/animation/AnimatedPage';
 import SearchFooter from '../components/SearchFooter';
 
 export const MapPage = () => {

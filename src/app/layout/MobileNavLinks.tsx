@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/shared/ui/button';
 import { useAuth0 } from '@auth0/auth0-react';
 import { LogOut } from 'lucide-react';
-import { Separator } from '@/components/ui/separator';
+import { Separator } from '@/shared/ui/separator';
 
 export const MobileNavLinks = () => {
     const { logout } = useAuth0();

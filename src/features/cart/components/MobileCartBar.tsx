@@ -1,6 +1,6 @@
 import { ShoppingBasket } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
+import { Button } from '@/shared/ui/button';
+import { Dialog, DialogContent, DialogTrigger } from '@/shared/ui/dialog';
 import { useCart } from '../hooks/useCart';
 import { formatSGD } from '@/shared/lib/money';
 import CartPanel, { type CartPanelProps } from './CartPanel';

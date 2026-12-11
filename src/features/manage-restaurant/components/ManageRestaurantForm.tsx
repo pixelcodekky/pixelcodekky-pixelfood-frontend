@@ -1,8 +1,8 @@
-import { Form } from '@/components/ui/form';
+import { Form } from '@/shared/ui/form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { FieldErrors, useForm } from 'react-hook-form';
-import { LoadingButton } from '@/components/common/LoadingButton';
-import { Button } from '@/components/ui/button';
+import { LoadingButton } from '@/shared/components/LoadingButton';
+import { Button } from '@/shared/ui/button';
 import { Separator } from '@radix-ui/react-separator';
 import { CuisinesSection } from './CuisinesSection';
 import MenuSection from './MenuSection';

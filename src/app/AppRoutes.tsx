@@ -8,7 +8,7 @@ import { ManageRestaurantPage } from '@/features/manage-restaurant';
 import { LocationFromUrl } from '@/features/location';
 import SearchLayout from './layout/SearchLayout';
 import { MapPage, RestaurantDetailPage, SearchPage } from '@/features/restaurants';
-import { AnimatedPage } from '@/animotion/AnimatedPage';
+import { AnimatedPage } from '@/shared/animation/AnimatedPage';
 import { OrderStatusPage, OrderTrackingPage } from '@/features/orders';
 import OrdersLayout from './layout/OrdersLayout';
 import { AddressListPage, AddressPage } from '@/features/address';

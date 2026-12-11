@@ -13,7 +13,7 @@ import { SearchResultType } from '@/types';
 import Map, { Marker, ViewStateChangeEvent, MapRef } from 'react-map-gl';
 import { useDispatch } from 'react-redux';
 import { useAppSelector } from '@/app/hooks';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/shared/ui/button';
 import CurrentPin from '@/shared/components/map/CurrentPin';
 import { AddressContext } from '../addressContext';
 import { useNavigate } from 'react-router-dom';

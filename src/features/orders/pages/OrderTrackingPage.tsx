@@ -1,13 +1,13 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { useGetMyOrders } from '../api/useOrdersApi';
-import LoadingSkeleton from '@/components/common/LoadingSkeleton';
+import LoadingSkeleton from '@/shared/components/LoadingSkeleton';
 import OrderTrackingMap from '../components/OrderTrackingMap';
 import { getExpectedDeliveryTime, getOrderAmounts } from '../lib/orderAmounts';
 import { ORDER_STATUS, ORDER_STATUS_COLORS, getOrderStatusInfo } from '../lib/orderStatus';
 import { formatSGD } from '@/shared/lib/money';
-import { Progress } from '@/components/ui/progress';
-import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
+import { Progress } from '@/shared/ui/progress';
+import { Button } from '@/shared/ui/button';
+import { Separator } from '@/shared/ui/separator';
 import { CalendarDays, CircleArrowLeft, MapPin, Package, Truck } from 'lucide-react';
 
 function formatDate(date: Date) {

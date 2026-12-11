@@ -7,10 +7,9 @@ import Auth0ProviderWithNavigate from './auth/Auth0ProviderWithNavigate';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { createQueryClient } from './app/queryClient';
-import { Toaster } from './components/ui/sonner';
+import { Toaster } from '@/shared/ui/sonner';
 import { Provider } from 'react-redux';
 import { store, persistor } from '@/app/store';
-//import { GlobalAnimation } from './animotion/GlobalAnimation';
 import { PersistGate } from 'redux-persist/integration/react';
 
 const queryClient = createQueryClient();
@@ -22,9 +21,6 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
                 <Router>
                     <QueryClientProvider client={queryClient}>
                         <Auth0ProviderWithNavigate>
-                            {/* <GlobalAnimation>
-                <AppRoutes />
-              </GlobalAnimation> */}
                             <AppRoutes />
                             <Toaster visibleToasts={1} position="bottom-right" richColors />
                             <ReactQueryDevtools initialIsOpen={false} />

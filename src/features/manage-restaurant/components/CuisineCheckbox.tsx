@@ -1,5 +1,5 @@
-import { Checkbox } from '@/components/ui/checkbox';
-import { FormControl, FormItem, FormLabel } from '@/components/ui/form';
+import { Checkbox } from '@/shared/ui/checkbox';
+import { FormControl, FormItem, FormLabel } from '@/shared/ui/form';
 import { ControllerRenderProps, FieldValues } from 'react-hook-form';
 
 type Props = {

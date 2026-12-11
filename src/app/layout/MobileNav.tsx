@@ -1,13 +1,7 @@
 import { CircleUserRound, LogIn, Menu } from 'lucide-react';
-import {
-    Sheet,
-    SheetTrigger,
-    SheetContent,
-    SheetTitle,
-    SheetDescription,
-} from '@/components/ui/sheet';
-import { Separator } from '@/components/ui/separator';
-import { Button } from '@/components/ui/button';
+import { Sheet, SheetTrigger, SheetContent, SheetTitle, SheetDescription } from '@/shared/ui/sheet';
+import { Separator } from '@/shared/ui/separator';
+import { Button } from '@/shared/ui/button';
 import { useAuth0 } from '@auth0/auth0-react';
 import { MobileNavLinks } from '@/app/layout/MobileNavLinks';
 

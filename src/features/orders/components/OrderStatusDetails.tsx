@@ -1,8 +1,8 @@
 import { Order } from '@/types';
-import { Separator } from '@/components/ui/separator';
+import { Separator } from '@/shared/ui/separator';
 import { CircleChevronDown, MapPin } from 'lucide-react';
 import { useRef, useState } from 'react';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/shared/ui/button';
 import { formatSGD } from '@/shared/lib/money';
 import { getOrderAmounts } from '../lib/orderAmounts';
 type Props = {

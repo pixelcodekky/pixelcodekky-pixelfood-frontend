@@ -1,6 +1,6 @@
 import { useAuth0 } from '@auth0/auth0-react';
 import { Navigate, Outlet } from 'react-router-dom';
-import LoadingSkeleton from '@/components/common/LoadingSkeleton';
+import LoadingSkeleton from '@/shared/components/LoadingSkeleton';
 import Header from '@/app/layout/Header';
 
 export const ProtectedRoute = () => {

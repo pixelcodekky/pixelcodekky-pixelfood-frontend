@@ -1,9 +1,9 @@
 import { useGetMyOrders } from '../api/useOrdersApi';
-import LoadingSkeleton from '@/components/common/LoadingSkeleton';
+import LoadingSkeleton from '@/shared/components/LoadingSkeleton';
 import OrderStatusDetails from '../components/OrderStatusDetails';
 import OrderStatusHeader from '../components/OrderStatusHeader';
-import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
+import { Button } from '@/shared/ui/button';
+import { Separator } from '@/shared/ui/separator';
 import { MapPin } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 

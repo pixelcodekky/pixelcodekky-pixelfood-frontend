@@ -1,8 +1,8 @@
 import { AddressDetailsFormData, AddressDetailsFormSchema } from '../schemas';
 import AddressDetailsSection from './AddressDetailsSection';
-import { LoadingButton } from '@/components/common/LoadingButton';
-import { Button } from '@/components/ui/button';
-import { Form } from '@/components/ui/form';
+import { LoadingButton } from '@/shared/components/LoadingButton';
+import { Button } from '@/shared/ui/button';
+import { Form } from '@/shared/ui/form';
 import { AddressContext } from '../addressContext';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useContext } from 'react';

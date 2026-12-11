@@ -1,8 +1,8 @@
 import { cuisineList } from '../lib/cuisines';
-import { Label } from '@/components/ui/label';
+import { Label } from '@/shared/ui/label';
 import { ChevronDown, ChevronUp, Filter } from 'lucide-react';
 import { ChangeEvent, memo } from 'react';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/shared/ui/button';
 
 type Props = {
     onChange: (cuisines: string[]) => void;

@@ -1,11 +1,5 @@
-import {
-    FormControl,
-    FormDescription,
-    FormField,
-    FormItem,
-    FormMessage,
-} from '@/components/ui/form';
-import { Input } from '@/components/ui/input';
+import { FormControl, FormDescription, FormField, FormItem, FormMessage } from '@/shared/ui/form';
+import { Input } from '@/shared/ui/input';
 import { AspectRatio } from '@radix-ui/react-aspect-ratio';
 import { useFormContext } from 'react-hook-form';
 

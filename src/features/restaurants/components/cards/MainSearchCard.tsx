@@ -1,7 +1,7 @@
 import { Restaurant } from '@/types';
 import { Link } from 'react-router-dom';
 import { Clock, MapPin, Truck } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
+import { Badge } from '@/shared/ui/badge';
 import DefaultImage from '@/assets/800x400.svg';
 
 type Props = {

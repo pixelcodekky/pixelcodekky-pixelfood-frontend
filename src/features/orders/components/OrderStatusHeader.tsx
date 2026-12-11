@@ -1,5 +1,5 @@
 import { Order } from '@/types';
-import { Progress } from '@/components/ui/progress';
+import { Progress } from '@/shared/ui/progress';
 import { getExpectedDeliveryTime } from '../lib/orderAmounts';
 import { getOrderStatusInfo } from '../lib/orderStatus';
 import { CalendarDays } from 'lucide-react';

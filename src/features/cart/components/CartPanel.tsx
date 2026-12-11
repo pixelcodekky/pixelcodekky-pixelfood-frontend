@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Card, CardFooter } from '@/components/ui/card';
+import { Card, CardFooter } from '@/shared/ui/card';
 import type { CartRestaurant } from '../types';
 import OrderSummary from './OrderSummary';
 

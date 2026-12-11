@@ -5,7 +5,7 @@ import {
     useUpdateRestaurant,
 } from '../api/useMyRestaurantApi';
 import OrderItemCard from '../components/OrderItemCard';
-import { Tabs, TabsList, TabsContent, TabsTrigger } from '@/components/ui/tabs';
+import { Tabs, TabsList, TabsContent, TabsTrigger } from '@/shared/ui/tabs';
 import ManageRestaurantForm from '../components/ManageRestaurantForm';
 
 export const ManageRestaurantPage = () => {
