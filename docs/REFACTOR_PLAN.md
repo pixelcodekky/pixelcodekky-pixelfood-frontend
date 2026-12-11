@@ -290,17 +290,17 @@ Done when
 **Goal:** clear patterns Claude can repeat. Do **one reference feature first**, review it carefully, then repeat.
 
 ### 3a. Shared foundations
-- [ ] `src/shared/config/env.ts` — read + validate all `VITE_*` vars with zod, fail fast; replace direct `import.meta.env` use
-- [ ] `src/shared/api/apiClient.ts` — base URL, JSON, auth token injection (via a hook wrapper around Auth0 `getAccessTokenSilently`), timeout/abort (replace `fetchWithTimeout`), typed `ApiError` with status
-- [ ] Migrate `react-query` v3 → `@tanstack/react-query` v5 (+ devtools in dev). Move toasts for queries to a global `QueryCache` `onError`
-- [ ] Query-key factory per feature, e.g. `restaurantKeys.detail(id)`, `restaurantKeys.search(params)`
-- [ ] Rename `src/api/*.tsx` → `.ts`
+- [x] `src/shared/config/env.ts` — read + validate all `VITE_*` vars with zod, fail fast; replace direct `import.meta.env` use
+- [x] `src/shared/api/apiClient.ts` — base URL, JSON, auth token injection (via a hook wrapper around Auth0 `getAccessTokenSilently`), timeout/abort (replace `fetchWithTimeout`), typed `ApiError` with status
+- [x] Migrate `react-query` v3 → `@tanstack/react-query` v5 (+ devtools in dev). Move toasts for queries to a global `QueryCache` `onError`
+- [x] Query-key factory per feature, e.g. `restaurantKeys.detail(id)`, `restaurantKeys.search(params)`
+- [x] Rename `src/api/*.tsx` → `.ts`
 
 ### 3b. Reference feature: restaurant detail + cart
-- [ ] `features/cart/`: single persisted Redux slice holding `{ restaurantId, items[] }` (replace sessionStorage + count-only slice); selectors for total items / subtotal / GST / total; `useCart()` hook
-- [ ] Keep the "cart belongs to another restaurant" warning dialog behaviour
-- [ ] Split `DetailPage` (274 lines) into page + `RestaurantMenu`, `CartPanel`, `ReplaceCartDialog`
-- [ ] Tests: cart slice, `useCart`, DetailPage add/remove/switch-restaurant flow (MSW)
+- [x] `features/cart/`: single persisted Redux slice holding `{ restaurantId, items[] }` (replace sessionStorage + count-only slice); selectors for total items / subtotal / GST / total; `useCart()` hook
+- [x] Keep the "cart belongs to another restaurant" warning dialog behaviour
+- [x] Split `DetailPage` (274 lines) into page + `RestaurantMenu`, `CartPanel`, `ReplaceCartDialog`
+- [x] Tests: cart slice, `useCart`, DetailPage add/remove/switch-restaurant flow (MSW)
 - [ ] **Review checkpoint** — agree on the pattern before continuing
 
 ### 3c. Repeat for remaining features (one PR each)

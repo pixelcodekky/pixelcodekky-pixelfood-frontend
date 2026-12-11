@@ -21,27 +21,34 @@ nearby restaurants (list or map) → cart → Stripe-hosted checkout → order t
 
 ## Stack
 
-React 18, Vite 5, TypeScript strict, React Router 6, React Query **v3** (`react-query`; v5 migration
-in Phase 3), Redux Toolkit + redux-persist, Auth0, shadcn/ui (new-york) + Tailwind 3,
-Mapbox GL + react-map-gl 7, React Hook Form + Zod, Sonner toasts, framer-motion.
+React 18, Vite 5, TypeScript strict, React Router 6, **TanStack Query v5** (`@tanstack/react-query`),
+Redux Toolkit + redux-persist, Auth0, shadcn/ui (new-york) + Tailwind 3, Mapbox GL + react-map-gl 7,
+React Hook Form + Zod, Sonner toasts, framer-motion.
 
-## Layout (current, pre-refactor)
+## Layout (mid-refactor — new code goes in `features/` / `shared/`)
 
+- `src/features/<name>/` — `api/`, `components/`, `hooks/`, `lib/`, `pages/`, `types.ts`, `index.ts`.
+  **Reference implementations: `features/cart` and `features/restaurants`** — copy their pattern.
+  Other features import a feature **only via its `index.ts`**.
+- `src/shared/` — never imports from `features/`. `shared/config/env.ts` (validated env),
+  `shared/api` (`apiRequest`, `useAuthedApi`, `ApiError`).
+- `src/app/queryClient.ts` — QueryClient factory (global error toasts, retry policy).
+- Not yet migrated (Phase 3c): `src/api/*.ts` (hooks per resource), `src/statemgmt/` (store, slices,
+  typed hooks in `hooks.ts`), `src/components/`, `src/pages/`, `src/forms/`, `src/common/`, `src/config/`.
 - `src/main.tsx` providers · `src/AppRoutes.tsx` routes · `src/auth/` Auth0 provider + `ProtectedRoute`
-- `src/api/*.tsx` — React Query hooks (one file per resource; plain fetch + `getAccessTokenSilently`)
-- `src/statemgmt/` — Redux store (`store.ts`), slices per area, typed hooks in `hooks.ts`
-- `src/common/` — `FormSchemas.ts` (all zod schemas), `useGeocodingSearch.ts`, `Utilities.ts`
-- `src/config/` — static config (order status mapping, country codes, restaurant options)
-- `src/components/` (+ `components/ui` = shadcn), `src/pages/`, `src/forms/`, `src/layouts/`
-- `src/types.ts` — shared API types
+- `src/types.ts` — shared API types (split per feature in 3d)
 
 ## Architecture decisions
 
-- Server data belongs to React Query; Redux is for client state only (location, profile selection,
-  map view, cart). Legacy exception: `RestaurantApi` copies search results into Redux — don't copy the pattern.
-- Redux persists only `map` and `profile` (localStorage key `pixelfoodStateRoot`).
-- **Cart state is split** (until Phase 3b): items in `sessionStorage` key `cartItems-${restaurantId}`
-  (managed in `src/pages/DetailPage.tsx`); `{ restaurantId, totalItems }` in `src/statemgmt/cart/CartSlice.ts`.
+- Server data belongs to TanStack Query; Redux is for client state only (location, profile selection,
+  map view, cart). Legacy exception: `useSearchRestaurants` copies results into Redux — removed in 3c.
+- HTTP only through `apiRequest` / `useAuthedApi` (never raw `fetch`). Query keys come from per-resource
+  factories (`restaurantKeys.detail(id, coords)`); query error toasts via `meta: { errorMessage }`.
+- Env only through `env` from `@/shared/config/env` (never `import.meta.env`).
+- Redux persists `map`, `profile`, `cart` (localStorage key `pixelfoodStateRoot`).
+- **Cart** = `features/cart`: one slice `{ restaurantId, items[] }`; components use `useCart()`
+  (add/decrement/remove/clear, `totals(deliveryCents)`, `belongsToOtherRestaurant(id)`). Adding from
+  another restaurant starts a new cart; the detail page asks first (`ReplaceCartDialog`).
 - All zod form schemas live in `src/common/FormSchemas.ts`.
 - Checkout: backend creates the Stripe session; frontend redirects to `data.url`.
 - Mutation toasts go in React Query `onSuccess`/`onError`, not render-time checks.
@@ -50,7 +57,8 @@ Mapbox GL + react-map-gl 7, React Hook Form + Zod, Sonner toasts, framer-motion.
 
 - Phone regex `/^[89][0-9]{7}$/` in `FormSchemas.ts` (SG mobile only).
 - Restaurant search URL hardcodes city: `/api/restaurant/search/Singapore`.
-- GST % from `VITE_GST_PERCENT`. Prices are stored in **cents**; display as `S$${(cents / 100).toFixed(2)}`.
+- GST % from `VITE_GST_PERCENT` (`env.gstPercent`), charged on items + delivery. Prices are stored in
+  **cents**; format with `formatSGD(cents)` from `@/features/cart`.
 
 ## Conventions
 

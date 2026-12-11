@@ -1,37 +1,45 @@
 ---
-paths: ['src/api/**', 'src/**/api/**']
+paths: ['src/api/**', 'src/**/api/**', 'src/shared/api/**']
 ---
 
 # API hook rules
 
-Current library: **react-query v3** (`import { useQuery, useMutation } from "react-query"`).
-Don't mix in `@tanstack/react-query` until the Phase 3 migration (docs/REFACTOR_PLAN.md).
+Library: **TanStack Query v5** (`@tanstack/react-query`). Reference: `src/features/restaurants/api/`.
 
 ## Shape
 
-- One hook per endpoint, named `useXxx` (`useGetUserAddress`, `useCreateAddress`).
-- Return a small object, aliasing `mutate` to a verb: `{ createAddress, isLoading, isSuccess }`.
-- New API files are plain `.ts` (no JSX). Types go in `src/types.ts` until per-feature types exist.
+- One hook per endpoint, named `useXxx`, in `features/<name>/api/` (legacy: `src/api/*.ts`).
+- Object syntax only: `useQuery({ queryKey, queryFn, enabled, meta })`, `useMutation({ mutationFn, ... })`.
+- Return a small object; alias `mutate`/`mutateAsync` to a verb and expose `isLoading: isPending`
+  for mutations: `{ createAddress, isLoading, isSuccess }`.
+- Plain `.ts` files (no JSX).
 
 ## Requests
 
-- Base URL from `import.meta.env.VITE_API_BASE_URL`; never hardcode hosts.
-- Authenticated calls: `const token = await getAccessTokenSilently()` (from `useAuth0()`),
-  header `Authorization: Bearer ${token}`.
-- Always check `res.ok` (not `!res`) and `throw new Error(...)` with a specific message.
-  Don't swallow the real error into a generic one.
-- No artificial delays (`setTimeout` promises) in request functions.
+- Always go through `@/shared/api`: `apiRequest<T>(path, { query, body, signal })` for public
+  endpoints, `const api = useAuthedApi(); api<T>(path, opts)` when a token is needed. Never raw `fetch`.
+- Pass React Query's `signal`: `queryFn: ({ signal }) => api<User>('/api/my/user', { signal })`.
+- Query params via `query: {...}` (undefined dropped), not hand-built strings. Objects in `body` are
+  sent as JSON; `FormData` as multipart.
+- Errors are `ApiError` (`status`, server `message`). Don't catch-and-rethrow generic errors.
+- Auth-only queries: `enabled: isAuthenticated` (from `useAuth0()`).
+- No artificial delays (legacy `useSearchRestaurants` delay is removed in 3c).
 
 ## Query keys
 
-- Arrays that include every input the request depends on: `['fetchRestaurant', restaurantId]`.
-  Never a static string when the query takes parameters.
-- Phase 3 replaces these with per-feature key factories (`restaurantKeys.detail(id)`).
+- Per-resource factory next to the hooks (`api/queryKeys.ts`), rooted in one constant:
+  `restaurantKeys.all` → `searches()` / `search(state, coords)` → `details()` / `detail(id, coords)`.
+- Every input the request depends on is in the key (including location coords).
+- Invalidate by group: `queryClient.invalidateQueries({ queryKey: restaurantKeys.details() })`.
 
 ## Side effects
 
-- Mutation toasts in `onSuccess` / `onError` (Sonner `toast`), never in render-time
-  `if (isSuccess)` checks. Queries don't toast per hook.
-- **Never `dispatch` to Redux inside a query/mutation fn.** Server data lives in React Query;
-  components read it from the hook result. (`useSearchRestaurants` still does this — legacy, don't copy.)
-- Use `enabled` to gate queries on auth / required params instead of early returns in the fn.
+- Query errors: `meta: { errorMessage: '...' }` → global toast (`src/app/queryClient.ts`). No per-hook
+  `onError` on queries (removed in v5).
+- Mutation toasts in `onSuccess` / `onError` (Sonner).
+- **Never `dispatch` to Redux inside a query/mutation fn.** Components read server data from the hook.
+
+## Tests
+
+- MSW handlers against `http://api.test` (the test `VITE_API_BASE_URL`); mock Auth0 with
+  `mockAuth0()` from `@/test/auth0`. Example: `src/api/MyUserApi.test.tsx`.
