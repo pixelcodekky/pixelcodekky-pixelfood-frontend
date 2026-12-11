@@ -11,7 +11,6 @@ import { useAppSelector } from '@/statemgmt/hooks';
 import { MapViewSelector, setViewport } from '@/features/location/mapViewSlice';
 import { SearchResultType } from '@/types';
 import { useGeocodingReverse } from '@/features/location/api/useGeocodingApi';
-import { generateuuid } from '@/common';
 import { useGeocodingSearch } from '../hooks/useGeocodingSearch';
 import CurrentPin from '@/shared/components/map/CurrentPin';
 import { setProfile } from '@/features/location/deliveryLocationSlice';
@@ -135,12 +134,7 @@ const EditLocationMap = ({ customClass }: Props) => {
     const RenderMarker = () => {
         if (locateMeCoord.lat === 0 && locateMeCoord.lng === 0) return null;
         return (
-            <Marker
-                key={generateuuid()}
-                latitude={locateMeCoord.lat}
-                longitude={locateMeCoord.lng}
-                anchor="bottom"
-            >
+            <Marker latitude={locateMeCoord.lat} longitude={locateMeCoord.lng} anchor="bottom">
                 <CurrentPin className="animate-bounce" />
             </Marker>
         );

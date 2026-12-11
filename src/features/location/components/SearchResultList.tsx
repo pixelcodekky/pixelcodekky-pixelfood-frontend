@@ -15,9 +15,9 @@ const SearchResultList = ({ className, results, handler }: Props) => {
                     className={`flex flex-col z-10 absolute w-full rounded-lg shadow-xl bg-zinc-100 ${className ? className : ''} `}
                 >
                     <ul className="flex flex-col rounded-lg overflow-y-auto transition ease-in-out delay-150">
-                        {results.map((data, index) => (
+                        {results.map((data) => (
                             <li
-                                key={index}
+                                key={data.key}
                                 className="flex flex-row p-4 gap-2 min-h-10 border-l-gray-300 text-left cursor-pointer hover:bg-green-200"
                                 onClick={(e) => {
                                     e.stopPropagation();
