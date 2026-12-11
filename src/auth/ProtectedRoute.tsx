@@ -16,7 +16,7 @@ export const ProtectedRoute = () => {
             </>
             
         ) 
-    };
+    }
 
     if(isAuthenticated)
         return <Outlet/>

@@ -56,12 +56,12 @@ export const useCreateMyUser = () => {
 };
 
 type UpdateUserRequest = {
-    name: String,
-    addressLine1?: String,
-    city?: String,
-    country?: String,
+    name: string,
+    addressLine1?: string,
+    city?: string,
+    country?: string,
     mobileNumber: number,
-    countryCode: String,
+    countryCode: string,
 }
 
 export const useUpdateMyUser = () => {

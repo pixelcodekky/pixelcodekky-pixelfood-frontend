@@ -9,7 +9,7 @@ const MobileNav = () => {
     const {isAuthenticated, loginWithRedirect, user} = useAuth0();
 
     const handleLogin = async () => {
-        let returnTo = window.location.pathname;
+        const returnTo = window.location.pathname;
         await loginWithRedirect({
             appState: { returnTo }
         });

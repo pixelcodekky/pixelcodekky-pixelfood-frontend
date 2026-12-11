@@ -10,7 +10,7 @@ const MainNav = () => {
     const cart = useAppSelector((x) => x.cart);
 
     const handleLogin = async () => {
-        let returnTo = window.location.pathname;
+        const returnTo = window.location.pathname;
         await loginWithRedirect({
             appState: { returnTo }
         });

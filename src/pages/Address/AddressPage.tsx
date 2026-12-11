@@ -7,7 +7,7 @@ import { UserAddress } from "@/types";
 import { createContext, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
-let initialUserAddress = {
+const initialUserAddress = {
     _id: '',
     user:'',
     buildingName:'',
@@ -65,7 +65,7 @@ const AddressPage = () => {
     const navigate = useNavigate();
     const mapState = useAppSelector(MapViewSelector);
     const {Id} = useParams();
-    let initialCoords = {
+    const initialCoords = {
         lat: mapState.viewState.latitude, 
         lng: mapState.viewState.longitude
     }

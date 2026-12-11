@@ -3,7 +3,7 @@ import { FormControl, FormItem, FormLabel } from '@/components/ui/form';
 import { ControllerRenderProps, FieldValues } from 'react-hook-form';
 
 type Props = {
-    cuisine: String;
+    cuisine: string;
     field: ControllerRenderProps<FieldValues, "cuisines">;
 }
 

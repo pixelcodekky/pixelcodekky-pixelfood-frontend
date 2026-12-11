@@ -99,7 +99,7 @@ export interface ViewMapState {
         longitude: number,
         zoom: number,
     }
-};
+}
 
 export interface ShowonMap {
     current: boolean;

@@ -17,7 +17,7 @@ type Props = {
     isLoading: boolean;
 };
 
-let initialUserAddress = {
+const initialUserAddress = {
     _id: '',
     user:'',
     buildingName:'',

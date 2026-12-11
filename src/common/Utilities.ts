@@ -69,7 +69,7 @@ export const haversineDistance = (pointAlonlat:[number, number], pointBlonlat:[n
 }
 
 export const calculateDistanceHelper = (profile: SearchResultType, restaurants?:RestaurantSearchResponse):RestaurantSearchResponse => {
-    let results: RestaurantSearchResponse = {
+    const results: RestaurantSearchResponse = {
         data: [],
         pagination: {
             total: 0,
@@ -79,12 +79,12 @@ export const calculateDistanceHelper = (profile: SearchResultType, restaurants?:
     }
     if(profile.full_value !== '' && restaurants !== undefined  && restaurants.data.length > 0){
         
-        let pointA: [number, number] = [profile.lng, profile.lat];
-        for(let restaurant of restaurants.data){
-            let tmpRestaurant = {...restaurant}
+        const pointA: [number, number] = [profile.lng, profile.lat];
+        for(const restaurant of restaurants.data){
+            const tmpRestaurant = {...restaurant}
             if(tmpRestaurant.address !== undefined){
-                let pointB: [number, number] = [tmpRestaurant.address.lon, tmpRestaurant.address.lat ]
-                let distance = haversineDistance(pointA, pointB);
+                const pointB: [number, number] = [tmpRestaurant.address.lon, tmpRestaurant.address.lat ]
+                const distance = haversineDistance(pointA, pointB);
                 
                 tmpRestaurant.distance = distance;
                 results.data.push(tmpRestaurant);

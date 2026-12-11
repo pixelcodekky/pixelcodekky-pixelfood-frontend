@@ -21,7 +21,7 @@ export const useSearchRestaurants = (searchState: SearchState) => {
     params.set('longitude',profile.lng.toString());
 
     const createSearchRequest = async (): Promise<RestaurantSearchResponse> => {
-        let abortController = fetchWithTimeout();
+        const abortController = fetchWithTimeout();
         try {
             const res = await fetch(
                 `${API_BASE_URL}/api/restaurant/search/Singapore?${params.toString()}`, {
