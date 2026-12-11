@@ -3,8 +3,8 @@
 Singapore food-delivery SPA. Location-first discovery: user sets a delivery location → browses
 nearby restaurants (list or map) → cart → Stripe-hosted checkout → order tracking.
 
-> Refactor plan and progress: docs/REFACTOR_PLAN.md (Phases 0–3 done: structure, tests, CI).
-> Next phases: skills/subagents (4), design system (5), upgrades (6).
+> Refactor plan and progress: docs/REFACTOR_PLAN.md (Phases 0–4 done: structure, tests, CI,
+> skills/agents). Next: design system (5), upgrades (6).
 
 ## Commands
 
@@ -12,10 +12,11 @@ nearby restaurants (list or map) → cart → Stripe-hosted checkout → order t
 - `npm run build` — `tsc` + `vite build`
 - `npx tsc --noEmit` — type-check only
 - `npm run lint` — ESLint, `--max-warnings 0` (must stay at 0 problems)
+- `npm run check:deps` — feature dependency graph; fails on any cycle (also in CI)
 - `npm run format` / `npm run format:check` — Prettier
 - `npm run test` / `test:watch` / `test:coverage` — Vitest + Testing Library + MSW (helpers in `src/test/`)
 - Node 22 (`.nvmrc`). Docker: `dockerfile` (node:22 build → nginx)
-- CI (`.github/workflows/ci.yml`): tsc → lint → format:check → test → build on every PR
+- CI (`.github/workflows/ci.yml`): tsc → lint → check:deps → format:check → test → build on PRs and main
 - A PostToolUse hook (`.claude/hooks/format-file.mjs`) runs Prettier + ESLint --fix on edited
   `src/**/*.ts(x)` files; exit 2 means lint problems remain — fix them.
 
@@ -35,6 +36,8 @@ React Hook Form + Zod, Sonner toasts, framer-motion.
   `types.ts`, `index.ts`. **Reference implementations: `features/cart` and `features/restaurants`.**
   Other code imports a feature **only via its `index.ts`**; inside a feature use **relative** paths.
   Slices type selectors with a local `{ sliceKey: State }` type (never import the store).
+  The one allowed feature → app import is `@/app/hooks` (typed `useAppSelector`/`useAppDispatch`;
+  it imports only store _types_).
     - Features: `cart`, `restaurants` (detail, search + `searchPage` filters, **map view**), `location`
       (delivery location `profile` slice, geocoding, location picker, `LocationFromUrl` — the
       `/search/:lng/:lat` URL wins over the saved location), `address` (saved addresses incl.
@@ -96,6 +99,13 @@ React Hook Form + Zod, Sonner toasts, framer-motion.
 - Tailwind only; no inline styles. Stable list `key`s (ids) — never `generateuuid()` or the index.
 - Forms: React Hook Form + zodResolver with a schema from the feature's `schemas.ts`.
 - Gotcha: `UserAddress` uses `lon`, checkout form schema uses `lng` — map explicitly.
+
+## Skills & agents (`.claude/`)
+
+- Skills: `add-api-hook`, `new-feature` (`/new-feature <name>`), `add-ui-component`, `write-tests`,
+  `pre-pr` (manual: `/pre-pr` — all CI checks + clean `npm ci` + PR draft; never pushes).
+- Agents: `code-reviewer` (read-only review against these rules), `test-writer` (adds tests for
+  changed code, never weakens assertions).
 
 ## Env
 

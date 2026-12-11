@@ -34,6 +34,8 @@ jobs:
               run: npx tsc --noEmit
             - name: Lint
               run: npm run lint
+            - name: Feature dependencies (no cycles)
+              run: npm run check:deps
             - name: Format check
               run: npm run format:check
             - name: Test
