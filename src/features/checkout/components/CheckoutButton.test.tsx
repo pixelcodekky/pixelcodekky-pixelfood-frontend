@@ -53,6 +53,12 @@ describe('CheckoutButton', () => {
         });
     });
 
+    it('disables guest log-in to check out while the cart is empty', () => {
+        vi.mocked(useAuth0).mockReturnValue(mockAuth0({ isAuthenticated: false }));
+        renderButton({ restaurantId: null, items: [] });
+        expect(screen.getByRole('button', { name: 'Log in to Check out' })).toBeDisabled();
+    });
+
     describe('logged in', () => {
         let sessionBody: Record<string, unknown> | undefined;
 

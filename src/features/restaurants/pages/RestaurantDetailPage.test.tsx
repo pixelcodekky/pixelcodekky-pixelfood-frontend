@@ -44,11 +44,14 @@ const renderPage = (cart?: CartState, hasLocation = true) =>
 const summaryValue = (label: string) =>
     (screen.getByText(label).parentElement as HTMLElement).lastElementChild?.textContent;
 
-const addButtonFor = (itemName: string) => {
-    const card = screen.getByRole('heading', { name: itemName }).closest('li') as HTMLElement;
-    const buttons = within(card).getAllByRole('button');
-    return { plus: buttons[buttons.length - 1], minus: buttons[0] };
-};
+const addButtonFor = (itemName: string) => ({
+    get plus() {
+        return screen.getByRole('button', { name: `Add one ${itemName}` });
+    },
+    get minus() {
+        return screen.getByRole('button', { name: `Remove one ${itemName}` });
+    },
+});
 
 describe('RestaurantDetailPage', () => {
     let detailRequestUrl: URL | undefined;

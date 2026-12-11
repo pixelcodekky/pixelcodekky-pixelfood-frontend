@@ -16,6 +16,12 @@ import {
 import { SavedAddressList } from '@/features/address';
 import { useDispatch } from 'react-redux';
 
+const STEPS = [
+    { title: 'Select location', Icon: MapPinned },
+    { title: 'Choose restaurant & order', Icon: SquareMousePointer },
+    { title: 'Delivered!', Icon: LucideTruck },
+] as const;
+
 export const HomePage = () => {
     const navigate = useNavigate();
     const dispatch = useDispatch();
@@ -42,13 +48,13 @@ export const HomePage = () => {
 
     return (
         <>
-            <div className="flex flex-col md:px-20 pag-12 relative">
-                <div className="md:px-20 bg-white rounded-lg shadow-md py-2 flex flex-col text-center -mt-20">
-                    <h1 className="lg:text-3xl md:text-2xl sm:text-xl my-5 font-bold tracking-tight text-green-600 text-gradient">
-                        Restaurant Food, Delivered.
+            <div className="relative flex flex-col px-4 md:px-20">
+                <div className="-mt-20 flex flex-col gap-4 rounded-lg border bg-card px-4 py-6 text-center shadow-md md:px-12">
+                    <h1 className="text-2xl font-bold tracking-tight text-primary md:text-3xl">
+                        Restaurant food, delivered.
                     </h1>
                     <SearchBarGeolocation
-                        placeHolder="enter street name or postcode and select"
+                        placeHolder="Street name or postcode"
                         SetInputValue={onChange}
                         setGeocodingCollectionState={clearSearch}
                         clearInput={hideSuggestion}
@@ -60,7 +66,7 @@ export const HomePage = () => {
 
                     {isDebounceLoading ? (
                         <div className="w-full flex flex-col relative">
-                            <div className="flex flex-row p-4 gap-2 z-10 min-h-10 absolute w-full rounded-lg shadow-xl bg-zinc-100">
+                            <div className="flex flex-row p-4 gap-2 z-10 min-h-10 absolute w-full rounded-lg border bg-popover text-popover-foreground shadow-md">
                                 <Search className="animate-bounce" />
                                 <span className="animate-bounce"> Loading...</span>
                             </div>
@@ -85,38 +91,24 @@ export const HomePage = () => {
             </div>
 
             {/* How it works */}
-            <div className="py-5">
-                <div className="min-h-[280px] grid gap-4 lg:md:grid-cols-3">
-                    <div className="gap-5 item-center py-20">
-                        <div className="flex flex-row justify-center">
-                            <MapPinned size={48} strokeWidth={1} />
-                        </div>
-                        <div className="text-3xl text-center font-bold flex flex-row justify-center">
-                            <span className="rounded-full">Select Location</span>
-                        </div>
-                    </div>
-                    <div className="gap-5 item-center py-20">
-                        <div className="flex flex-row justify-center">
-                            <SquareMousePointer size={48} strokeWidth={1} />
-                        </div>
-                        <div className="text-3xl text-center font-bold">
-                            <span className="rounded-full">Choose Restaurant & Order</span>
-                        </div>
-                    </div>
-                    <div className="gap-5 item-center py-20">
-                        <div className="flex flex-row justify-center">
-                            <LucideTruck size={48} strokeWidth={1} />
-                        </div>
-                        <div className="text-3xl text-center font-bold">
-                            <span className="rounded-full">Delivered!</span>
-                        </div>
-                    </div>
-                </div>
+            <div className="flex flex-col gap-10 py-10">
+                <ol className="grid gap-6 md:grid-cols-3">
+                    {STEPS.map(({ title, Icon }) => (
+                        <li key={title} className="flex flex-col items-center gap-3 text-center">
+                            <span className="flex size-16 items-center justify-center rounded-full bg-primary-soft text-primary-soft-foreground">
+                                <Icon className="size-8" strokeWidth={1.5} aria-hidden />
+                            </span>
+                            <span className="text-xl font-semibold">{title}</span>
+                        </li>
+                    ))}
+                </ol>
 
-                <div className="gap-5 py-5 grid md:grid-cols-2">
-                    <div className="flex-none w-30">
-                        <h2 className="text-3xl font-bold py-2">Everything you order, delivered</h2>
-                        <p className="text-m gap-2">
+                <div className="grid items-center gap-6 md:grid-cols-2">
+                    <div className="flex flex-col gap-2">
+                        <h2 className="text-xl font-semibold md:text-2xl">
+                            Everything you order, delivered
+                        </h2>
+                        <p className="text-muted-foreground">
                             Get a nice meal at your doorstep with foodie. Order now and enjoy the
                             convenience of having your favorite Foodie connects restaurants with
                             customers in real time. Forget the grocery store rush and say goodbye to
@@ -126,21 +118,23 @@ export const HomePage = () => {
                             ensuring convenience and satisfaction with every order.
                         </p>
                     </div>
-                    <div className="flex-none w-70">
-                        <img src={mainimg1} className="object-cover rounded shadow-md" />
+                    <div>
+                        <img src={mainimg1} alt="" className="rounded-lg object-cover shadow-sm" />
                     </div>
                 </div>
 
                 <Separator />
 
-                <div className="grid md:grid-cols-2 gap-5 py-5">
+                <div className="grid items-center gap-6 md:grid-cols-2">
                     <div>
-                        <img src={mainimg2} className="object-cover rounded shadow-md" />
+                        <img src={mainimg2} alt="" className="rounded-lg object-cover shadow-sm" />
                     </div>
-                    <div>
-                        <h2 className="text-3xl font-bold py-2">Deliver with less, Eat more</h2>
-                        <h3 className="text-xl font-bold">Feeling overwhelmed? Short on time?</h3>
-                        <p className="text-m gap-2 py-3">
+                    <div className="flex flex-col gap-2">
+                        <h2 className="text-xl font-semibold md:text-2xl">
+                            Deliver with less, eat more
+                        </h2>
+                        <h3 className="font-semibold">Feeling overwhelmed? Short on time?</h3>
+                        <p className="text-muted-foreground">
                             Ditch the stress of cooking tonight and let us deliver more! We've got a
                             wider selection than ever before, so indulge in the flavors you crave
                             and focus on what truly matters. Whether it's catching up with loved
@@ -153,16 +147,20 @@ export const HomePage = () => {
             </div>
 
             {/* Download App */}
-            <div className="grid md:grid-cols-2 gap-5 py-5">
-                <div className="container">
+            <div className="grid gap-6 py-10 md:grid-cols-2">
+                <div>
                     <AspectRatio ratio={16 / 10}>
-                        <img src={landingImage} className="object-cover rounded" />
+                        <img
+                            src={landingImage}
+                            alt=""
+                            className="h-full w-full rounded-lg object-cover"
+                        />
                     </AspectRatio>
                 </div>
                 <div className="flex flex-col items-center justify-center gap-4 text-center">
-                    <span className="font-bold text-3xl tracking-tighter">Order takeaway</span>
-                    <span>Download PixelFood App (Coming Soon) for more...</span>
-                    <img src={appDownloadImage} />
+                    <h2 className="text-xl font-semibold md:text-2xl">Order takeaway</h2>
+                    <p className="text-muted-foreground">PixelFood app coming soon.</p>
+                    <img src={appDownloadImage} alt="App store download badges" />
                 </div>
             </div>
         </>

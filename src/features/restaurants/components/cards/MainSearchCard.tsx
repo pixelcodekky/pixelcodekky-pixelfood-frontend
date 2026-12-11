@@ -3,7 +3,8 @@ import type { Restaurant } from '../../types';
 import { Link } from 'react-router-dom';
 import { Clock, MapPin, Truck } from 'lucide-react';
 import { Badge } from '@/shared/ui/badge';
-import DefaultImage from '@/assets/800x400.svg';
+import { ImageWithFallback } from '@/shared/components/ImageWithFallback';
+import { formatSGD } from '@/shared/lib/money';
 
 type Props = {
     restaurant: Restaurant;
@@ -29,17 +30,17 @@ const MainSearchCard = ({ restaurant }: Props) => {
             <div className="min-w-48 shadow-xl">
                 <div className="flex flex-col border rounded-md">
                     <div className="relative h-[90px] border flex">
-                        <img
-                            src={DefaultImage}
+                        <ImageWithFallback
+                            src={restaurant.imageUrl}
                             alt={restaurant.restaurantName}
-                            className="w-full object-cover"
+                            className="h-full w-full object-cover"
                         />
                         <div className="absolute bottom-0 left-0 m-1 shadow-sm">
                             <div className="flex items-center gap-1 font-bold rounded-full p-1">
                                 <Badge className="bg-green-600 gap-1">
                                     <Truck size={14} strokeWidth="2" />
                                     <span className="text-xs">
-                                        S$ {(restaurant.deliveryPrice / 100).toFixed(2)}
+                                        {formatSGD(restaurant.deliveryPrice)}
                                     </span>
                                 </Badge>
                             </div>

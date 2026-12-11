@@ -4,6 +4,7 @@ import { CircleArrowLeft } from 'lucide-react';
 import LoadingSkeleton from '@/shared/components/LoadingSkeleton';
 import { AspectRatio } from '@/shared/ui/aspect-ratio';
 import { Button } from '@/shared/ui/button';
+import { ImageWithFallback } from '@/shared/components/ImageWithFallback';
 import { CartPanel, MobileCartBar, ReplaceCartDialog, useCart } from '@/features/cart';
 import { CheckoutButton } from '@/features/checkout';
 import { useAppSelector } from '@/app/hooks';
@@ -40,14 +41,14 @@ const RestaurantDetailPage = () => {
                 onCancel={() => navigate(-1)}
             />
             <AspectRatio ratio={16 / 4}>
-                <img src={restaurant.imageUrl} className="rounded-md object-cover h-full w-full" />
+                <ImageWithFallback
+                    src={restaurant.imageUrl}
+                    alt={restaurant.restaurantName}
+                    className="h-full w-full rounded-lg object-cover"
+                />
             </AspectRatio>
             <div className="flex justify-normal">
-                <Button
-                    variant="link"
-                    className="text-green-500 gap-2"
-                    onClick={() => navigate(-1)}
-                >
+                <Button variant="link" className="gap-2 px-0" onClick={() => navigate(-1)}>
                     <CircleArrowLeft />
                     Restaurants List
                 </Button>
