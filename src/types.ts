@@ -101,10 +101,6 @@ export interface ViewMapState {
     };
 }
 
-export interface ShowonMap {
-    current: boolean;
-}
-
 export type SearchState = {
     searchQuery: string;
     page: number;

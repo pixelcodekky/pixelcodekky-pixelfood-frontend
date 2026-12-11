@@ -17,17 +17,6 @@ import ProfileReducer from './profile/ProfileReducer';
 import EditLocationSlice from './location/EditLocationSlice';
 import { cartReducer } from '@/features/cart/cartSlice';
 
-//Redux config
-// export const store = configureStore({
-//     reducer: {
-//         map: MapViewSlice,
-//         showOnMap: ShowonMapSlice,
-//         searchPage: SearchPageReducer,
-//         restaurants: RestaurantReducer,
-//         profile: ProfileReducer,
-//     }
-// });
-
 //Redux persist config
 const persistConfig = {
     key: 'pixelfoodStateRoot',
