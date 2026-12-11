@@ -1,3 +1,4 @@
+import { env } from '@/shared/config/env';
 import { Restaurant } from '@/types';
 import { Badge } from './ui/badge';
 import { CardContent, CardHeader, CardTitle } from './ui/card';
@@ -22,7 +23,7 @@ const OrderSummary = ({
     gettotalwithgst,
     gettotalwithoutdelivery,
 }: Props) => {
-    const gstvalue = import.meta.env.VITE_GST_PERCENT;
+    const gstvalue = env.gstPercent;
 
     return (
         <>

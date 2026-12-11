@@ -1,3 +1,4 @@
+import { env } from '@/shared/config/env';
 import { useGetRestaurant } from '@/api/RestaurantApi';
 import LoadingSkeleton from '@/components/LoadingSkeleton';
 import MenuItem from '@/components/MenuItem';
@@ -77,7 +78,7 @@ const DetailPage = () => {
         }
     }, [cartItems, restaurantId, dispatch, showCartWarning]);
 
-    const gstvalue = parseFloat(import.meta.env.VITE_GST_PERCENT);
+    const gstvalue = env.gstPercent;
 
     const addToCart = (menuItem: MenuItemType, isAdd: boolean) => {
         setCardItems((prev) => {

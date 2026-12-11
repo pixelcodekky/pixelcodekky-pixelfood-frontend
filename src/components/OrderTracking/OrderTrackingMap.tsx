@@ -1,3 +1,4 @@
+import { env } from '@/shared/config/env';
 import { useState, useEffect, useRef } from 'react';
 import Map, { Source, Layer, Marker, NavigationControl, MapRef } from 'react-map-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
@@ -6,7 +7,7 @@ import CurrentPin from '../MapResource/CurrentPin';
 import { useAppSelector } from '@/statemgmt/hooks';
 import { MapViewSelector } from '@/statemgmt/map/MapViewSlice';
 
-const TOKEN = import.meta.env.VITE_MAPBOX_API_KEY;
+const TOKEN = env.mapboxToken;
 
 type Coord = [number, number]; // [lng, lat]
 

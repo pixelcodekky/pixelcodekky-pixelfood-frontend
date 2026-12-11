@@ -1,3 +1,4 @@
+import { env } from '@/shared/config/env';
 import { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import SearchBarGeolocation from '../Search/SearchBarGeolocation';
 import { Locate, Search } from 'lucide-react';
@@ -14,7 +15,7 @@ import CurrentPin from '../MapResource/CurrentPin';
 import { AddressContext } from '@/pages/Address/AddressPage';
 import { useNavigate } from 'react-router-dom';
 
-const TOKEN = import.meta.env.VITE_MAPBOX_API_KEY;
+const TOKEN = env.mapboxToken;
 
 interface Coordinate {
     lat: number;

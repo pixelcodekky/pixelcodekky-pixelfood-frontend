@@ -1,6 +1,7 @@
+import { env } from '@/shared/config/env';
 import { useQuery } from 'react-query';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+const API_BASE_URL = env.apiBaseUrl;
 
 export const useGetcodingStaticMap = (lon: string, lat: string) => {
     const getGeocodingStaticMap = async (): Promise<string> => {

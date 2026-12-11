@@ -1,3 +1,4 @@
+import { env } from '@/shared/config/env';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Map, { Marker, ViewStateChangeEvent, MapRef } from 'react-map-gl';
 import SearchBarGeolocation from '../Search/SearchBarGeolocation';
@@ -17,7 +18,7 @@ import { setIsEdit } from '@/statemgmt/location/EditLocationSlice';
 import SavedAddressList from '../Search/SavedAddressList';
 import { useAuth0 } from '@auth0/auth0-react';
 
-const TOKEN = import.meta.env.VITE_MAPBOX_API_KEY;
+const TOKEN = env.mapboxToken;
 
 interface Coordinate {
     lat: number;

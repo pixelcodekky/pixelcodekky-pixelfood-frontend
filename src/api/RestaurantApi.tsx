@@ -1,3 +1,4 @@
+import { env } from '@/shared/config/env';
 import { fetchWithTimeout } from '@/common/Utilities';
 import { useAppSelector } from '@/statemgmt/hooks';
 import { setRestaurant } from '@/statemgmt/restaurant/RestaurantReducer';
@@ -6,7 +7,7 @@ import { Restaurant, RestaurantSearchResponse } from '@/types';
 import { useQuery } from 'react-query';
 import { useDispatch } from 'react-redux';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+const API_BASE_URL = env.apiBaseUrl;
 
 export const useSearchRestaurants = (searchState: SearchState) => {
     const profile = useAppSelector((x) => x.profile);

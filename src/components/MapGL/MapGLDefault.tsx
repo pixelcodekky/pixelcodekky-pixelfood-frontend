@@ -1,3 +1,4 @@
+import { env } from '@/shared/config/env';
 import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
 import Map, {
     Marker,
@@ -17,7 +18,7 @@ import SearchResultCard from '../SearchResultCard';
 import CurrentPin from '../MapResource/CurrentPin';
 import Pin from '../MapResource/Pin';
 
-const TOKEN = import.meta.env.VITE_MAPBOX_API_KEY;
+const TOKEN = env.mapboxToken;
 
 const EMPTY_RESTAURANT: Restaurant = {
     _id: '',
