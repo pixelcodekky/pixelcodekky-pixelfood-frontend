@@ -13,56 +13,77 @@
         --popover: 0 0% 100%;
         --popover-foreground: 0 0% 3.9%;
 
-        --primary: 0 0% 9%;
-        --primary-foreground: 0 0% 98%;
+        /* Brand: green-700, hover green-800 */
+        --primary: 142 72% 29%;
+        --primary-foreground: 0 0% 100%;
+        --primary-hover: 143 64% 24%;
+        /* Tints: selected chips, badges, hovered rows */
+        --primary-soft: 142 60% 95%;
+        --primary-soft-foreground: 143 64% 24%;
 
         --secondary: 0 0% 96.1%;
         --secondary-foreground: 0 0% 9%;
 
         --muted: 0 0% 96.1%;
-        --muted-foreground: 0 0% 45.1%;
+        --muted-foreground: 0 0% 40%;
 
         --accent: 0 0% 96.1%;
         --accent-foreground: 0 0% 9%;
 
-        --destructive: 0 84.2% 60.2%;
-        --destructive-foreground: 0 0% 98%;
+        --success: 142 76% 36%;
+        --success-foreground: 0 0% 100%;
+
+        --warning: 38 92% 50%;
+        --warning-foreground: 21 92% 14%;
+
+        --destructive: 0 72% 51%;
+        --destructive-foreground: 0 0% 100%;
 
         --border: 0 0% 89.8%;
         --input: 0 0% 89.8%;
-        --ring: 0 0% 3.9%;
+        --ring: 142 72% 29%;
 
-        --radius: 0.5rem;
+        --radius: 0.75rem;
     }
 
-    .dark {
-        --background: 0 0% 3.9%;
+.dark {
+        --background: 0 0% 7%;
         --foreground: 0 0% 98%;
 
-        --card: 0 0% 3.9%;
+        --card: 0 0% 10%;
         --card-foreground: 0 0% 98%;
 
-        --popover: 0 0% 3.9%;
+        --popover: 0 0% 10%;
         --popover-foreground: 0 0% 98%;
 
-        --primary: 0 0% 98%;
-        --primary-foreground: 0 0% 9%;
+        /* Brand: green-500 on dark, hover green-400 */
+        --primary: 142 71% 45%;
+        --primary-foreground: 144 61% 10%;
+        --primary-hover: 142 69% 58%;
+        --primary-soft: 143 45% 14%;
+        --primary-soft-foreground: 142 77% 73%;
 
         --secondary: 0 0% 14.9%;
         --secondary-foreground: 0 0% 98%;
 
         --muted: 0 0% 14.9%;
-        --muted-foreground: 0 0% 63.9%;
+        --muted-foreground: 0 0% 65%;
 
         --accent: 0 0% 14.9%;
         --accent-foreground: 0 0% 98%;
 
-        --destructive: 0 62.8% 30.6%;
-        --destructive-foreground: 0 0% 98%;
+        --success: 142 71% 45%;
+        --success-foreground: 144 61% 10%;
 
-        --border: 0 0% 14.9%;
-        --input: 0 0% 14.9%;
-        --ring: 0 0% 83.1%;
+        --warning: 38 92% 50%;
+        --warning-foreground: 21 92% 14%;
+
+        --destructive: 0 72% 51%;
+        --destructive-foreground: 0 0% 100%;
+
+        --border: 0 0% 18%;
+        --input: 0 0% 18%;
+        --ring: 142 71% 45%;
     }
 }
 

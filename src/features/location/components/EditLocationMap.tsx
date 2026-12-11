@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { env } from '@/shared/config/env';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import 'mapbox-gl/dist/mapbox-gl.css';
+import { useThemedMapStyle } from '@/shared/theme';
 import Map, { Marker, ViewStateChangeEvent, MapRef } from 'react-map-gl';
 import SearchBarGeolocation from './SearchBarGeolocation';
 import { Button } from '@/shared/ui/button';
@@ -40,6 +41,7 @@ const EditLocationMap = ({ customClass, renderSavedAddresses }: Props) => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const mapState = useAppSelector(MapViewSelector);
+    const themedMapStyle = useThemedMapStyle(mapState.mapStyle);
     const mapRef = useRef<MapRef>(null);
 
     const [selectedAddress, setSelectedAddress] = useState('');
@@ -202,7 +204,7 @@ const EditLocationMap = ({ customClass, renderSavedAddresses }: Props) => {
                                 style={{ width: '100%', height: '100%', zIndex: 0 }}
                                 ref={mapRef}
                                 reuseMaps={true}
-                                mapStyle={mapState.mapStyle}
+                                mapStyle={themedMapStyle}
                                 mapboxAccessToken={TOKEN}
                                 onMoveEnd={onMoveEnd}
                                 testMode={true}

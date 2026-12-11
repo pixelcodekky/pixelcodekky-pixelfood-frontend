@@ -9,6 +9,7 @@ import Map, {
     ViewStateChangeEvent,
 } from 'react-map-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
+import { useThemedMapStyle } from '@/shared/theme';
 import { useDispatch } from 'react-redux';
 import type { Restaurant, SearchState } from '../../types';
 
@@ -52,6 +53,7 @@ interface PopupState {
 export const MapGLDefault = () => {
     const dispatch = useDispatch();
     const mapState = useAppSelector(MapViewSelector);
+    const themedMapStyle = useThemedMapStyle(mapState.mapStyle);
     const profileState = useAppSelector((x) => x.profile);
     const searchStateSelector: SearchState = useAppSelector((s) => s.searchPage);
     const [searchState, setSearchState] = useState<SearchState>({
@@ -171,7 +173,7 @@ export const MapGLDefault = () => {
                 ref={mapRef}
                 style={{ width: '100%', height: '43rem', position: 'relative', zIndex: 0 }}
                 reuseMaps={true}
-                mapStyle={mapState.mapStyle}
+                mapStyle={themedMapStyle}
                 mapboxAccessToken={TOKEN}
                 onMoveEnd={onMoveEnd}
                 testMode={true}

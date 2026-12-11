@@ -6,13 +6,13 @@ import { MapFilter } from './MapFilter';
 import { useDispatch } from 'react-redux';
 import { MapViewSelector, setMapStyle } from '@/features/location';
 import { useAppSelector } from '@/app/hooks';
+import { MAP_STYLES } from '@/shared/theme';
 
 type Props = {
     children: React.ReactNode;
 };
 
-const STREETS = 'mapbox://styles/mapbox/streets-v12';
-const SATELLITE = 'mapbox://styles/mapbox/satellite-streets-v12';
+const { streets: STREETS, satellite: SATELLITE } = MAP_STYLES;
 
 const MapSideBar = ({ children }: Props) => {
     const navigate = useNavigate();

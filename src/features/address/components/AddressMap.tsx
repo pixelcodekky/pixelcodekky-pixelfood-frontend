@@ -12,6 +12,7 @@ import { Locate, Search } from 'lucide-react';
 import type { SearchResultType } from '@/features/location';
 
 import 'mapbox-gl/dist/mapbox-gl.css';
+import { useThemedMapStyle } from '@/shared/theme';
 import Map, { Marker, ViewStateChangeEvent, MapRef } from 'react-map-gl';
 import { useDispatch } from 'react-redux';
 import { useAppSelector } from '@/app/hooks';
@@ -36,6 +37,7 @@ const AddressMap = ({ customClass, BackButton = true }: Props) => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const mapState = useAppSelector(MapViewSelector);
+    const themedMapStyle = useThemedMapStyle(mapState.mapStyle);
     const mapRef = useRef<MapRef>(null);
     const ctx = useContext(AddressContext);
 
@@ -183,7 +185,7 @@ const AddressMap = ({ customClass, BackButton = true }: Props) => {
                         style={{ width: '100%', height: '100%', zIndex: 0 }}
                         ref={mapRef}
                         reuseMaps={true}
-                        mapStyle={mapState.mapStyle}
+                        mapStyle={themedMapStyle}
                         mapboxAccessToken={TOKEN}
                         onMoveEnd={onMoveEnd}
                         testMode={true}
