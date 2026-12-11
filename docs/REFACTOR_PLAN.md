@@ -313,12 +313,12 @@ Done when
 - [x] `manage-restaurant`
 
 ### 3d. Cross-cutting
-- [ ] Move shadcn `components/ui` → `shared/ui` and update `components.json` aliases
-- [ ] Split `src/types.ts` into per-feature `types.ts`
-- [ ] Lazy-load routes with `React.lazy` + `Suspense`; map pages must not load mapbox on the home page
-- [ ] Rename `animotion` → `shared/animation`; delete unused `GlobalAnimation` if still unused
-- [ ] Remove commented-out code (`store.ts`, `Utilities.ts`, `main.tsx`)
-- [ ] Optimise images (`landing.png` 945 KB → WebP/AVIF)
+- [x] Move shadcn `components/ui` → `shared/ui` and update `components.json` aliases
+- [x] Split `src/types.ts` into per-feature `types.ts`
+- [x] Lazy-load routes with `React.lazy` + `Suspense`; map pages must not load mapbox on the home page
+- [x] Rename `animotion` → `shared/animation`; delete unused `GlobalAnimation` if still unused
+- [x] Remove commented-out code (`store.ts`, `Utilities.ts`, `main.tsx`)
+- [x] Optimise images (`landing.png` 945 KB → WebP/AVIF)
 
 Prompt (3b, reference feature)
 ```
@@ -336,7 +336,7 @@ Add tests for its hooks and main component. Don't touch other features except im
 
 Done when
 - [x] No file left in old `src/api`, `src/statemgmt`, loose `src/components` — *`src/api` removed; `statemgmt` keeps only `store.ts` + typed hooks (app-level); no loose files in `src/components`*
-- [ ] Main JS chunk well under 500 KB; mapbox loads only on map routes
+- [x] Main JS chunk well under 500 KB; mapbox loads only on map routes — *823 KB → 486 KB (gzip 158 KB); verified on the production build: no mapbox request on `/` or the search list*
 - [x] All tests, lint, build green
 
 ---

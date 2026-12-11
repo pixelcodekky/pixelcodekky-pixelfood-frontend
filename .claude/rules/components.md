@@ -6,9 +6,9 @@ paths: ['src/**/*.tsx']
 
 ## UI building blocks
 
-- shadcn/ui first: import from `@/components/ui/*`. Add new ones with the CLI
+- shadcn/ui first: import from `@/shared/ui/*`. Add new ones with the CLI
   (`npx shadcn@latest add <name>`); don't hand-write them.
-- Don't edit `src/components/ui/*` by hand except to fix a real bug.
+- Don't edit `src/shared/ui/*` by hand except to fix a real bug.
 - Icons: `lucide-react`. Toasts: `sonner`.
 
 ## Styling
@@ -27,8 +27,10 @@ paths: ['src/**/*.tsx']
 
 ## Data & logic
 
-- Keep components presentational; fetch data through the feature's `api/` hooks (legacy `src/api`), never `fetch`.
-- Read Redux via typed hooks from `src/statemgmt/hooks.ts`.
+- Keep components presentational; fetch data through the feature's `api/` hooks, never `fetch`.
+- Read Redux via typed hooks from `@/app/hooks` (`useAppSelector`, `useAppDispatch`).
+- Animations: `m.*` from framer-motion (never `motion.*`; `MotionProvider` loads features lazily).
+- New pages: export them from the feature index as `React.lazy`.
 - Money is in cents; format only at render with `formatSGD(cents)` from `@/shared/lib/money`.
 
 ## TypeScript & files

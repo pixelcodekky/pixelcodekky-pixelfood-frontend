@@ -1,5 +1,5 @@
 ---
-paths: ['src/api/**', 'src/**/api/**', 'src/shared/api/**']
+paths: ['src/**/api/**']
 ---
 
 # API hook rules
@@ -8,7 +8,7 @@ Library: **TanStack Query v5** (`@tanstack/react-query`). Reference: `src/featur
 
 ## Shape
 
-- One hook per endpoint, named `useXxx`, in `features/<name>/api/` (legacy: `src/api/*.ts`).
+- One hook per endpoint, named `useXxx`, in `features/<name>/api/`.
 - Object syntax only: `useQuery({ queryKey, queryFn, enabled, meta })`, `useMutation({ mutationFn, ... })`.
 - Return a small object; alias `mutate`/`mutateAsync` to a verb and expose `isLoading: isPending`
   for mutations: `{ createAddress, isLoading, isSuccess }`.
@@ -45,4 +45,4 @@ queryKey: addressKeys.all })` (return the promise so `isPending` covers the refe
 ## Tests
 
 - MSW handlers against `http://api.test` (the test `VITE_API_BASE_URL`); mock Auth0 with
-  `mockAuth0()` from `@/test/auth0`. Example: `src/api/MyUserApi.test.tsx`.
+  `mockAuth0()` from `@/test/auth0`. Example: `src/features/profile/api/useUserApi.test.tsx`.
