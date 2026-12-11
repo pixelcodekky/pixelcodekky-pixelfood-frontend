@@ -107,6 +107,9 @@ React Hook Form + Zod, Sonner toasts, framer-motion.
   `gray-*`/`green-*`/`bg-white`/hex; `check:colors` enforces it.
 - Dark mode: next-themes `class` strategy, default `system`, key `pixelfoodTheme`; toggle in the nav.
   Every screen must work in both themes. Mapbox styles go through `useThemedMapStyle`.
+- Motion is global: tokens + rules in `src/global.css` (state transitions, fade-in inside `<main>`,
+  collapsibles, reduced motion). For smooth hiding use `<Presence show>` (`shared/animation`),
+  not `{show && …}`. Details in the design-system skill.
 - Backend images through `ImageWithFallback` (backend seed `imageUrl`s are placeholders).
 
 ## Conventions

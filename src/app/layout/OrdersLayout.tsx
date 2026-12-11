@@ -13,9 +13,9 @@ const OrdersLayout = ({ children, showHero = false }: Props) => {
         <div className="flex flex-col min-h-screen">
             <Header />
             {showHero && <Hero />}
-            <div className="bg-muted py-5">
+            <main className="bg-muted py-5">
                 <Suspense fallback={<LoadingSkeleton />}>{children}</Suspense>
-            </div>
+            </main>
             <Footer />
         </div>
     );

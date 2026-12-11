@@ -7,6 +7,7 @@ import { useAppSelector } from '@/app/hooks';
 import { SavedAddressList } from '@/features/address';
 import { EditLocation, EditLocationSelector, setIsEdit } from '@/features/location';
 import { useDispatch } from 'react-redux';
+import { Presence } from '@/shared/animation/Presence';
 
 type Props = {
     children: React.ReactNode;
@@ -21,13 +22,14 @@ const SearchLayout = ({ children, showHero = false }: Props) => {
         <div className="flex flex-col min-h-screen">
             <Header />
             {showHero && <Hero />}
-            <div className="flex-1">
+            <main className="flex-1">
                 <Suspense fallback={<LoadingSkeleton />}>{children}</Suspense>
-            </div>
+            </main>
             <Footer />
-            {isEditLocation.isEdit && (
+            {/* Fade only (y = 0): the overlay is position: fixed. */}
+            <Presence show={isEditLocation.isEdit}>
                 <div
-                    className="fixed inset-0 z-50 bg-background/80 backdrop-blur-sm animate-model-fade"
+                    className="fixed inset-0 z-50 bg-background/80 backdrop-blur-sm"
                     onClick={() => dispatch(setIsEdit())}
                 >
                     <div
@@ -47,7 +49,7 @@ const SearchLayout = ({ children, showHero = false }: Props) => {
                         </Suspense>
                     </div>
                 </div>
-            )}
+            </Presence>
         </div>
     );
 };
