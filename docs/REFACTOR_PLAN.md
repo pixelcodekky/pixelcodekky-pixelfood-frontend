@@ -346,15 +346,15 @@ Done when
 **Goal:** encode the patterns from Phase 3 so future work is consistent. Write these **after** 3b, using real code as the examples.
 
 Skills (`.claude/skills/<name>/SKILL.md`)
-- [ ] `add-api-hook` — creates a query/mutation hook with apiClient, query keys, typing, MSW handler + test
-- [ ] `new-feature` — scaffolds `features/<name>/{api,components,pages,types.ts,index.ts}` + route registration
-- [ ] `add-ui-component` — runs the shadcn CLI, places into `shared/ui`, follows design tokens
-- [ ] `write-tests` — conventions for unit/component tests with test utils + MSW
-- [ ] `pre-pr` (`disable-model-invocation: true`, run manually as `/pre-pr`) — tsc, lint, test, build, summarise diff, draft PR description
+- [x] `add-api-hook` — creates a query/mutation hook with apiClient, query keys, typing, MSW handler + test
+- [x] `new-feature` — scaffolds `features/<name>/{api,components,pages,types.ts,index.ts}` + route registration
+- [x] `add-ui-component` — runs the shadcn CLI, places into `shared/ui`, follows design tokens
+- [x] `write-tests` — conventions for unit/component tests with test utils + MSW
+- [x] `pre-pr` (`disable-model-invocation: true`, run manually as `/pre-pr`) — tsc, lint, test, build, summarise diff, draft PR description
 
 Subagents (`.claude/agents/*.md`)
-- [ ] `code-reviewer` — read-only tools; checks feature boundaries, query keys, no server data in Redux, stable keys, Singapore assumptions, accessibility basics
-- [ ] `test-writer` — writes/extends tests for changed files
+- [x] `code-reviewer` — read-only tools; checks feature boundaries, query keys, no server data in Redux, stable keys, Singapore assumptions, accessibility basics
+- [x] `test-writer` — writes/extends tests for changed files
 
 Prompt
 ```
@@ -364,8 +364,8 @@ features as examples. Keep each SKILL.md focused and under ~100 lines.
 ```
 
 Done when
-- [ ] `/new-feature demo` scaffolds a working empty feature (then delete it)
-- [ ] `code-reviewer` subagent catches a deliberately bad change
+- [x] `/new-feature demo` scaffolds a working empty feature (then delete it)
+- [x] `code-reviewer` subagent catches a deliberately bad change — *caught all 5 planted issues (raw fetch + env, server data dispatched to Redux, deep cart import, index key, cents rounded to dollars) and the cart-wiping side effect*
 
 ---
 
