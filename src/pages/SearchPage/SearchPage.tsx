@@ -1,4 +1,4 @@
-import { useSearchRestaurants } from '@/api/RestaurantApi';
+import { useSearchRestaurants } from '@/features/restaurants';
 import CuisineFilter from '@/components/CuisineFilter';
 import { SearchBar, SearchForm } from '@/components/Search/SearchBar';
 import { Button } from '@/components/ui/button';

@@ -8,7 +8,7 @@ import { ManageRestaurantPage } from './pages/ManageRestaurantPage';
 import { SearchPage } from './pages/SearchPage/SearchPage';
 import SearchPageLayout from './pages/SearchPage/layout';
 import { MapPage } from './pages/MapPage';
-import DetailPage from './pages/DetailPage';
+import { RestaurantDetailPage } from './features/restaurants';
 import OrderStatusPage from './pages/OrderStatusPage';
 import OrderTrackingPage from './pages/Orders/OrderTrackingPage';
 import { AnimatedPage } from './animotion/AnimatedPage';
@@ -58,7 +58,7 @@ const AppRoutes = () => {
                 path="/detail/:restaurantId"
                 element={
                     <Layout showHero={false}>
-                        <DetailPage />
+                        <RestaurantDetailPage />
                     </Layout>
                 }
             />

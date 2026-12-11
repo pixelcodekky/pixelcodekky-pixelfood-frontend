@@ -4,15 +4,7 @@ import { apiRequest } from '@/shared/api';
 import { useAppSelector } from '@/statemgmt/hooks';
 import { setRestaurant } from '@/statemgmt/restaurant/RestaurantReducer';
 import { Restaurant, RestaurantSearchResponse, SearchState } from '@/types';
-
-type Coords = { lat: number; lng: number };
-
-export const restaurantKeys = {
-    all: ['restaurants'] as const,
-    search: (searchState: SearchState, coords: Coords) =>
-        [...restaurantKeys.all, 'search', searchState, coords] as const,
-    detail: (id: string, coords: Coords) => [...restaurantKeys.all, 'detail', id, coords] as const,
-};
+import { restaurantKeys } from './queryKeys';
 
 export const useSearchRestaurants = (searchState: SearchState) => {
     const profile = useAppSelector((x) => x.profile);

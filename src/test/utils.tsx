@@ -12,12 +12,14 @@ export const createTestStore = (preloadedState?: Partial<RootState>) =>
 
 type Options = Omit<RenderOptions, 'wrapper'> & {
     route?: string;
+    /** Router history; defaults to [route]. The last entry is the current location. */
+    initialEntries?: string[];
     preloadedState?: Partial<RootState>;
 };
 
 export const renderWithProviders = (
     ui: ReactElement,
-    { route = '/', preloadedState, ...options }: Options = {},
+    { route = '/', initialEntries = [route], preloadedState, ...options }: Options = {},
 ) => {
     const store = createTestStore(preloadedState);
     const queryClient = createQueryClient({ retry: false });
@@ -25,7 +27,12 @@ export const renderWithProviders = (
     const Wrapper = ({ children }: { children: ReactNode }) => (
         <Provider store={store}>
             <QueryClientProvider client={queryClient}>
-                <MemoryRouter initialEntries={[route]}>{children}</MemoryRouter>
+                <MemoryRouter
+                    initialEntries={initialEntries}
+                    initialIndex={initialEntries.length - 1}
+                >
+                    {children}
+                </MemoryRouter>
             </QueryClientProvider>
         </Provider>
     );

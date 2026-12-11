@@ -1,5 +1,5 @@
 import { Restaurant } from '@/types';
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
     CircleChevronDown,
     CircleChevronUp,
@@ -12,9 +12,9 @@ import {
 import { useGetcodingStaticMap } from '@/api/GeocodingApi';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Collapsible, CollapsibleContent } from './ui/collapsible';
+import { Collapsible, CollapsibleContent } from '@/components/ui/collapsible';
 import { AccordionAnimation } from '@/animotion/AnimatedPage';
-import { Skeleton } from './ui/skeleton';
+import { Skeleton } from '@/components/ui/skeleton';
 
 type Props = {
     restaurant: Restaurant;
