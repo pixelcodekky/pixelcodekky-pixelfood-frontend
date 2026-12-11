@@ -17,10 +17,10 @@
 
 ### Progress tracker
 
-- [ ] Phase 0 — Repo hygiene
-- [ ] Phase 1 — Claude Code foundation
-- [ ] Phase 2 — Safety net (tests, lint, hooks, CI)
-- [ ] Phase 3 — Architecture refactor (feature by feature)
+- [x] Phase 0 — Repo hygiene
+- [x] Phase 1 — Claude Code foundation
+- [x] Phase 2 — Safety net (tests, lint, hooks, CI)
+- [x] Phase 3 — Architecture refactor (feature by feature)
 - [ ] Phase 4 — Project skills & subagents
 - [ ] Phase 5 — Design system & UI pass
 - [ ] Phase 6 — Optional major upgrades
@@ -280,8 +280,8 @@ Run npm run lint, npm run test, npm run build at the end of each step.
 Done when
 - [x] `npm run lint` passes with 0 warnings
 - [x] `npm run test` green, core logic covered
-- [ ] CI green on the PR
-- [ ] Editing a file in Claude Code auto-formats it
+- [x] CI green on the PR — *green on main after #4 (Phase 2 alone failed `npm ci`: jest-dom@8 peer-requires vitest 5; fixed in 3a)*
+- [x] Editing a file in Claude Code auto-formats it
 
 ---
 
