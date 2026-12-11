@@ -1,20 +1,20 @@
-import { ShowonMap } from "@/types";
-import { createSlice } from "@reduxjs/toolkit";
+import { ShowonMap } from '@/types';
+import { createSlice } from '@reduxjs/toolkit';
 
 const initShowonMap: ShowonMap = {
     current: false,
-}
+};
 
 const showOnMapSlice = createSlice({
-    name: "showOnMap",
+    name: 'showOnMap',
     initialState: initShowonMap,
     reducers: {
         setShowonMap: (state) => ({
             ...state,
             current: !state.current,
         }),
-    }
+    },
 });
 
 export default showOnMapSlice.reducer;
-export const {setShowonMap} = showOnMapSlice.actions;
+export const { setShowonMap } = showOnMapSlice.actions;

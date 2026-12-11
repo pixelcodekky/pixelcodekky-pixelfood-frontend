@@ -64,8 +64,11 @@ const OrderTrackingMap = ({ restaurantCoords, deliveryCoords, restaurantName }: 
         const lngs = [restaurantCoords[0], deliveryCoords[0]];
         const lats = [restaurantCoords[1], deliveryCoords[1]];
         mapRef.current.fitBounds(
-            [[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]],
-            { padding: 80, duration: 1000 }
+            [
+                [Math.min(...lngs), Math.min(...lats)],
+                [Math.max(...lngs), Math.max(...lats)],
+            ],
+            { padding: 80, duration: 1000 },
         );
     };
 
@@ -117,13 +120,21 @@ const OrderTrackingMap = ({ restaurantCoords, deliveryCoords, restaurantName }: 
                 <NavigationControl position="bottom-right" showCompass={false} />
 
                 {/* Restaurant origin marker */}
-                <Marker longitude={restaurantCoords[0]} latitude={restaurantCoords[1]} anchor="bottom">
+                <Marker
+                    longitude={restaurantCoords[0]}
+                    latitude={restaurantCoords[1]}
+                    anchor="bottom"
+                >
                     <Pin size={32} />
                 </Marker>
 
                 {/* Delivery destination marker */}
                 {deliveryCoords && (
-                    <Marker longitude={deliveryCoords[0]} latitude={deliveryCoords[1]} anchor="bottom">
+                    <Marker
+                        longitude={deliveryCoords[0]}
+                        latitude={deliveryCoords[1]}
+                        anchor="bottom"
+                    >
                         <CurrentPin size={32} className="animate-bounce" />
                     </Marker>
                 )}
@@ -135,7 +146,11 @@ const OrderTrackingMap = ({ restaurantCoords, deliveryCoords, restaurantName }: 
                             id="route-line"
                             type="line"
                             layout={{ 'line-join': 'round', 'line-cap': 'round' }}
-                            paint={{ 'line-color': '#16a34a', 'line-width': 4, 'line-opacity': 0.85 }}
+                            paint={{
+                                'line-color': '#16a34a',
+                                'line-width': 4,
+                                'line-opacity': 0.85,
+                            }}
                         />
                     </Source>
                 )}

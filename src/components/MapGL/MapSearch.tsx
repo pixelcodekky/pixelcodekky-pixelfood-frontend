@@ -1,14 +1,7 @@
-
-
 type Props = {
     children: React.ReactNode;
-}
+};
 
-export const MapSearch = ({children}: Props) => {
-    return (
-        <>
-            {children}
-        </>
-        
-    )
-}
+export const MapSearch = ({ children }: Props) => {
+    return <>{children}</>;
+};

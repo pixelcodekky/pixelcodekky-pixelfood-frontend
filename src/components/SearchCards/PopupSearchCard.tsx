@@ -1,8 +1,5 @@
-
 const PopupSearchCard = () => {
-  return (
-    <div>PopupSearchCard</div>
-  )
-}
+    return <div>PopupSearchCard</div>;
+};
 
-export default PopupSearchCard
+export default PopupSearchCard;

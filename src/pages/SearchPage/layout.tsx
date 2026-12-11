@@ -1,13 +1,13 @@
-import { Footer } from "@/components/Footer";
-import Header from "@/components/Header";
-import { Hero } from "@/components/Hero";
-import EditLocation from "@/components/Location/EditLocation";
-import { useAppSelector } from "@/statemgmt/hooks";
-import { EditLocationSelector, setIsEdit } from "@/statemgmt/location/EditLocationSlice";
-import { useDispatch } from "react-redux";
+import { Footer } from '@/components/Footer';
+import Header from '@/components/Header';
+import { Hero } from '@/components/Hero';
+import EditLocation from '@/components/Location/EditLocation';
+import { useAppSelector } from '@/statemgmt/hooks';
+import { EditLocationSelector, setIsEdit } from '@/statemgmt/location/EditLocationSlice';
+import { useDispatch } from 'react-redux';
 
 type Props = {
-    children: React.ReactNode
+    children: React.ReactNode;
     showHero?: boolean;
 };
 
@@ -19,9 +19,7 @@ const SearchPageLayout = ({ children, showHero = false }: Props) => {
         <div className="flex flex-col min-h-screen">
             <Header />
             {showHero && <Hero />}
-            <div className="flex-1">
-                {children}
-            </div>
+            <div className="flex-1">{children}</div>
             <Footer />
             {isEditLocation.isEdit && (
                 <div
@@ -38,6 +36,6 @@ const SearchPageLayout = ({ children, showHero = false }: Props) => {
             )}
         </div>
     );
-}
+};
 
 export default SearchPageLayout;

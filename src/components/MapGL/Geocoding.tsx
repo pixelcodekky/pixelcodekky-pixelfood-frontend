@@ -1,11 +1,8 @@
-//forward (location to coordinates)  
+//forward (location to coordinates)
 //reverse (coordinates to location)
 
 const Geocoding = () => {
+    return <div>Geocoding</div>;
+};
 
-    return (
-        <div>Geocoding</div>
-    )
-}
-
-export default Geocoding
+export default Geocoding;

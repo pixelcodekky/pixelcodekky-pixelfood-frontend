@@ -1,4 +1,4 @@
-import React from 'react'
+import React from 'react';
 import './index.css';
 import { FilterIcon, Layers, List } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -9,7 +9,7 @@ import { useAppSelector } from '@/statemgmt/hooks';
 
 type Props = {
     children: React.ReactNode;
-}
+};
 
 const STREETS = 'mapbox://styles/mapbox/streets-v12';
 const SATELLITE = 'mapbox://styles/mapbox/satellite-streets-v12';
@@ -24,15 +24,15 @@ const ShowOnMapDefault = ({ children }: Props) => {
 
     const handleShowList = () => {
         navigate(`/search/${lng}/${lat}`);
-    }
+    };
 
     const toggleMapStyle = () => {
         dispatch(setMapStyle(isStreets ? SATELLITE : STREETS));
-    }
+    };
 
     return (
         <div>
-            <div id="mapPanel" className='relative'>
+            <div id="mapPanel" className="relative">
                 <div className="absolute top-25 left-1/2 transform -translate-x-1/2 z-20 flex flex-row gap-2 py-3">
                     <MapFilter>
                         <button className="bg-white hover:bg-green-700 hover:text-white text-green-500 py-2 px-4 rounded-full shadow-xl gap-2 flex flex-row">
@@ -62,7 +62,7 @@ const ShowOnMapDefault = ({ children }: Props) => {
                 </div>
             </div>
         </div>
-    )
-}
+    );
+};
 
 export default ShowOnMapDefault;

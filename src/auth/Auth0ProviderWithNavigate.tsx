@@ -1,10 +1,10 @@
 import { AppState, Auth0Provider } from '@auth0/auth0-react';
-import React from 'react'
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
 type Props = {
     children: React.ReactNode;
-}
+};
 
 const Auth0ProviderWithNavigate = ({ children }: Props) => {
     const navigate = useNavigate();
@@ -19,7 +19,7 @@ const Auth0ProviderWithNavigate = ({ children }: Props) => {
 
     const onRedirectCallback = (appState?: AppState) => {
         navigate(`/auth_callback?returnTo=${encodeURIComponent(appState?.returnTo || '/')}`);
-    }
+    };
 
     return (
         <Auth0Provider
@@ -35,7 +35,7 @@ const Auth0ProviderWithNavigate = ({ children }: Props) => {
         >
             {children}
         </Auth0Provider>
-    )
-}
+    );
+};
 
-export default Auth0ProviderWithNavigate
+export default Auth0ProviderWithNavigate;

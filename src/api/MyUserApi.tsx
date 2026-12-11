@@ -1,7 +1,7 @@
-import { User } from "@/types";
-import { useAuth0 } from "@auth0/auth0-react";
-import { useMutation, useQuery } from "react-query";
-import { toast } from "sonner";
+import { User } from '@/types';
+import { useAuth0 } from '@auth0/auth0-react';
+import { useMutation, useQuery } from 'react-query';
+import { toast } from 'sonner';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
@@ -19,19 +19,21 @@ export const useGetUser = () => {
         });
         if (!res.ok) throw new Error('Failed to get user');
         return res.json();
-    }
+    };
 
     const { data: currentUser, isLoading } = useQuery('fetchCurrentUser', getUserRequest, {
-        onError: (error: Error) => { toast.error(error.message); },
+        onError: (error: Error) => {
+            toast.error(error.message);
+        },
     });
 
     return { currentUser, isLoading };
-}
+};
 
 type CreateUserRequest = {
-    auth0Id: string,
-    email: string
-}
+    auth0Id: string;
+    email: string;
+};
 
 export const useCreateMyUser = () => {
     const { getAccessTokenSilently } = useAuth0();
@@ -48,21 +50,26 @@ export const useCreateMyUser = () => {
         });
         if (!response) throw new Error('Failed to create user');
         return response.json();
-    }
+    };
 
-    const { mutateAsync: createUser, isLoading, isError, isSuccess } = useMutation(createMyUserRequest);
+    const {
+        mutateAsync: createUser,
+        isLoading,
+        isError,
+        isSuccess,
+    } = useMutation(createMyUserRequest);
 
     return { createUser, isLoading, isError, isSuccess };
 };
 
 type UpdateUserRequest = {
-    name: string,
-    addressLine1?: string,
-    city?: string,
-    country?: string,
-    mobileNumber: number,
-    countryCode: string,
-}
+    name: string;
+    addressLine1?: string;
+    city?: string;
+    country?: string;
+    mobileNumber: number;
+    countryCode: string;
+};
 
 export const useUpdateMyUser = () => {
     const { getAccessTokenSilently } = useAuth0();
@@ -79,12 +86,16 @@ export const useUpdateMyUser = () => {
         });
         if (!res.ok) throw new Error('Fail to update user');
         return res.json();
-    }
+    };
 
     const { mutateAsync: updateUser, isLoading } = useMutation(updateUserData, {
-        onSuccess: () => { toast.success('Profile updated successfully!'); },
-        onError: (error: Error) => { toast.error(error.message); },
+        onSuccess: () => {
+            toast.success('Profile updated successfully!');
+        },
+        onError: (error: Error) => {
+            toast.error(error.message);
+        },
     });
 
     return { updateUser, isLoading };
-}
+};

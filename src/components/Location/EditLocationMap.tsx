@@ -1,9 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import Map, {
-    Marker,
-    ViewStateChangeEvent,
-    MapRef
-  } from 'react-map-gl';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import Map, { Marker, ViewStateChangeEvent, MapRef } from 'react-map-gl';
 import SearchBarGeolocation from '../Search/SearchBarGeolocation';
 import { Button } from '../ui/button';
 import { Locate, Search } from 'lucide-react';
@@ -24,13 +20,13 @@ import { useAuth0 } from '@auth0/auth0-react';
 const TOKEN = import.meta.env.VITE_MAPBOX_API_KEY;
 
 interface Coordinate {
-    lat: number,
-    lng: number
+    lat: number;
+    lng: number;
 }
 
 type Props = {
     customClass: string;
-}
+};
 
 const EditLocationMap = ({ customClass }: Props) => {
     const { isAuthenticated } = useAuth0();
@@ -39,7 +35,7 @@ const EditLocationMap = ({ customClass }: Props) => {
     const mapState = useAppSelector(MapViewSelector);
     const mapRef = useRef<MapRef>(null);
 
-    const [selectedAddress, setSelectedAddress] = useState("");
+    const [selectedAddress, setSelectedAddress] = useState('');
     const [locateMeCoord, setLocateMeCoord] = useState<Coordinate>({ lat: 0, lng: 0 });
     const [showSavedAddress, setShowSavedAddress] = useState(false);
 
@@ -57,7 +53,7 @@ const EditLocationMap = ({ customClass }: Props) => {
 
     const { data: geocodeReverse } = useGeocodingReverse(
         locateMeCoord.lng.toString(),
-        locateMeCoord.lat.toString()
+        locateMeCoord.lat.toString(),
     );
 
     useEffect(() => {
@@ -86,7 +82,7 @@ const EditLocationMap = ({ customClass }: Props) => {
         onSelect(result);
         setSelectedAddress(result.full_value);
         setLocateMeCoord({ lat: result.lat || 0, lng: result.lng || 0 });
-    }
+    };
 
     const handleSearchSubmit = () => {
         if (selectedResult.full_value !== '') {
@@ -94,18 +90,18 @@ const EditLocationMap = ({ customClass }: Props) => {
             setSelectedAddress(selectedResult.full_value);
         }
         clearSearch();
-    }
+    };
 
     const handleClearAll = () => {
         clearSearch();
-        setSelectedAddress("");
-    }
+        setSelectedAddress('');
+    };
 
     const handleLocateMe = () => {
         navigator.geolocation.getCurrentPosition(({ coords }) => {
             setLocateMeCoord({ lat: coords.latitude, lng: coords.longitude });
         });
-    }
+    };
 
     const handleUpdateLocation = () => {
         if (selectedResult.full_value !== '') {
@@ -113,21 +109,26 @@ const EditLocationMap = ({ customClass }: Props) => {
             navigate({ pathname: `/search/${selectedResult.lng}/${selectedResult.lat}` });
             dispatch(setIsEdit());
         }
-    }
+    };
 
     const mapStyleRef = useRef(mapState.mapStyle);
     mapStyleRef.current = mapState.mapStyle;
 
-    const onMoveEnd = useCallback((e: ViewStateChangeEvent) => {
-        dispatch(setViewport({
-            mapStyle: mapStyleRef.current,
-            viewState: {
-                latitude: e.viewState.latitude,
-                longitude: e.viewState.longitude,
-                zoom: e.viewState.zoom,
-            }
-        }));
-    }, [dispatch]);
+    const onMoveEnd = useCallback(
+        (e: ViewStateChangeEvent) => {
+            dispatch(
+                setViewport({
+                    mapStyle: mapStyleRef.current,
+                    viewState: {
+                        latitude: e.viewState.latitude,
+                        longitude: e.viewState.longitude,
+                        zoom: e.viewState.zoom,
+                    },
+                }),
+            );
+        },
+        [dispatch],
+    );
 
     const RenderMarker = () => {
         if (locateMeCoord.lat === 0 && locateMeCoord.lng === 0) return null;
@@ -136,23 +137,23 @@ const EditLocationMap = ({ customClass }: Props) => {
                 key={generateuuid()}
                 latitude={locateMeCoord.lat}
                 longitude={locateMeCoord.lng}
-                anchor='bottom'
+                anchor="bottom"
             >
-                <CurrentPin className='animate-bounce' />
+                <CurrentPin className="animate-bounce" />
             </Marker>
         );
-    }
+    };
 
     return (
         <>
             <div className={customClass}>
                 {!showSavedAddress ? (
                     <>
-                        <div className='my-2'>
-                            <div className='flex flex-row items-center'>
-                                <div className='flex flex-col w-full'>
+                        <div className="my-2">
+                            <div className="flex flex-row items-center">
+                                <div className="flex flex-col w-full">
                                     <SearchBarGeolocation
-                                        placeHolder='enter street name or postcode and select'
+                                        placeHolder="enter street name or postcode and select"
                                         SetInputValue={onChange}
                                         setGeocodingCollectionState={handleClearAll}
                                         clearInput={hideSuggestion}
@@ -161,38 +162,39 @@ const EditLocationMap = ({ customClass }: Props) => {
                                         onSubmit={handleSearchSubmit}
                                     />
                                 </div>
-                                <div className='flex flex-row'>
+                                <div className="flex flex-row">
                                     <Button
-                                        variant='secondary'
-                                        className='flex flex-row items-center justify-center gap-1 hover:bg-green-500 hover:text-white'
+                                        variant="secondary"
+                                        className="flex flex-row items-center justify-center gap-1 hover:bg-green-500 hover:text-white"
                                         onClick={handleLocateMe}
                                     >
                                         <Locate size={18} strokeWidth={2.5} />
-                                        <span className='hidden md:block'>Locate Me</span>
+                                        <span className="hidden md:block">Locate Me</span>
                                     </Button>
                                 </div>
                             </div>
 
                             {isDebounceLoading ? (
-                                <div className='w-full flex flex-col relative'>
-                                    <div className='flex flex-row p-4 gap-2 z-10 min-h-10 absolute w-full rounded-lg shadow-xl bg-zinc-100'>
-                                        <Search className='animate-bounce' /><span className='animate-bounce'> Loading...</span>
+                                <div className="w-full flex flex-col relative">
+                                    <div className="flex flex-row p-4 gap-2 z-10 min-h-10 absolute w-full rounded-lg shadow-xl bg-zinc-100">
+                                        <Search className="animate-bounce" />
+                                        <span className="animate-bounce"> Loading...</span>
                                     </div>
                                 </div>
                             ) : null}
 
                             {searchResults.length > 0 ? (
-                                <div className='w-full flex flex-col relative'>
+                                <div className="w-full flex flex-col relative">
                                     <SearchResultList
                                         results={searchResults}
                                         handler={handleSearchSelected}
-                                        className={hideSuggestion ? "invisible" : "visible"}
+                                        className={hideSuggestion ? 'invisible' : 'visible'}
                                     />
                                 </div>
                             ) : null}
                         </div>
 
-                        <div className='relative flex flex-col w-full h-full border-2'>
+                        <div className="relative flex flex-col w-full h-full border-2">
                             <Map
                                 initialViewState={mapState.viewState}
                                 style={{ width: '100%', height: '100%', zIndex: 0 }}
@@ -210,45 +212,55 @@ const EditLocationMap = ({ customClass }: Props) => {
                                 {RenderMarker()}
                             </Map>
                             {selectedAddress !== '' && (
-                                <div className='absolute flex flex-col w-full items-center justify-center p-2 bg-opacity-70 bg-green-400'>
-                                    <label className='font-medium'>{selectedAddress}</label>
+                                <div className="absolute flex flex-col w-full items-center justify-center p-2 bg-opacity-70 bg-green-400">
+                                    <label className="font-medium">{selectedAddress}</label>
                                 </div>
                             )}
                         </div>
                     </>
                 ) : (
-                    <div className='flex flex-col mt-5'>
+                    <div className="flex flex-col mt-5">
                         {selectedAddress !== '' && (
-                            <div className='flex flex-row w-full items-center justify-center p-2 bg-opacity-70 bg-green-400'>
-                                <label className='font-medium'>{selectedAddress}</label>
+                            <div className="flex flex-row w-full items-center justify-center p-2 bg-opacity-70 bg-green-400">
+                                <label className="font-medium">{selectedAddress}</label>
                             </div>
                         )}
-                        <div className='w-full flex flex-row animate-fadeIn'>
-                            <SavedAddressList className='block' handler={handleSearchSelected} asAbsoluteClass={false} />
+                        <div className="w-full flex flex-row animate-fadeIn">
+                            <SavedAddressList
+                                className="block"
+                                handler={handleSearchSelected}
+                                asAbsoluteClass={false}
+                            />
                         </div>
                     </div>
                 )}
 
-                <div className='flex flex-row w-full mt-5 justify-between'>
+                <div className="flex flex-row w-full mt-5 justify-between">
                     <Button
-                        className='bg-green-600 hover:bg-white hover:text-green-500'
-                        onClick={(e) => { e.stopPropagation(); handleUpdateLocation(); }}
-                        disabled={selectedAddress === ""}
+                        className="bg-green-600 hover:bg-white hover:text-green-500"
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            handleUpdateLocation();
+                        }}
+                        disabled={selectedAddress === ''}
                     >
                         Update Location
                     </Button>
                     {isAuthenticated && (
                         <Button
-                            className='bg-white text-green-500 hover:bg-green-500 hover:text-white'
-                            onClick={(e) => { e.stopPropagation(); setShowSavedAddress(!showSavedAddress); }}
+                            className="bg-white text-green-500 hover:bg-green-500 hover:text-white"
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                setShowSavedAddress(!showSavedAddress);
+                            }}
                         >
-                            {showSavedAddress ? "Show Map" : "Show Saved Address"}
+                            {showSavedAddress ? 'Show Map' : 'Show Saved Address'}
                         </Button>
                     )}
                 </div>
             </div>
         </>
     );
-}
+};
 
-export default EditLocationMap
+export default EditLocationMap;

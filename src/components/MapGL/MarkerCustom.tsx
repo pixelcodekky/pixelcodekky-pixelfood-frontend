@@ -1,11 +1,5 @@
-
-
-
-
 const MarkerCustom = () => {
-  return (
-    <div>MarkerCustom</div>
-  )
-}
+    return <div>MarkerCustom</div>;
+};
 
-export default MarkerCustom
+export default MarkerCustom;

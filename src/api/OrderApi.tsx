@@ -1,7 +1,7 @@
-import { Order } from "@/types";
-import { useAuth0 } from "@auth0/auth0-react"
-import { useMutation, useQuery } from "react-query";
-import { toast } from "sonner";
+import { Order } from '@/types';
+import { useAuth0 } from '@auth0/auth0-react';
+import { useMutation, useQuery } from 'react-query';
+import { toast } from 'sonner';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
@@ -28,7 +28,7 @@ type CheckOutSessionRequest = {
     restaurantId: string;
     gst: number;
     deliveryfee: number;
-}
+};
 
 export const useGetMyOrders = () => {
     const { getAccessTokenSilently } = useAuth0();
@@ -40,12 +40,12 @@ export const useGetMyOrders = () => {
         });
         if (!res.ok) throw new Error('Fail to get Orders');
         return res.json();
-    }
+    };
 
     const { data: orders, isLoading, isError } = useQuery('fetchMyOrders', getMyOrdersRequest);
 
     return { orders, isLoading, isError };
-}
+};
 
 export const useCreateCheckoutSession = () => {
     const { getAccessTokenSilently } = useAuth0();
@@ -56,17 +56,22 @@ export const useCreateCheckoutSession = () => {
             method: 'POST',
             headers: {
                 Authorization: `Bearer ${accessToken}`,
-                "Content-Type": "application/json",
+                'Content-Type': 'application/json',
             },
             body: JSON.stringify(checkOutSessionRequest),
         });
         if (!res.ok) throw new Error(`Fail to create session.`);
         return res.json();
-    }
+    };
 
-    const { mutateAsync: createCheckoutSession, isLoading } = useMutation(createCheckoutSessionRequest, {
-        onError: (error: Error) => { toast.error(error.message); },
-    });
+    const { mutateAsync: createCheckoutSession, isLoading } = useMutation(
+        createCheckoutSessionRequest,
+        {
+            onError: (error: Error) => {
+                toast.error(error.message);
+            },
+        },
+    );
 
     return { createCheckoutSession, isLoading };
-}
+};

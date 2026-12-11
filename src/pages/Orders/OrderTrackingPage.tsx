@@ -10,11 +10,11 @@ import { CalendarDays, CircleArrowLeft, MapPin, Package, Truck } from 'lucide-re
 import { Order } from '@/types';
 
 const STATUS_COLORS: Record<string, string> = {
-    delivered:      'bg-green-100 text-green-700',
+    delivered: 'bg-green-100 text-green-700',
     outForDelivery: 'bg-blue-100 text-blue-700',
-    inProgress:     'bg-orange-100 text-orange-700',
-    paid:           'bg-yellow-100 text-yellow-700',
-    placed:         'bg-gray-100 text-gray-600',
+    inProgress: 'bg-orange-100 text-orange-700',
+    paid: 'bg-yellow-100 text-yellow-700',
+    placed: 'bg-gray-100 text-gray-600',
 };
 
 function formatDate(date: Date) {
@@ -35,25 +35,30 @@ const OrderTrackingPage = () => {
 
     if (isLoading) return <LoadingSkeleton />;
 
-    if (isError) return (
-        <p className="text-center text-red-500 py-10">Failed to load order. Please try again.</p>
-    );
+    if (isError)
+        return (
+            <p className="text-center text-red-500 py-10">
+                Failed to load order. Please try again.
+            </p>
+        );
 
-    const order = orders?.find(o => o._id === orderId);
+    const order = orders?.find((o) => o._id === orderId);
 
-    if (!order) return (
-        <div className="flex flex-col items-center justify-center py-20 gap-4">
-            <p className="text-gray-500">Order not found.</p>
-            <Button onClick={() => navigate('/order_status')}>Back to Orders</Button>
-        </div>
-    );
+    if (!order)
+        return (
+            <div className="flex flex-col items-center justify-center py-20 gap-4">
+                <p className="text-gray-500">Order not found.</p>
+                <Button onClick={() => navigate('/order_status')}>Back to Orders</Button>
+            </div>
+        );
 
-    const statusInfo = ORDER_STATUS.find(s => s.value === order.status) ?? ORDER_STATUS[0];
+    const statusInfo = ORDER_STATUS.find((s) => s.value === order.status) ?? ORDER_STATUS[0];
     const restaurantAddress = order.restaurant?.address;
 
-    const restaurantCoords: [number, number] | null = restaurantAddress?.lat && restaurantAddress?.lon
-        ? [restaurantAddress.lon, restaurantAddress.lat]
-        : null;
+    const restaurantCoords: [number, number] | null =
+        restaurantAddress?.lat && restaurantAddress?.lon
+            ? [restaurantAddress.lon, restaurantAddress.lat]
+            : null;
 
     const deliveryCoords: [number, number] | null =
         order.deliveryDetails?.lng && order.deliveryDetails?.lat
@@ -70,7 +75,9 @@ const OrderTrackingPage = () => {
         order.deliveryDetails?.buildingName,
         order.deliveryDetails?.floor,
         order.deliveryDetails?.unitNumber,
-    ].filter(Boolean).join(', ');
+    ]
+        .filter(Boolean)
+        .join(', ');
 
     return (
         <div className="container mx-auto px-4 py-4 max-w-6xl">
@@ -95,18 +102,27 @@ const OrderTrackingPage = () => {
                         <CalendarDays size={15} />
                         <span>{formatDate(new Date(order.createdAt))}</span>
                     </div>
-                    <span className={`text-xs font-semibold px-3 py-1 rounded-full ${STATUS_COLORS[order.status] ?? STATUS_COLORS.placed}`}>
+                    <span
+                        className={`text-xs font-semibold px-3 py-1 rounded-full ${STATUS_COLORS[order.status] ?? STATUS_COLORS.placed}`}
+                    >
                         {statusInfo.label}
                     </span>
                 </div>
                 <div className="flex justify-between text-sm flex-wrap gap-1">
                     <span className="font-semibold">{order.restaurant?.restaurantName}</span>
-                    <span className="text-gray-500">Expected by <strong>{getExpectedDelivery(order)}</strong></span>
+                    <span className="text-gray-500">
+                        Expected by <strong>{getExpectedDelivery(order)}</strong>
+                    </span>
                 </div>
                 <Progress value={statusInfo.progressValue} className="animate-pulse" />
                 <div className="flex justify-between text-xs text-gray-400">
                     {ORDER_STATUS.map((s) => (
-                        <span key={s.value} className={order.status === s.value ? 'text-green-600 font-semibold' : ''}>
+                        <span
+                            key={s.value}
+                            className={
+                                order.status === s.value ? 'text-green-600 font-semibold' : ''
+                            }
+                        >
                             {s.label.split(' ')[0]}
                         </span>
                     ))}
@@ -142,10 +158,16 @@ const OrderTrackingPage = () => {
                             <div className="flex items-start gap-3">
                                 <MapPin size={16} className="text-green-500 mt-0.5 shrink-0" />
                                 <div>
-                                    <p className="text-xs text-gray-400 uppercase tracking-wide">From</p>
-                                    <p className="text-sm font-medium">{order.restaurant?.restaurantName}</p>
+                                    <p className="text-xs text-gray-400 uppercase tracking-wide">
+                                        From
+                                    </p>
+                                    <p className="text-sm font-medium">
+                                        {order.restaurant?.restaurantName}
+                                    </p>
                                     {restaurantAddress?.display_name && (
-                                        <p className="text-xs text-gray-500 leading-tight">{restaurantAddress.display_name}</p>
+                                        <p className="text-xs text-gray-500 leading-tight">
+                                            {restaurantAddress.display_name}
+                                        </p>
                                     )}
                                 </div>
                             </div>
@@ -153,8 +175,12 @@ const OrderTrackingPage = () => {
                             <div className="flex items-start gap-3">
                                 <MapPin size={16} className="text-red-500 mt-0.5 shrink-0" />
                                 <div>
-                                    <p className="text-xs text-gray-400 uppercase tracking-wide">To</p>
-                                    <p className="text-sm font-medium">{order.deliveryDetails?.fullName}</p>
+                                    <p className="text-xs text-gray-400 uppercase tracking-wide">
+                                        To
+                                    </p>
+                                    <p className="text-sm font-medium">
+                                        {order.deliveryDetails?.fullName}
+                                    </p>
                                     {deliveryAddress && (
                                         <p className="text-xs text-gray-500">{deliveryAddress}</p>
                                     )}
@@ -178,7 +204,8 @@ const OrderTrackingPage = () => {
                             {(order.cartItems ?? []).map((item) => (
                                 <li key={item.menuItemId} className="flex justify-between text-sm">
                                     <span className="text-gray-700">
-                                        <span className="font-medium">{item.quantity}×</span> {item.name}
+                                        <span className="font-medium">{item.quantity}×</span>{' '}
+                                        {item.name}
                                     </span>
                                     <span className="font-medium shrink-0 ml-2">
                                         S$ {(((item.price ?? 0) * item.quantity) / 100).toFixed(2)}
@@ -190,7 +217,12 @@ const OrderTrackingPage = () => {
                         <div className="space-y-1 text-sm">
                             <div className="flex justify-between text-gray-500">
                                 <span>Delivery fee</span>
-                                <span>S$ {order.deliveryfee ? (order.deliveryfee / 100).toFixed(2) : '0.00'}</span>
+                                <span>
+                                    S${' '}
+                                    {order.deliveryfee
+                                        ? (order.deliveryfee / 100).toFixed(2)
+                                        : '0.00'}
+                                </span>
                             </div>
                             <div className="flex justify-between text-gray-500">
                                 <span>GST ({order.gst ?? 0}%)</span>

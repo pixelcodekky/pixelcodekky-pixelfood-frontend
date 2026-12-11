@@ -14,9 +14,9 @@ describe('CheckoutAddressFormSchema', () => {
     });
 
     it.each([81234567, 91234567])('accepts SG mobile %i', (mobileNumber) => {
-        expect(CheckoutAddressFormSchema.safeParse({ ...validCheckout, mobileNumber }).success).toBe(
-            true,
-        );
+        expect(
+            CheckoutAddressFormSchema.safeParse({ ...validCheckout, mobileNumber }).success,
+        ).toBe(true);
     });
 
     it.each([

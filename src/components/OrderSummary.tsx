@@ -1,9 +1,9 @@
-import { Restaurant } from "@/types";
-import { Badge } from "./ui/badge";
-import { CardContent, CardHeader, CardTitle } from "./ui/card";
-import { CartItem } from "@/pages/DetailPage";
-import { Trash } from "lucide-react";
-import { Separator } from "./ui/separator";
+import { Restaurant } from '@/types';
+import { Badge } from './ui/badge';
+import { CardContent, CardHeader, CardTitle } from './ui/card';
+import { CartItem } from '@/pages/DetailPage';
+import { Trash } from 'lucide-react';
+import { Separator } from './ui/separator';
 
 type Props = {
     restaurant: Restaurant;
@@ -12,12 +12,18 @@ type Props = {
     getgst: () => string;
     gettotalwithgst: () => string;
     gettotalwithoutdelivery: () => string;
-}
+};
 
-const OrderSummary = ({restaurant, cartItems, removeFromCart, getgst,gettotalwithgst, gettotalwithoutdelivery}: Props) => {
-    
+const OrderSummary = ({
+    restaurant,
+    cartItems,
+    removeFromCart,
+    getgst,
+    gettotalwithgst,
+    gettotalwithoutdelivery,
+}: Props) => {
     const gstvalue = import.meta.env.VITE_GST_PERCENT;
-    
+
     return (
         <>
             <CardHeader>
@@ -30,18 +36,23 @@ const OrderSummary = ({restaurant, cartItems, removeFromCart, getgst,gettotalwit
                 {cartItems.map((item) => (
                     <div key={item._id} className="flex justify-between">
                         <span>
-                            <Badge variant='outline' className="mr-2">
+                            <Badge variant="outline" className="mr-2">
                                 {item.quantity}
                             </Badge>
                             {item.name}
                         </span>
                         <span className="flex items-center gap-1">
                             S${((item.price * item.quantity) / 100).toFixed(2)}
-                            <Trash className="cursor-pointer" color="red" size={20} onClick={() => removeFromCart(item)} />
+                            <Trash
+                                className="cursor-pointer"
+                                color="red"
+                                size={20}
+                                onClick={() => removeFromCart(item)}
+                            />
                         </span>
                     </div>
                 ))}
-                <Separator/>
+                <Separator />
                 <div className="flex justify-between text-sm font-medium">
                     <span>Sub-charge</span>
                     <span>S$ {gettotalwithoutdelivery()}</span>
@@ -60,7 +71,7 @@ const OrderSummary = ({restaurant, cartItems, removeFromCart, getgst,gettotalwit
                 </div>
             </CardContent>
         </>
-    )
-}
+    );
+};
 
 export default OrderSummary;

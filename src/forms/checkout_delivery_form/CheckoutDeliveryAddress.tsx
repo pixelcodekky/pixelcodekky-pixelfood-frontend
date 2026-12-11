@@ -3,87 +3,86 @@ import { Input } from '@/components/ui/input';
 import { useFormContext } from 'react-hook-form';
 
 const CheckoutDeliveryAddress = () => {
-    
-    const {control} = useFormContext();
-    
+    const { control } = useFormContext();
+
     return (
         <>
             <div>
                 <FormField
                     control={control}
-                    name='buildingName'
-                    render={({field}) => (
-                        <FormItem className=''>
-                            <div className='flex flex-row items-center gap-2'>
-                                <FormLabel>
-                                    Building Name
-                                </FormLabel>
+                    name="buildingName"
+                    render={({ field }) => (
+                        <FormItem className="">
+                            <div className="flex flex-row items-center gap-2">
+                                <FormLabel>Building Name</FormLabel>
                                 <FormMessage />
                             </div>
                             <FormControl>
-                                <Input {...field} className='bg-white' placeholder='HDB, Condo, Landed' />
+                                <Input
+                                    {...field}
+                                    className="bg-white"
+                                    placeholder="HDB, Condo, Landed"
+                                />
                             </FormControl>
-                            </FormItem>
+                        </FormItem>
                     )}
                 />
             </div>
-            <div className='flex flex-cols gap-2'>
+            <div className="flex flex-cols gap-2">
                 <FormField
                     control={control}
-                    name='floor'
-                    render={({field}) => (
-                        <FormItem className=''>
-                            <div className='flex flex-row items-center gap-2'>
-                                <FormLabel>
-                                    Floor
-                                </FormLabel>
+                    name="floor"
+                    render={({ field }) => (
+                        <FormItem className="">
+                            <div className="flex flex-row items-center gap-2">
+                                <FormLabel>Floor</FormLabel>
                                 <FormMessage />
                             </div>
                             <FormControl>
-                                <Input {...field} className='bg-white' placeholder='Floor Number' />
+                                <Input {...field} className="bg-white" placeholder="Floor Number" />
                             </FormControl>
-                            </FormItem>
+                        </FormItem>
                     )}
                 />
                 <FormField
                     control={control}
-                    name='unitNumber'
-                    render={({field}) => (
-                        <FormItem className=''>
-                            <div className='flex flex-row items-center gap-2'>
-                                <FormLabel>
-                                    Unit
-                                </FormLabel>
+                    name="unitNumber"
+                    render={({ field }) => (
+                        <FormItem className="">
+                            <div className="flex flex-row items-center gap-2">
+                                <FormLabel>Unit</FormLabel>
                                 <FormMessage />
                             </div>
                             <FormControl>
-                                <Input {...field} className='bg-white' placeholder='Unit Number' />
+                                <Input {...field} className="bg-white" placeholder="Unit Number" />
                             </FormControl>
-                            </FormItem>
+                        </FormItem>
                     )}
                 />
             </div>
             <div>
                 <FormField
                     control={control}
-                    name='deliveryInstruction'
-                    render={({field}) => (
-                        <FormItem className=''>
-                            <div className='flex flex-row items-center gap-2'>
-                                <FormLabel>
-                                    Delivery Instruction
-                                </FormLabel>
+                    name="deliveryInstruction"
+                    render={({ field }) => (
+                        <FormItem className="">
+                            <div className="flex flex-row items-center gap-2">
+                                <FormLabel>Delivery Instruction</FormLabel>
                                 <FormMessage />
                             </div>
                             <FormControl>
-                                <Input {...field} className='bg-white' placeholder='Note to delivery, Meet me at Lobby' />
+                                <Input
+                                    {...field}
+                                    className="bg-white"
+                                    placeholder="Note to delivery, Meet me at Lobby"
+                                />
                             </FormControl>
-                            </FormItem>
+                        </FormItem>
                     )}
                 />
             </div>
         </>
-    )
-}
+    );
+};
 
-export default CheckoutDeliveryAddress
+export default CheckoutDeliveryAddress;

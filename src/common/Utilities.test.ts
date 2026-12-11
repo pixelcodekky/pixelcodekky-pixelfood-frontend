@@ -59,9 +59,10 @@ describe('calculateDistanceHelper', () => {
     });
 
     it('skips restaurants without an address', () => {
-        const noAddress = { ...makeRestaurant({ _id: 'x' }), address: undefined } as unknown as ReturnType<
-            typeof makeRestaurant
-        >;
+        const noAddress = {
+            ...makeRestaurant({ _id: 'x' }),
+            address: undefined,
+        } as unknown as ReturnType<typeof makeRestaurant>;
         const restaurants: RestaurantSearchResponse = {
             data: [noAddress, makeRestaurant({ _id: 'y' })],
             pagination,
