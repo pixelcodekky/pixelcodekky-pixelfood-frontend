@@ -32,26 +32,26 @@ React Hook Form + Zod, Sonner toasts, framer-motion.
   Other features import a feature **only via its `index.ts`** (`@/features/location`); files inside
   a feature import each other with **relative** paths. Slices type their selectors with a local
   `{ sliceKey: State }` type (never import the store); `store.ts` imports the reducers.
-- Features so far: `cart`, `restaurants` (detail + search + `searchPage` filters), `location`
+- Features: `cart`, `restaurants` (detail + search + `searchPage` filters), `location`
   (delivery location `profile` slice, geocoding, location picker, map page, `/search/:lng/:lat`
   shell — the URL location wins over the saved one), `address` (saved addresses: list, add/edit
   map → details steps sharing `addressContext`; `useGetUserAddress` is used by checkout and location),
   `checkout` (delivery form + `useStartCheckout`: cart → session request → Stripe redirect),
   `orders` (`/order_status`, `/order/:orderId/track`; `getOrderAmounts` — order totals already
   include GST — and `getOrderStatusInfo`), `profile` (current user `useGetUser`, profile page/form,
-  `UserContactFields` reused by checkout).
+  `UserContactFields` reused by checkout), `manage-restaurant` (owner page: incoming orders + status,
+  restaurant form; prices typed in dollars, stored in cents via `lib/restaurantForm`).
 - **Feature dependencies point one way** (no cycles): restaurants → cart, checkout; checkout → cart,
-  address, location, profile. When a lower feature needs to show a higher one's UI, give it a slot prop
+  address, location, profile; manage-restaurant → restaurants, orders. When a lower feature needs to show a higher one's UI, give it a slot prop
   (e.g. `CartPanel checkout={<CheckoutButton restaurant />}`) instead of importing it.
 - `src/shared/` — never imports from `features/`. `shared/config/env.ts` (validated env),
   `shared/api` (`apiRequest`, `useAuthedApi`, `ApiError`), `shared/components/map` (pins),
   `shared/hooks/useDebounce`, `shared/lib/money` (`formatSGD`), `shared/lib/validation`
   (`SG_MOBILE_REGEX`).
 - `src/app/queryClient.ts` — QueryClient factory (global error toasts, retry policy).
-- `src/components/` (pending 3c moves): `layout/`, `common/`, `manage-restaurant/`; `ui/` = shadcn.
-- Not yet migrated (Phase 3c): `src/api/*.ts` (hooks per resource), `src/statemgmt/` (store + typed
-  hooks only), `src/pages/` (HomePage, ManageRestaurantPage), `src/forms/manage_restaurant_form`,
-  `src/config/restaurant_options_config`.
+- App shell (Phase 3d cleanup pending): `src/components/{layout,common,ui}` (header/footer, shared
+  widgets, shadcn), `src/layouts/`, `src/pages/HomePage.tsx`, `src/statemgmt/` (store + typed hooks),
+  `src/animotion/`, `src/lib/utils.ts` (`cn`).
 - `src/main.tsx` providers · `src/AppRoutes.tsx` routes · `src/auth/` Auth0 provider, `ProtectedRoute`,
   `AuthCallbackPage` (creates the user record after login)
 - `src/types.ts` — shared API types (split per feature in 3d)

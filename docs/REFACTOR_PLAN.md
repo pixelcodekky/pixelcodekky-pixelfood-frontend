@@ -310,7 +310,7 @@ Done when
 - [x] `checkout` (delivery form, Stripe session)
 - [x] `orders` (status, history, tracking)
 - [x] `profile` (fix `String` types, `!response` bug in `useCreateMyUser`)
-- [ ] `manage-restaurant`
+- [x] `manage-restaurant`
 
 ### 3d. Cross-cutting
 - [ ] Move shadcn `components/ui` → `shared/ui` and update `components.json` aliases
@@ -335,9 +335,9 @@ Add tests for its hooks and main component. Don't touch other features except im
 ```
 
 Done when
-- [ ] No file left in old `src/api`, `src/statemgmt`, loose `src/components`
+- [x] No file left in old `src/api`, `src/statemgmt`, loose `src/components` — *`src/api` removed; `statemgmt` keeps only `store.ts` + typed hooks (app-level); no loose files in `src/components`*
 - [ ] Main JS chunk well under 500 KB; mapbox loads only on map routes
-- [ ] All tests, lint, build green
+- [x] All tests, lint, build green
 
 ---
 
