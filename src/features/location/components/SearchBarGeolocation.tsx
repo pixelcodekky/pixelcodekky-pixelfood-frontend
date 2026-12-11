@@ -28,8 +28,6 @@ const SearchBarGeolocation = ({
     showSavedAddress,
     clearInput = false,
 }: Props) => {
-    //const [inputState, setInputState] = useState("");
-
     const handleOnClick = () => {
         if (onSubmit) {
             onSubmit();
@@ -66,7 +64,6 @@ const SearchBarGeolocation = ({
                             size={18}
                             className="rounded-full b-[10px] border bg-white-400 text-black w-[30px] hover:pointer hover:text-black hover:bg-gray-200"
                             onClick={() => {
-                                //setInputState("");
                                 setGeocodingCollectionState(); // clear all suggestion and input value
                             }}
                         />
@@ -81,17 +78,6 @@ const SearchBarGeolocation = ({
                         <SearchIcon className="md:hidden" size={18} />
                     </Button>
                 </div>
-                {/* {suggestionState && suggestionState.length > 0 && (
-                <div className='flex flex-col rounded-lg shadow-xl'>
-                    <ul className='bg-white broder-[1px] rounded-lg p-4 absolute max-h-[200px] shadow-xl overflow-y-auto'>
-                        {suggestionState.map((d,i) => (
-                            <li key={i}
-                                className='min-h-10 w-full border-b-[1px] border-solid border-l-gray-300 py-2 curser:pointer'
-                            >{d.properties.full_address}</li>
-                        ))}
-                    </ul>
-                </div>
-            )} */}
             </div>
         </>
     );

@@ -14,10 +14,6 @@ type Props = {
 
 const CuisineFilter = memo(
     ({ onChange, selectedCuisines, isExpanded, onExpandedClick, className }: Props) => {
-        // const handleCuisinesReset = () => {
-        //     onChange([]);
-        // }
-
         const handleCuisinesChange = (event: ChangeEvent<HTMLInputElement>) => {
             const clickedCuisine = event.target.value;
             const isChecked = event.target.checked;
@@ -35,20 +31,15 @@ const CuisineFilter = memo(
                             <Filter size={18} strokeWidth={1} />
                             Cuisines
                         </div>
-                        {/* <div 
-                        onClick={handleCuisinesReset} 
-                        className="text-sm font-semibold mb-2 underline cursor-pointer">
-                            Reset
-                    </div> */}
                     </div>
 
                     <div className={`${className} `}>
                         {cuisineList
                             .slice(0, isExpanded ? cuisineList.length : 7)
-                            .map((cuisine, index) => {
+                            .map((cuisine) => {
                                 const isSelected = selectedCuisines.includes(cuisine);
                                 return (
-                                    <div key={index} className="flex mb-2">
+                                    <div key={cuisine} className="flex mb-2">
                                         <input
                                             id={`cuisine_${cuisine}`}
                                             type="checkbox"
@@ -62,7 +53,6 @@ const CuisineFilter = memo(
                                             className={`flex flex-1 items-center cursor-pointer rounded-full px-2 py-1 font-semibold ${isSelected ? 'border border-green-600 text-green-600' : 'border border-slate-400'}`}
                                         >
                                             {cuisine}
-                                            {/* {isSelected && <Check size={13} strokeWidth={5} />} */}
                                         </Label>
                                     </div>
                                 );

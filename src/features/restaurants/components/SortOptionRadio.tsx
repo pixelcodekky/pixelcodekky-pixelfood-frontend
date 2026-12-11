@@ -27,7 +27,6 @@ const SORT_OPTIONS = [
 ];
 
 const SortOptionRadio = ({ onChange, sortOption }: Props) => {
-    //const selectedSortLabel = SORT_OPTIONS.find((opt) => opt.value === sortOption)?.label || SORT_OPTIONS[0].label;
     const selectedSort = SORT_OPTIONS.find((opt) => opt.value === sortOption) || SORT_OPTIONS[0];
 
     return (
@@ -48,7 +47,7 @@ const SortOptionRadio = ({ onChange, sortOption }: Props) => {
                             const isSelected = selectedSort.value === opt.value ? true : false;
                             return (
                                 <div
-                                    key={idx}
+                                    key={opt.value}
                                     className="flex py-1 items-center space-x-2 hover:text-green-500"
                                 >
                                     <RadioGroupItem

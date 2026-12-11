@@ -58,12 +58,7 @@ const MainSearchCard = ({ restaurant }: Props) => {
                                 <Clock size={14} className="text-green-500" />
                                 {restaurant.estimatedDeliveryTime} mins
                             </div>
-                            {/* <div className="flex items-center gap-1 font-bold text-xs">
-                            <Truck size={15}  className="text-green-500"/>
-                            S$ {(restaurant.deliveryPrice / 100).toFixed(2)}
-                        </div> */}
                             <div className="flex items-center gap-1 font-bold text-xs">
-                                {/* {RenderDistance()} */}
                                 {restaurant.distance !== undefined ? (
                                     <>
                                         <MapPin size={15} className="text-green-500" />
