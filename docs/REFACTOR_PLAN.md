@@ -309,7 +309,7 @@ Done when
 - [x] `address`
 - [x] `checkout` (delivery form, Stripe session)
 - [x] `orders` (status, history, tracking)
-- [ ] `profile` (fix `String` types, `!response` bug in `useCreateMyUser`)
+- [x] `profile` (fix `String` types, `!response` bug in `useCreateMyUser`)
 - [ ] `manage-restaurant`
 
 ### 3d. Cross-cutting

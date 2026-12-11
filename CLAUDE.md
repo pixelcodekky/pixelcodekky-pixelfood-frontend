@@ -38,18 +38,22 @@ React Hook Form + Zod, Sonner toasts, framer-motion.
   map → details steps sharing `addressContext`; `useGetUserAddress` is used by checkout and location),
   `checkout` (delivery form + `useStartCheckout`: cart → session request → Stripe redirect),
   `orders` (`/order_status`, `/order/:orderId/track`; `getOrderAmounts` — order totals already
-  include GST — and `getOrderStatusInfo`).
+  include GST — and `getOrderStatusInfo`), `profile` (current user `useGetUser`, profile page/form,
+  `UserContactFields` reused by checkout).
 - **Feature dependencies point one way** (no cycles): restaurants → cart, checkout; checkout → cart,
-  address, location. When a lower feature needs to show a higher one's UI, give it a slot prop
+  address, location, profile. When a lower feature needs to show a higher one's UI, give it a slot prop
   (e.g. `CartPanel checkout={<CheckoutButton restaurant />}`) instead of importing it.
 - `src/shared/` — never imports from `features/`. `shared/config/env.ts` (validated env),
   `shared/api` (`apiRequest`, `useAuthedApi`, `ApiError`), `shared/components/map` (pins),
-  `shared/hooks/useDebounce`, `shared/lib/money` (`formatSGD`).
+  `shared/hooks/useDebounce`, `shared/lib/money` (`formatSGD`), `shared/lib/validation`
+  (`SG_MOBILE_REGEX`).
 - `src/app/queryClient.ts` — QueryClient factory (global error toasts, retry policy).
 - `src/components/` (pending 3c moves): `layout/`, `common/`, `manage-restaurant/`; `ui/` = shadcn.
 - Not yet migrated (Phase 3c): `src/api/*.ts` (hooks per resource), `src/statemgmt/` (store + typed
-  hooks only), `src/pages/`, `src/forms/`, `src/common/`, `src/config/`.
-- `src/main.tsx` providers · `src/AppRoutes.tsx` routes · `src/auth/` Auth0 provider + `ProtectedRoute`
+  hooks only), `src/pages/` (HomePage, ManageRestaurantPage), `src/forms/manage_restaurant_form`,
+  `src/config/restaurant_options_config`.
+- `src/main.tsx` providers · `src/AppRoutes.tsx` routes · `src/auth/` Auth0 provider, `ProtectedRoute`,
+  `AuthCallbackPage` (creates the user record after login)
 - `src/types.ts` — shared API types (split per feature in 3d)
 
 ## Architecture decisions
@@ -73,7 +77,8 @@ React Hook Form + Zod, Sonner toasts, framer-motion.
 
 ## Singapore-specific assumptions
 
-- Phone regex `/^[89][0-9]{7}$/` in `features/checkout/schemas.ts` (SG mobile only).
+- Phone regex `SG_MOBILE_REGEX` (`/^[89][0-9]{7}$/`, SG mobile only) in `shared/lib/validation.ts`,
+  used by the profile and checkout schemas.
 - Restaurant search city: `env.searchCity` (optional `VITE_SEARCH_CITY`, default `Singapore`) →
   `/api/restaurant/search/<city>`.
 - GST % from `VITE_GST_PERCENT` (`env.gstPercent`), charged on items + delivery. Prices are stored in
