@@ -404,6 +404,11 @@ Done when
 
 Only after Phases 2–3 are done, so tests catch regressions.
 
+> **6.0 (`chore/deps-minor`):** in-range bumps (React 18.3, Radix, RTK, RHF, TS 5.9, Tailwind 3.4.19, …),
+> `@radix-ui/react-icons` → lucide, lazy header menus, Vite HMR port pin removed. **Auth0 held at 2.11**
+> (`overrides` on spa-js): ≥ 2.12 adds ~190 KB to the main chunk. Order of the rest: ESLint flat →
+> Vite 8/Vitest 5 → React 19 → Router 7 → Zod 4 → react-map-gl 8 → motion/lucide/sonner → Tailwind 4.
+
 - [ ] ESLint 9+ flat config (`eslint.config.js`) + `typescript-eslint` v8
 - [ ] React 19 (+ `@types/react` 19)
 - [ ] React Router 7
