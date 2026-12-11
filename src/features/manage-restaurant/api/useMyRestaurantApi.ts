@@ -1,17 +1,33 @@
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
+import { restaurantKeys } from '@/features/restaurants';
 import { useAuthedApi } from '@/shared/api';
-import { Order, Restaurant } from '@/types';
+import { Order, OrderStatus, Restaurant } from '@/types';
 import { myRestaurantKeys } from './queryKeys';
+
+/**
+ * After the owner saves their restaurant, refresh their own copy and every public restaurant
+ * query (search results and detail pages show the menu, prices and delivery fee).
+ */
+const useInvalidateRestaurant = () => {
+    const queryClient = useQueryClient();
+    return () =>
+        Promise.all([
+            queryClient.invalidateQueries({ queryKey: myRestaurantKeys.detail() }),
+            queryClient.invalidateQueries({ queryKey: restaurantKeys.all }),
+        ]);
+};
 
 export const useCreateMyRestaurant = () => {
     const api = useAuthedApi();
+    const invalidate = useInvalidateRestaurant();
 
     const { mutate: createRestaurant, isPending } = useMutation({
         mutationFn: (restaurantFormData: FormData) =>
             api<Restaurant>('/api/my/restaurant', { method: 'POST', body: restaurantFormData }),
         onSuccess: () => {
             toast.success('Restaurant Created.');
+            return invalidate();
         },
         onError: () => {
             toast.error('Unable to create restaurant');
@@ -34,12 +50,14 @@ export const useGetMyRestaurant = () => {
 
 export const useUpdateRestaurant = () => {
     const api = useAuthedApi();
+    const invalidate = useInvalidateRestaurant();
 
     const { mutate: updateRestaurant, isPending } = useMutation({
         mutationFn: (restaurantFormData: FormData) =>
             api<Restaurant>('/api/my/restaurant', { method: 'PUT', body: restaurantFormData }),
         onSuccess: () => {
             toast.success('Restaurant Updated.');
+            return invalidate();
         },
         onError: () => {
             toast.error('Unable to update restaurant');
@@ -62,20 +80,22 @@ export const useGetMyRestaurantOrders = () => {
 
 type UpdateOrderStatusRequest = {
     orderId: string;
-    status: string;
+    status: OrderStatus;
 };
 
 export const useUpdateOrderStatus = () => {
     const api = useAuthedApi();
+    const queryClient = useQueryClient();
 
     const { mutateAsync: updateRestaurantStatus, isPending } = useMutation({
         mutationFn: ({ orderId, status }: UpdateOrderStatusRequest) =>
-            api<Restaurant>(`/api/my/restaurant/order/${orderId}/status`, {
+            api<Order>(`/api/my/restaurant/order/${orderId}/status`, {
                 method: 'PATCH',
                 body: { status },
             }),
         onSuccess: () => {
             toast.success('Order updated');
+            return queryClient.invalidateQueries({ queryKey: myRestaurantKeys.orders() });
         },
         onError: () => {
             toast.error('An error occurred while updating the order');

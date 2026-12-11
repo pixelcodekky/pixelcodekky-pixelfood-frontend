@@ -28,8 +28,12 @@ const OrderItemCard = ({ order }: Props) => {
     }, [order.status]);
 
     const handleStatusChange = async (newStatus: OrderStatus) => {
-        await updateRestaurantStatus({ orderId: order._id as string, status: newStatus });
-        setStatus(newStatus);
+        try {
+            await updateRestaurantStatus({ orderId: order._id as string, status: newStatus });
+            setStatus(newStatus);
+        } catch {
+            // The mutation already shows an error toast; keep the previous status.
+        }
     };
 
     const getTime = () => {
@@ -68,8 +72,8 @@ const OrderItemCard = ({ order }: Props) => {
             </CardHeader>
             <CardContent className="flex flex-col gap-6">
                 <div className="flex flex-col gap-2">
-                    {order.cartItems.map((cartItem, index) => (
-                        <span key={index}>
+                    {order.cartItems.map((cartItem) => (
+                        <span key={cartItem.menuItemId}>
                             <Badge variant="outline" className="mr-2">
                                 {cartItem.quantity}
                             </Badge>
@@ -89,7 +93,9 @@ const OrderItemCard = ({ order }: Props) => {
                         </SelectTrigger>
                         <SelectContent position="popper">
                             {ORDER_STATUS.map((ostatus) => (
-                                <SelectItem value={ostatus.value}>{ostatus.label}</SelectItem>
+                                <SelectItem key={ostatus.value} value={ostatus.value}>
+                                    {ostatus.label}
+                                </SelectItem>
                             ))}
                         </SelectContent>
                     </Select>

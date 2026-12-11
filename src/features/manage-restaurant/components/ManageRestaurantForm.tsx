@@ -10,6 +10,7 @@ import ImageSection from './ImageSection';
 import DetailsSection from './DetailsSection';
 import { Restaurant } from '@/types';
 import { RestaurantFormData, RestaurantFormSchema } from '../schemas';
+import { toFormData, toFormValues } from '../lib/restaurantForm';
 import { useEffect } from 'react';
 import { toast } from 'sonner';
 
@@ -29,47 +30,10 @@ const ManageRestaurantForm = ({ restaurant, onSave, isLoading }: Props) => {
     });
 
     useEffect(() => {
-        if (!restaurant) return;
-
-        const deliveryPriceMap = Math.round(restaurant.deliveryPrice / 100);
-
-        const menuItemMap = restaurant.menuItems.map((item) => ({
-            ...item,
-            price: Math.round(item.price / 100),
-        }));
-
-        const restaurantMap = {
-            ...restaurant,
-            deliveryPrice: deliveryPriceMap,
-            menuItems: menuItemMap,
-        };
-
-        form.reset(restaurantMap);
+        if (restaurant) form.reset(toFormValues(restaurant));
     }, [restaurant, form]);
 
-    const onSubmit = (formDataJson: RestaurantFormData) => {
-        const formData = new FormData();
-
-        formData.append('restaurantName', formDataJson.restaurantName);
-        formData.append('city', formDataJson.city);
-        formData.append('country', formDataJson.country);
-
-        formData.append('deliveryPrice', (formDataJson.deliveryPrice * 100).toString());
-        formData.append('estimatedDeliveryTime', formDataJson.estimatedDeliveryTime.toString());
-        formDataJson.cuisines.forEach((cuisine, index) => {
-            formData.append(`cuisines[${index}]`, cuisine);
-        });
-        formDataJson.menuItems.forEach((menuItem, index) => {
-            formData.append(`menuItems[${index}][name]`, menuItem.name);
-            formData.append(`menuItems[${index}][price]`, (menuItem.price * 100).toString());
-        });
-
-        if (formDataJson.imageFile) {
-            formData.append(`imageFile`, formDataJson.imageFile);
-        }
-
-        onSave(formData);
-    };
+    const onSubmit = (values: RestaurantFormData) => onSave(toFormData(values));
 
     const onInvalid = (errors: FieldErrors<RestaurantFormData>) => {
         console.log(errors);

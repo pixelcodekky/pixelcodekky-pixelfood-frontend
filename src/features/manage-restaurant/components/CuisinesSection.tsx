@@ -19,8 +19,8 @@ export const CuisinesSection = () => {
                     render={({ field }) => (
                         <FormItem>
                             <div className="grid md:grid-cols-5 gap-1">
-                                {cuisineList.map((item, index) => (
-                                    <div key={index.toString()}>
+                                {cuisineList.map((item) => (
+                                    <div key={item}>
                                         <CuisineCheckbox cuisine={item} field={field} />
                                     </div>
                                 ))}

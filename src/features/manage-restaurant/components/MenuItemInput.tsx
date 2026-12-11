@@ -42,9 +42,13 @@ const MenuItemInput = ({ index, removeMenuItem }: Props) => {
                     </FormItem>
                 )}
             />
-            {/* <Button type='button' onClick={removeMenuItem} className='bg-red-500 mx-h-fit'>Remove</Button> */}
-            <Button type="button" className="bg-white hover:bg-white">
-                <Trash onClick={removeMenuItem} className="text-red-500 hover:text-red-600 h-fit" />
+            <Button
+                type="button"
+                onClick={removeMenuItem}
+                aria-label={`Remove menu item ${index + 1}`}
+                className="bg-white hover:bg-white"
+            >
+                <Trash className="text-red-500 hover:text-red-600 h-fit" />
             </Button>
         </div>
     );

@@ -24,9 +24,9 @@ export const ManageRestaurantPage = () => {
             </TabsList>
 
             <TabsContent value="orders" className="space-y-5 bg-gray-50 rounded-lg">
-                <h2 className="text-2xl font-bold ">{orders?.length} active orders</h2>
+                <h2 className="text-2xl font-bold">{orders?.length ?? 0} active orders</h2>
                 {!ordersLoading &&
-                    orders?.map((order, index) => <OrderItemCard key={index} order={order} />)}
+                    orders?.map((order) => <OrderItemCard key={order._id} order={order} />)}
             </TabsContent>
             <TabsContent value="manage_restaurant" className="space-y-5 bg-gray-50 rounded-lg">
                 <ManageRestaurantForm

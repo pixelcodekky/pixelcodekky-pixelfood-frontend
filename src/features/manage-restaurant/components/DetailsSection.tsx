@@ -66,7 +66,7 @@ const DetailsSection = () => {
                     name="deliveryPrice"
                     render={({ field }) => (
                         <FormItem className="max-w-[25%]">
-                            <FormLabel>Delivery Pice (SGD)</FormLabel>
+                            <FormLabel>Delivery Price (SGD)</FormLabel>
                             <FormControl>
                                 <Input {...field} className="bg-white" placeholder="3" />
                             </FormControl>

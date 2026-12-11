@@ -22,6 +22,7 @@ const MenuSection = () => {
                 type="button"
                 className="bg-white-500 hover:bg-green-100"
                 onClick={() => append({ name: '', price: 0 })}
+                aria-label="Add menu item"
             >
                 <Plus className="text-green-600"></Plus>
             </Button>
@@ -30,9 +31,9 @@ const MenuSection = () => {
                 name="menuItems"
                 render={() => (
                     <FormItem className="flex flex-col gap-2">
-                        {fields.map((_, idx) => (
+                        {fields.map((field, idx) => (
                             <MenuItemInput
-                                key={idx}
+                                key={field.id}
                                 index={idx}
                                 removeMenuItem={() => remove(idx)}
                             />
