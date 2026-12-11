@@ -1,12 +1,12 @@
-import { useLocation, useNavigate } from "react-router-dom";
-import MobileNav from "./MobileNav";
-import MainNav from "./MainNav";
+import { useLocation, useNavigate } from 'react-router-dom';
+import MobileNav from './MobileNav';
+import MainNav from './MainNav';
 import pixelfootphoto from '../assets/pixel_food_logo.png';
-import { MapPin, Pencil, X } from "lucide-react";
-import { useAppSelector } from "@/statemgmt/hooks";
-import { HoverItem } from "@/animotion/AnimatedPage";
-import { useDispatch } from "react-redux";
-import { EditLocationSelector, setIsEdit } from "@/statemgmt/location/EditLocationSlice";
+import { MapPin, Pencil, X } from 'lucide-react';
+import { useAppSelector } from '@/statemgmt/hooks';
+import { HoverItem } from '@/animotion/AnimatedPage';
+import { useDispatch } from 'react-redux';
+import { EditLocationSelector, setIsEdit } from '@/statemgmt/location/EditLocationSlice';
 
 const Header = () => {
     const location = useLocation();
@@ -19,7 +19,7 @@ const Header = () => {
 
     const handleLocationClick = () => {
         dispatch(setIsEdit());
-    }
+    };
 
     const handleLogo = () => {
         if (profileState.full_value === '') {
@@ -27,7 +27,7 @@ const Header = () => {
         } else {
             navigate(`/search/${profileState.lng}/${profileState.lat}`);
         }
-    }
+    };
 
     const renderAddress = () => {
         if (!profileState.full_value || !isSearchRoute) return null;
@@ -46,15 +46,16 @@ const Header = () => {
                         <label className="text-sm font-bold cursor-pointer truncate max-w-[260px]">
                             {profileState.full_value}
                         </label>
-                        {isEditLocation.isEdit
-                            ? <X size={15} strokeWidth={2.5} />
-                            : <Pencil size={15} />
-                        }
+                        {isEditLocation.isEdit ? (
+                            <X size={15} strokeWidth={2.5} />
+                        ) : (
+                            <Pencil size={15} />
+                        )}
                     </div>
                 </div>
             </HoverItem>
         );
-    }
+    };
 
     return (
         <div className="p-4 border-b-2 border-b-white-800 py-3 shadow-md">
@@ -84,11 +85,9 @@ const Header = () => {
                 />
                 <MobileNav />
             </div>
-            <div className="flex md:hidden justify-center items-center mt-1">
-                {renderAddress()}
-            </div>
+            <div className="flex md:hidden justify-center items-center mt-1">{renderAddress()}</div>
         </div>
-    )
-}
+    );
+};
 
 export default Header;

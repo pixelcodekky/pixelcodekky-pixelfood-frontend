@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useState } from "react";
-import { useGeocodingForward } from "@/api/GeocodingApi";
-import { Feature, SearchResultType } from "@/types";
-import { useDebounce } from "./Utilities";
+import { useCallback, useEffect, useState } from 'react';
+import { useGeocodingForward } from '@/api/GeocodingApi';
+import { Feature, SearchResultType } from '@/types';
+import { useDebounce } from './Utilities';
 
 const initialState: SearchResultType = {
     value: '',
@@ -12,8 +12,8 @@ const initialState: SearchResultType = {
 };
 
 export const useGeocodingSearch = () => {
-    const [inputValue, setInputValue] = useState("");
-    const [debounceInput, setDebounceInput] = useState("");
+    const [inputValue, setInputValue] = useState('');
+    const [debounceInput, setDebounceInput] = useState('');
     const [isSelected, setIsSelected] = useState(false);
     const [hideSuggestion, setHideSuggestion] = useState(true);
     const [geocodingCollection, setGeocodingCollection] = useState<Feature[]>([]);
@@ -27,7 +27,7 @@ export const useGeocodingSearch = () => {
     const handleOnChange = async (value: string) => {
         if (value.length === 0) {
             setHideSuggestion(true);
-            setInputValue("");
+            setInputValue('');
             setIsSelected(false);
             clearDebounce();
         } else if (!isSelected) {
@@ -36,14 +36,21 @@ export const useGeocodingSearch = () => {
         }
     };
 
-    const { debounceFunction, clearDebounce, isLoading: isDebounceLoading } = useDebounce(handleOnChange);
+    const {
+        debounceFunction,
+        clearDebounce,
+        isLoading: isDebounceLoading,
+    } = useDebounce(handleOnChange);
 
     // Pass this as SetInputValue to SearchBarGeolocation so the input update
     // and debounce trigger happen together on every keystroke.
-    const onChange = useCallback((value: string) => {
-        setInputValue(value);
-        debounceFunction(value);
-    }, [debounceFunction]);
+    const onChange = useCallback(
+        (value: string) => {
+            setInputValue(value);
+            debounceFunction(value);
+        },
+        [debounceFunction],
+    );
 
     useEffect(() => {
         if (geocodeForward?.payload?.length > 0) {
@@ -66,7 +73,7 @@ export const useGeocodingSearch = () => {
     const clearSearch = useCallback(() => {
         setGeocodingCollection([]);
         setHideSuggestion(true);
-        setInputValue("");
+        setInputValue('');
         setIsSelected(false);
         clearDebounce();
     }, [clearDebounce]);

@@ -1,4 +1,4 @@
-import { configureStore, combineReducers } from "@reduxjs/toolkit";
+import { configureStore, combineReducers } from '@reduxjs/toolkit';
 import {
     persistStore,
     persistReducer,
@@ -8,15 +8,15 @@ import {
     PERSIST,
     PURGE,
     REGISTER,
-  } from 'redux-persist';
+} from 'redux-persist';
 import storage from 'redux-persist/lib/storage';
 
-import MapViewSlice from "./map/MapViewSlice";
-import SearchPageReducer from "./map/SearchPageSlice";
-import RestaurantReducer from "./restaurant/RestaurantReducer";
-import ProfileReducer from "./profile/ProfileReducer";
-import EditLocationSlice from "./location/EditLocationSlice";
-import CartReducer from "./cart/CartSlice";
+import MapViewSlice from './map/MapViewSlice';
+import SearchPageReducer from './map/SearchPageSlice';
+import RestaurantReducer from './restaurant/RestaurantReducer';
+import ProfileReducer from './profile/ProfileReducer';
+import EditLocationSlice from './location/EditLocationSlice';
+import CartReducer from './cart/CartSlice';
 
 //Redux config
 // export const store = configureStore({
@@ -33,10 +33,10 @@ import CartReducer from "./cart/CartSlice";
 const persistConfig = {
     key: 'pixelfoodStateRoot',
     storage,
-    whitelist: ['map', 'profile']
-}
+    whitelist: ['map', 'profile'],
+};
 
-const rootReducer = combineReducers({
+export const rootReducer = combineReducers({
     map: MapViewSlice,
     searchPage: SearchPageReducer,
     restaurants: RestaurantReducer,
@@ -49,11 +49,12 @@ const persistedReducer = persistReducer(persistConfig, rootReducer);
 
 export const store = configureStore({
     reducer: persistedReducer,
-    middleware: (getDefaultMiddleware) => getDefaultMiddleware({
-        serializableCheck: {
-            ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER]
-        },
-    }),
+    middleware: (getDefaultMiddleware) =>
+        getDefaultMiddleware({
+            serializableCheck: {
+                ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
+            },
+        }),
 });
 
 export const persistor = persistStore(store);
@@ -62,4 +63,3 @@ export const persistor = persistStore(store);
 //export const useAppSelector: TypedUseSelectorHook<ReturnType<typeof store.getState>> = useSelector;
 export type AppDispatch = typeof store.dispatch;
 export type RootState = ReturnType<typeof store.getState>;
-

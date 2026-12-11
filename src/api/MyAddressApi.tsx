@@ -1,7 +1,7 @@
-import { UserAddress } from "@/types";
-import { useAuth0 } from "@auth0/auth0-react";
-import { useMutation, useQuery } from "react-query";
-import { toast } from "sonner";
+import { UserAddress } from '@/types';
+import { useAuth0 } from '@auth0/auth0-react';
+import { useMutation, useQuery } from 'react-query';
+import { toast } from 'sonner';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
@@ -11,21 +11,29 @@ export const useCreateAddress = () => {
     const createMyAddressRequest = async (address: FormData) => {
         const accessToken = await getAccessTokenSilently();
         const res = await fetch(`${API_BASE_URL}/api/my/address`, {
-            method: "POST",
+            method: 'POST',
             headers: { Authorization: `Bearer ${accessToken}` },
             body: address,
         });
-        if (!res.ok) throw new Error("Error creating address");
+        if (!res.ok) throw new Error('Error creating address');
         return await res.json();
-    }
+    };
 
-    const { isLoading, isSuccess, mutate: createAddress } = useMutation(createMyAddressRequest, {
-        onSuccess: () => { toast.success("New address has been added"); },
-        onError: () => { toast.error("Error creating address"); },
+    const {
+        isLoading,
+        isSuccess,
+        mutate: createAddress,
+    } = useMutation(createMyAddressRequest, {
+        onSuccess: () => {
+            toast.success('New address has been added');
+        },
+        onError: () => {
+            toast.error('Error creating address');
+        },
     });
 
     return { isLoading, isSuccess, createAddress };
-}
+};
 
 export const useUpdateAddress = () => {
     const { getAccessTokenSilently } = useAuth0();
@@ -33,47 +41,58 @@ export const useUpdateAddress = () => {
     const updateMyAddressRequest = async (address: FormData) => {
         const accessToken = await getAccessTokenSilently();
         const res = await fetch(`${API_BASE_URL}/api/my/address`, {
-            method: "PUT",
+            method: 'PUT',
             headers: { Authorization: `Bearer ${accessToken}` },
             body: address,
         });
-        if (!res.ok) throw new Error("Error updating address");
+        if (!res.ok) throw new Error('Error updating address');
         return await res.json();
-    }
+    };
 
-    const { isLoading, isSuccess, mutate: updateAddress } = useMutation(updateMyAddressRequest, {
-        onSuccess: () => { toast.success("Address has been updated"); },
-        onError: () => { toast.error("Error updating address"); },
+    const {
+        isLoading,
+        isSuccess,
+        mutate: updateAddress,
+    } = useMutation(updateMyAddressRequest, {
+        onSuccess: () => {
+            toast.success('Address has been updated');
+        },
+        onError: () => {
+            toast.error('Error updating address');
+        },
     });
 
     return { isLoading, isSuccess, updateAddress };
-}
+};
 
-export const useGetUserAddress = (Id = "") => {
+export const useGetUserAddress = (Id = '') => {
     const { getAccessTokenSilently, isAuthenticated } = useAuth0();
 
     const getAddressRequest = async (): Promise<UserAddress[]> => {
-        const pathname = Id ? `/api/my/address/${Id}` : "/api/my/address";
+        const pathname = Id ? `/api/my/address/${Id}` : '/api/my/address';
         const accessToken = await getAccessTokenSilently();
         const res = await fetch(`${API_BASE_URL}${pathname}`, {
-            method: "GET",
+            method: 'GET',
             headers: { Authorization: `Bearer ${accessToken}` },
         });
-        if (!res.ok) throw new Error("Error getting address");
+        if (!res.ok) throw new Error('Error getting address');
         return await res.json();
-    }
+    };
 
-    const { isError, isLoading, data: getAddress, refetch } = useQuery(
-        ['fetchAddress', Id],
-        getAddressRequest,
-        {
-            onError: () => { toast.error("Error getting address"); },
-            enabled: isAuthenticated,
-        }
-    );
+    const {
+        isError,
+        isLoading,
+        data: getAddress,
+        refetch,
+    } = useQuery(['fetchAddress', Id], getAddressRequest, {
+        onError: () => {
+            toast.error('Error getting address');
+        },
+        enabled: isAuthenticated,
+    });
 
     return { isLoading, isError, getAddress, refetch };
-}
+};
 
 export const useRemoveAddress = () => {
     const { getAccessTokenSilently } = useAuth0();
@@ -81,15 +100,17 @@ export const useRemoveAddress = () => {
     const removeAddress = async (Id: string): Promise<void> => {
         const accessToken = await getAccessTokenSilently();
         const res = await fetch(`${API_BASE_URL}/api/my/address/${Id}`, {
-            method: "DELETE",
+            method: 'DELETE',
             headers: { Authorization: `Bearer ${accessToken}` },
         });
         if (!res.ok) throw new Error(`Error removing address: ${res.statusText}`);
-    }
+    };
 
     const { isLoading, mutate: removeUserAddress } = useMutation(removeAddress, {
-        onError: () => { toast.error("Error removing address"); },
+        onError: () => {
+            toast.error('Error removing address');
+        },
     });
 
     return { isLoading, removeUserAddress };
-}
+};

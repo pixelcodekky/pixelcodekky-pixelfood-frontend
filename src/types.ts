@@ -7,13 +7,13 @@ export type User = {
     addressLine1: string;
     countryCode: string;
     mobileNumber: number;
-}
+};
 
 export type MenuItem = {
     _id: string;
     name: string;
     price: number;
-}
+};
 
 export type Restaurant = {
     _id: string;
@@ -35,9 +35,9 @@ export type Restaurant = {
         country: string;
         country_code: string;
         postcode: string;
-    },
-    distance?:number,
-}
+    };
+    distance?: number;
+};
 
 export type RestaurantAddress = {
     display_name: string;
@@ -48,58 +48,58 @@ export type RestaurantAddress = {
     country: string;
     country_code: string;
     postcode: string;
-}
+};
 
 export type RestaurantSearchResponse = {
-    data: Restaurant[],
+    data: Restaurant[];
     pagination: {
         total: number;
         page: number;
         pages: number;
-    },
-}
+    };
+};
 
-export type OrderStatus = "placed" | "paid" | "inProgress" | "outForDelivery" | "delivered"; 
+export type OrderStatus = 'placed' | 'paid' | 'inProgress' | 'outForDelivery' | 'delivered';
 
 export type Order = {
-    _id?: string,
-    restaurant: Restaurant
+    _id?: string;
+    restaurant: Restaurant;
     user: User;
     cartItems: {
-        menuItemId: string,
-        name: string,
+        menuItemId: string;
+        name: string;
         quantity: number;
-        price?:number;
-    }[],
+        price?: number;
+    }[];
     deliveryDetails: {
-      email:string;
-      name:string;
-      mobileNumber:number;
-      countryCode:string;
-      buildingName:string;
-      floor:string;
-      unitNumber:string;
-      deliveryInstruction:string;
-      fullName:string;
-      lat?: number;
-      lng?: number;
-    },
-    totalAmount:number;
+        email: string;
+        name: string;
+        mobileNumber: number;
+        countryCode: string;
+        buildingName: string;
+        floor: string;
+        unitNumber: string;
+        deliveryInstruction: string;
+        fullName: string;
+        lat?: number;
+        lng?: number;
+    };
+    totalAmount: number;
     status: OrderStatus;
     createdAt: Date;
-    restaurantId:string;
-    gst:number;
-    deliveryfee?:number;
-}
+    restaurantId: string;
+    gst: number;
+    deliveryfee?: number;
+};
 
 export interface ViewMapState {
     mapStyle: string;
     viewState: {
-        latitude: number,
-        longitude: number,
-        zoom: number,
-    }
-};
+        latitude: number;
+        longitude: number;
+        zoom: number;
+    };
+}
 
 export interface ShowonMap {
     current: boolean;
@@ -107,10 +107,10 @@ export interface ShowonMap {
 
 export type SearchState = {
     searchQuery: string;
-    page:number;
+    page: number;
     selectedCuisines: string[];
     sortOption: string;
-}
+};
 
 export type GeocodingResult = {
     full_address: string;
@@ -118,136 +118,138 @@ export type GeocodingResult = {
     longitude: number;
     latitude: number;
     postcode: string;
-}
+};
 
 export interface GeocodedFeature {
-    type: "FeatureCollection";
+    type: 'FeatureCollection';
     features: Feature[];
     attribution: string;
 }
 
 export interface Feature {
-  type: string;
-  id: string;
-  geometry: {
     type: string;
-    coordinates: [number, number]; // [longitude, latitude]
-  };
-  properties: {
-      bbox?:[],
-    mapbox_id: string;
-    feature_type: string; // Can be "address" or "street"
-    full_address: string;
-    name: string;
-    name_preferred: string;
-    coordinates: {
-      longitude: number;
-      latitude: number;
-      accuracy?: string; // Optional property for "address" features
-      routable_points?: Array<{
-        name: string;
-        latitude: number;
-        longitude: number;
-      }>; // Optional property for "address" features
+    id: string;
+    geometry: {
+        type: string;
+        coordinates: [number, number]; // [longitude, latitude]
     };
-    place_formatted: string;
-    match_code?: { // Optional property for "address" features
-      address_number: string;
-      street: string;
-      postcode:string;
-      place:string;
-      region: string;
-      locality:string;
-      country: string;
-      confidence: string;
+    properties: {
+        bbox?: [];
+        mapbox_id: string;
+        feature_type: string; // Can be "address" or "street"
+        full_address: string;
+        name: string;
+        name_preferred: string;
+        coordinates: {
+            longitude: number;
+            latitude: number;
+            accuracy?: string; // Optional property for "address" features
+            routable_points?: Array<{
+                name: string;
+                latitude: number;
+                longitude: number;
+            }>; // Optional property for "address" features
+        };
+        place_formatted: string;
+        match_code?: {
+            // Optional property for "address" features
+            address_number: string;
+            street: string;
+            postcode: string;
+            place: string;
+            region: string;
+            locality: string;
+            country: string;
+            confidence: string;
+        };
+        context: {
+            address?: {
+                // Optional property for "street" features
+                mapbox_id: string;
+                address_number: string;
+                street_name: string;
+                name: string;
+            };
+            street: {
+                mapbox_id: string;
+                name: string;
+            };
+            postcode: {
+                mapbox_id: string;
+                name: string;
+            };
+            locality: {
+                mapbox_id: string;
+                name: string;
+                wikidata_id?: string; // Optional property
+            };
+            place: {
+                mapbox_id: string;
+                name: string;
+                wikidata_id?: string; // Optional property
+            };
+            district?: {
+                // Optional property
+                mapbox_id: string;
+                name: string;
+                wikidata_id?: string; // Optional property
+            };
+            region: {
+                mapbox_id: string;
+                name: string;
+                wikidata_id: string;
+                region_code: string;
+                region_code_full: string;
+            };
+            country: {
+                mapbox_id: string;
+                name: string;
+                wikidata_id: string;
+                country_code: string;
+                country_code_alpha_3: string;
+            };
+        };
     };
-    context: {
-      address?: { // Optional property for "street" features
-        mapbox_id: string;
-        address_number: string;
-        street_name: string;
-        name: string;
-      };
-      street: {
-        mapbox_id: string;
-        name: string;
-      };
-      postcode: {
-        mapbox_id: string;
-        name: string;
-      };
-      locality: {
-        mapbox_id: string;
-        name: string;
-        wikidata_id?: string; // Optional property
-      };
-      place: {
-        mapbox_id: string;
-        name: string;
-        wikidata_id?: string; // Optional property
-      };
-      district?: { // Optional property
-        mapbox_id: string;
-        name: string;
-        wikidata_id?: string; // Optional property
-      };
-      region: {
-        mapbox_id: string;
-        name: string;
-        wikidata_id: string;
-        region_code: string;
-        region_code_full: string;
-      };
-      country: {
-        mapbox_id: string;
-        name: string;
-        wikidata_id: string;
-        country_code: string;
-        country_code_alpha_3: string;
-      };
-    };
-  };
 }
 
 export type SearchResultType = {
-  value: string;
-  key: string;
-  full_value: string;
-  lat:number;
-  lng:number;
-}
+    value: string;
+    key: string;
+    full_value: string;
+    lat: number;
+    lng: number;
+};
 
 export type UserAddress = {
-  _id: string;
-  user:string;
-  buildingName:string;
-  floor:string;
-  unitNumber:string;
-  deliveryInstruction:string;
-  postalcode?:string;
-  lon:number;
-  lat:number;
-  isDefault:boolean;
-  addressName:string;
-  fullName:string;
-}
+    _id: string;
+    user: string;
+    buildingName: string;
+    floor: string;
+    unitNumber: string;
+    deliveryInstruction: string;
+    postalcode?: string;
+    lon: number;
+    lat: number;
+    isDefault: boolean;
+    addressName: string;
+    fullName: string;
+};
 
 export type GetUserAddressPara = {
-  _Id?: string;
-}
+    _Id?: string;
+};
 
 export type UserAddressRequest = {
-  _Id:string;
-  user:string;
-  buildingName:string;
-  floor:string;
-  unitNumber:string;
-  deliveryInstruction:string;
-  postalcode:string;
-  lon:number;
-  lat:number;
-  isDefault:boolean;
-  addressName:string;
-  fullName:string;
-}
-
+    _Id: string;
+    user: string;
+    buildingName: string;
+    floor: string;
+    unitNumber: string;
+    deliveryInstruction: string;
+    postalcode: string;
+    lon: number;
+    lat: number;
+    isDefault: boolean;
+    addressName: string;
+    fullName: string;
+};

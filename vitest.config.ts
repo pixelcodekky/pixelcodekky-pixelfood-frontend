@@ -1,0 +1,20 @@
+import { defineConfig, mergeConfig } from 'vitest/config';
+import viteConfig from './vite.config';
+
+export default mergeConfig(
+    viteConfig,
+    defineConfig({
+        test: {
+            environment: 'jsdom',
+            setupFiles: ['src/test/setup.ts'],
+            env: { VITE_GST_PERCENT: '9' },
+            css: false,
+            include: ['src/**/*.test.{ts,tsx}'],
+            coverage: {
+                provider: 'v8',
+                include: ['src/**/*.{ts,tsx}'],
+                exclude: ['src/components/ui/**', 'src/test/**', 'src/**/*.test.{ts,tsx}'],
+            },
+        },
+    }),
+);

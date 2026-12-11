@@ -1,6 +1,6 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
-import './global.css'
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import './global.css';
 import { BrowserRouter as Router } from 'react-router-dom';
 import AppRoutes from './AppRoutes';
 import Auth0ProviderWithNavigate from './auth/Auth0ProviderWithNavigate';
@@ -12,30 +12,29 @@ import { store, persistor } from './statemgmt/store';
 import { PersistGate } from 'redux-persist/integration/react';
 
 const queryClient = new QueryClient({
-  defaultOptions:{
-    queries: {
-      refetchOnWindowFocus: false,
+    defaultOptions: {
+        queries: {
+            refetchOnWindowFocus: false,
+        },
     },
-  }
-})
-
+});
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <Provider store={store}>
-      <PersistGate loading={null} persistor={persistor}>
-        <Router>
-          <QueryClientProvider client={queryClient}>
-            <Auth0ProviderWithNavigate>
-              {/* <GlobalAnimation>
+    <React.StrictMode>
+        <Provider store={store}>
+            <PersistGate loading={null} persistor={persistor}>
+                <Router>
+                    <QueryClientProvider client={queryClient}>
+                        <Auth0ProviderWithNavigate>
+                            {/* <GlobalAnimation>
                 <AppRoutes />
               </GlobalAnimation> */}
-              <AppRoutes />
-              <Toaster visibleToasts={1} position='bottom-right' richColors/>
-            </Auth0ProviderWithNavigate>
-          </QueryClientProvider>
-        </Router>
-      </PersistGate>
-    </Provider>
-  </React.StrictMode>,
+                            <AppRoutes />
+                            <Toaster visibleToasts={1} position="bottom-right" richColors />
+                        </Auth0ProviderWithNavigate>
+                    </QueryClientProvider>
+                </Router>
+            </PersistGate>
+        </Provider>
+    </React.StrictMode>,
 );

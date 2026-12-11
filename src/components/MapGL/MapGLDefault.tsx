@@ -1,11 +1,11 @@
-import {useState, useMemo, useEffect, useRef, useCallback} from 'react';
+import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
 import Map, {
-  Marker,
-  Popup,
-  NavigationControl,
-  GeolocateControl,
-  MapRef,
-  ViewStateChangeEvent,
+    Marker,
+    Popup,
+    NavigationControl,
+    GeolocateControl,
+    MapRef,
+    ViewStateChangeEvent,
 } from 'react-map-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
 import { useDispatch } from 'react-redux';
@@ -20,9 +20,26 @@ import Pin from '../MapResource/Pin';
 const TOKEN = import.meta.env.VITE_MAPBOX_API_KEY;
 
 const EMPTY_RESTAURANT: Restaurant = {
-    _id: '', user: '', restaurantName: '', city: '', country: '',
-    deliveryPrice: 0, estimatedDeliveryTime: 0, cuisines: [], menuItems: [], imageUrl: '',
-    address: { display_name: '', name: '', lat: 0, lon: 0, city: '', country: '', country_code: '', postcode: '' }
+    _id: '',
+    user: '',
+    restaurantName: '',
+    city: '',
+    country: '',
+    deliveryPrice: 0,
+    estimatedDeliveryTime: 0,
+    cuisines: [],
+    menuItems: [],
+    imageUrl: '',
+    address: {
+        display_name: '',
+        name: '',
+        lat: 0,
+        lon: 0,
+        city: '',
+        country: '',
+        country_code: '',
+        postcode: '',
+    },
 };
 
 interface PopupState {
@@ -36,25 +53,28 @@ export const MapGLDefault = () => {
     const profileState = useAppSelector((x) => x.profile);
     const searchStateSelector: SearchState = useAppSelector((s) => s.searchPage);
     const [searchState, setSearchState] = useState<SearchState>({
-      ...searchStateSelector,
-      page: 0
+        ...searchStateSelector,
+        page: 0,
     });
 
     const { results, isLoading } = useSearchRestaurants(searchState);
 
     // Fly to user's selected address — map owns its viewport, no state update needed
     useEffect(() => {
-      if (profileState.lat !== 0 && profileState.lng !== 0) {
-        mapRef.current?.flyTo({
-          center: [profileState.lng, profileState.lat],
-          zoom: 16,
-        });
-      }
+        if (profileState.lat !== 0 && profileState.lng !== 0) {
+            mapRef.current?.flyTo({
+                center: [profileState.lng, profileState.lat],
+                zoom: 16,
+            });
+        }
     }, [profileState.lat, profileState.lng]);
 
     // Sync cuisine filter changes
     useEffect(() => {
-      setSearchState((prev) => ({ ...prev, selectedCuisines: searchStateSelector.selectedCuisines }));
+        setSearchState((prev) => ({
+            ...prev,
+            selectedCuisines: searchStateSelector.selectedCuisines,
+        }));
     }, [searchStateSelector.selectedCuisines]);
 
     const [popupInfo, setPopupInfo] = useState<PopupState>({ isOpen: false });
@@ -65,68 +85,69 @@ export const MapGLDefault = () => {
     mapStyleRef.current = mapState.mapStyle;
 
     // Sync final position to Redux only once the user stops moving — no per-frame renders
-    const onMoveEnd = useCallback((e: ViewStateChangeEvent) => {
-        dispatch(setViewport({
-            mapStyle: mapStyleRef.current,
-            viewState: {
-                latitude: e.viewState.latitude,
-                longitude: e.viewState.longitude,
-                zoom: e.viewState.zoom,
-            }
-        }));
-    }, [dispatch]);
+    const onMoveEnd = useCallback(
+        (e: ViewStateChangeEvent) => {
+            dispatch(
+                setViewport({
+                    mapStyle: mapStyleRef.current,
+                    viewState: {
+                        latitude: e.viewState.latitude,
+                        longitude: e.viewState.longitude,
+                        zoom: e.viewState.zoom,
+                    },
+                }),
+            );
+        },
+        [dispatch],
+    );
 
     const RenderPopup = useMemo(() => {
-      if (!popupInfo.isOpen) return null;
-      const popupAddress = popupInfo.data?.address;
-      if (!popupAddress?.lat || !popupAddress?.lon) return null;
-      return (
-        <Popup
-          latitude={popupAddress.lat}
-          longitude={popupAddress.lon}
-          anchor='bottom'
-          onClose={() => setPopupInfo({ isOpen: false })}
-          closeButton={false}
-        >
-          <SearchResultCard restaurant={popupInfo.data ?? EMPTY_RESTAURANT} isPopup={false}/>
-        </Popup>
-      );
+        if (!popupInfo.isOpen) return null;
+        const popupAddress = popupInfo.data?.address;
+        if (!popupAddress?.lat || !popupAddress?.lon) return null;
+        return (
+            <Popup
+                latitude={popupAddress.lat}
+                longitude={popupAddress.lon}
+                anchor="bottom"
+                onClose={() => setPopupInfo({ isOpen: false })}
+                closeButton={false}
+            >
+                <SearchResultCard restaurant={popupInfo.data ?? EMPTY_RESTAURANT} isPopup={false} />
+            </Popup>
+        );
     }, [popupInfo]);
 
     const RenderCurrentLocation = useMemo(() => {
-      if (!profileState.full_value || !profileState.lat || !profileState.lng) return null;
-      return (
-        <Marker
-          latitude={profileState.lat}
-          longitude={profileState.lng}
-          anchor='top'
-        >
-          <CurrentPin className='animate-bounce' />
-        </Marker>
-      );
+        if (!profileState.full_value || !profileState.lat || !profileState.lng) return null;
+        return (
+            <Marker latitude={profileState.lat} longitude={profileState.lng} anchor="top">
+                <CurrentPin className="animate-bounce" />
+            </Marker>
+        );
     }, [profileState.lat, profileState.lng, profileState.full_value]);
 
     const RenderMarker = useMemo(() => {
-      return results?.data.map((d, i) => {
-          const address = d.address;
-          if (!address?.lat || !address?.lon) return null;
-          return (
-            <Marker
-              key={`${d._id}_${i}`}
-              style={{ cursor: 'pointer' }}
-              latitude={address.lat}
-              longitude={address.lon}
-              anchor='top'
-              onClick={(e) => {
-                  e.originalEvent.stopPropagation();
-                  setPopupInfo({ isOpen: true, data: d });
-                  mapRef.current?.flyTo({ center: [address.lon, address.lat] });
-              }}
-            >
-              <Pin size={28} />
-            </Marker>
-          );
-      });
+        return results?.data.map((d, i) => {
+            const address = d.address;
+            if (!address?.lat || !address?.lon) return null;
+            return (
+                <Marker
+                    key={`${d._id}_${i}`}
+                    style={{ cursor: 'pointer' }}
+                    latitude={address.lat}
+                    longitude={address.lon}
+                    anchor="top"
+                    onClick={(e) => {
+                        e.originalEvent.stopPropagation();
+                        setPopupInfo({ isOpen: true, data: d });
+                        mapRef.current?.flyTo({ center: [address.lon, address.lat] });
+                    }}
+                >
+                    <Pin size={28} />
+                </Marker>
+            );
+        });
     }, [results]);
 
     const restaurantCount = results?.data.length ?? 0;
@@ -140,34 +161,31 @@ export const MapGLDefault = () => {
             )}
 
             <Map
-              initialViewState={{
-                latitude: mapState.viewState?.latitude ?? 1.3521,
-                longitude: mapState.viewState?.longitude ?? 103.8198,
-                zoom: mapState.viewState?.zoom ?? 14,
-              }}
-              ref={mapRef}
-              style={{ width: '100%', height: '43rem', position: 'relative', zIndex: 0 }}
-              reuseMaps={true}
-              mapStyle={mapState.mapStyle}
-              mapboxAccessToken={TOKEN}
-              onMoveEnd={onMoveEnd}
-              testMode={true}
+                initialViewState={{
+                    latitude: mapState.viewState?.latitude ?? 1.3521,
+                    longitude: mapState.viewState?.longitude ?? 103.8198,
+                    zoom: mapState.viewState?.zoom ?? 14,
+                }}
+                ref={mapRef}
+                style={{ width: '100%', height: '43rem', position: 'relative', zIndex: 0 }}
+                reuseMaps={true}
+                mapStyle={mapState.mapStyle}
+                mapboxAccessToken={TOKEN}
+                onMoveEnd={onMoveEnd}
+                testMode={true}
             >
-              <NavigationControl position='bottom-right' showCompass={false} />
-              <GeolocateControl
-                position='bottom-right'
-                showAccuracyCircle={false}
-                showUserLocation={true}
-                showUserHeading={true}
-              />
+                <NavigationControl position="bottom-right" showCompass={false} />
+                <GeolocateControl
+                    position="bottom-right"
+                    showAccuracyCircle={false}
+                    showUserLocation={true}
+                    showUserHeading={true}
+                />
 
-              {!isLoading && RenderMarker}
-              {popupInfo.isOpen && RenderPopup}
-              {RenderCurrentLocation}
+                {!isLoading && RenderMarker}
+                {popupInfo.isOpen && RenderPopup}
+                {RenderCurrentLocation}
             </Map>
         </div>
     );
-}
-
-
-
+};

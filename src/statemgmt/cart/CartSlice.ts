@@ -1,4 +1,4 @@
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 type CartState = {
     restaurantId: string | null;
@@ -11,7 +11,7 @@ const initialState: CartState = {
 };
 
 const CartSlice = createSlice({
-    name: "cart",
+    name: 'cart',
     initialState,
     reducers: {
         updateCart(state, action: PayloadAction<{ restaurantId: string; totalItems: number }>) {

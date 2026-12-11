@@ -238,19 +238,19 @@ Done when
 **Goal:** Claude can verify its own changes.
 
 Tasks
-- [ ] Install Vitest + jsdom + `@testing-library/react` + `@testing-library/user-event` + `@testing-library/jest-dom` + MSW
-- [ ] Scripts: `test`, `test:watch`, `test:coverage`
-- [ ] `src/test/setup.ts`, `src/test/utils.tsx` (render with Router + QueryClient + Redux store providers), `src/test/msw/handlers.ts`
-- [ ] First tests (pure logic first):
+- [x] Install Vitest + jsdom + `@testing-library/react` + `@testing-library/user-event` + `@testing-library/jest-dom` + MSW
+- [x] Scripts: `test`, `test:watch`, `test:coverage`
+- [x] `src/test/setup.ts`, `src/test/utils.tsx` (render with Router + QueryClient + Redux store providers), `src/test/msw/handlers.ts`
+- [x] First tests (pure logic first):
   - `haversineDistance`, `calculateDistanceHelper`
   - `CartSlice`, `EditLocationSlice`, `MapViewSlice` reducers
   - Zod schemas in `FormSchemas.ts` (SG phone regex, address)
   - `order_status_config` mapping
   - One component test: `MenuItem` / `OrderSummary` add-remove-total incl. GST
-- [ ] Fix lint to **0 problems**: `npm run lint -- --fix` first, then manual fixes (`exhaustive-deps` needs care — don't blindly add deps that cause loops; prefer restructuring)
-- [ ] Format the repo with Prettier in a **separate formatting-only commit**
-- [ ] Add `.claude/rules/testing.md`
-- [ ] Hook in `.claude/settings.json` — run formatter + eslint on each file Claude edits:
+- [x] Fix lint to **0 problems**: `npm run lint -- --fix` first, then manual fixes (`exhaustive-deps` needs care — don't blindly add deps that cause loops; prefer restructuring)
+- [x] Format the repo with Prettier in a **separate formatting-only commit**
+- [x] Add `.claude/rules/testing.md`
+- [x] Hook in `.claude/settings.json` — run formatter + eslint on each file Claude edits:
   ```json
   {
     "hooks": {
@@ -266,8 +266,8 @@ Tasks
   }
   ```
   `format-file.mjs` reads the hook JSON from stdin, takes `tool_input.file_path`, and runs `prettier --write` + `eslint --fix` only for `.ts/.tsx` files under `src/` (cross-platform, no `jq` needed).
-- [ ] `.github/workflows/ci.yml`: `npm ci` → `tsc --noEmit` → `lint` → `test` → `build` on PR
-- [ ] (Optional) Playwright smoke test: home → set location → search → open restaurant → add to cart
+- [x] `.github/workflows/ci.yml`: `npm ci` → `tsc --noEmit` → `lint` → `test` → `build` on PR
+- [ ] (Optional) Playwright smoke test: home → set location → search → open restaurant → add to cart — *skipped in Phase 2: needs real Auth0/Mapbox credentials; revisit with Playwright MCP in Phase 5*
 
 Prompt
 ```
@@ -278,8 +278,8 @@ Run npm run lint, npm run test, npm run build at the end of each step.
 ```
 
 Done when
-- [ ] `npm run lint` passes with 0 warnings
-- [ ] `npm run test` green, core logic covered
+- [x] `npm run lint` passes with 0 warnings
+- [x] `npm run test` green, core logic covered
 - [ ] CI green on the PR
 - [ ] Editing a file in Claude Code auto-formats it
 

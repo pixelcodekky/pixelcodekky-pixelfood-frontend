@@ -1,30 +1,37 @@
-import { Routes, Route, Navigate, useLocation } from "react-router-dom"
-import Layout from "./layouts/layout";
-import { HomePage } from "./pages/HomePage";
-import { AuthCallbackpage } from "./pages/AuthCallbackpage";
-import { UserProfilepage } from "./pages/UserProfilepage";
-import { ProtectedRoute } from "./auth/ProtectedRoute";
-import { ManageRestaurantPage } from "./pages/ManageRestaurantPage";
-import { SearchPage } from "./pages/SearchPage/SearchPage";
-import SearchPageLayout from "./pages/SearchPage/layout";
-import { MapPage } from "./pages/MapPage";
-import DetailPage from "./pages/DetailPage";
-import OrderStatusPage from "./pages/OrderStatusPage";
-import OrderTrackingPage from "./pages/Orders/OrderTrackingPage";
-import { AnimatedPage } from "./animotion/AnimatedPage";
-import BaseSearchPage from "./pages/SearchPage/BaseSearchPage";
-import OrderPageLayout from "./pages/Orders/OrderPageLayout";
-import AddressPage from "./pages/Address/AddressPage";
-import AddressListPage from "./pages/Address/AddressListPage";
-
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import Layout from './layouts/layout';
+import { HomePage } from './pages/HomePage';
+import { AuthCallbackpage } from './pages/AuthCallbackpage';
+import { UserProfilepage } from './pages/UserProfilepage';
+import { ProtectedRoute } from './auth/ProtectedRoute';
+import { ManageRestaurantPage } from './pages/ManageRestaurantPage';
+import { SearchPage } from './pages/SearchPage/SearchPage';
+import SearchPageLayout from './pages/SearchPage/layout';
+import { MapPage } from './pages/MapPage';
+import DetailPage from './pages/DetailPage';
+import OrderStatusPage from './pages/OrderStatusPage';
+import OrderTrackingPage from './pages/Orders/OrderTrackingPage';
+import { AnimatedPage } from './animotion/AnimatedPage';
+import BaseSearchPage from './pages/SearchPage/BaseSearchPage';
+import OrderPageLayout from './pages/Orders/OrderPageLayout';
+import AddressPage from './pages/Address/AddressPage';
+import AddressListPage from './pages/Address/AddressListPage';
 
 const AppRoutes = () => {
     const location = useLocation();
-    return(
+    return (
         <Routes key={location.pathname} location={location}>
-            <Route path="/" element={<Layout showHero><HomePage/></Layout>} />
-            <Route path='/auth_callback/:returnTo?' element={<AuthCallbackpage/>} />
-            <Route path='/search/:lng/:lat'
+            <Route
+                path="/"
+                element={
+                    <Layout showHero>
+                        <HomePage />
+                    </Layout>
+                }
+            />
+            <Route path="/auth_callback/:returnTo?" element={<AuthCallbackpage />} />
+            <Route
+                path="/search/:lng/:lat"
                 element={
                     <SearchPageLayout showHero={false}>
                         <AnimatedPage>
@@ -35,7 +42,8 @@ const AppRoutes = () => {
                     </SearchPageLayout>
                 }
             />
-            <Route path='/search/:lng/:lat/map'
+            <Route
+                path="/search/:lng/:lat/map"
                 element={
                     <SearchPageLayout showHero={false}>
                         <AnimatedPage>
@@ -46,10 +54,15 @@ const AppRoutes = () => {
                     </SearchPageLayout>
                 }
             />
-            <Route path='/detail/:restaurantId' element={<Layout showHero={false}><DetailPage /></Layout> } />
-            <Route element={
-                <ProtectedRoute />
-            }>
+            <Route
+                path="/detail/:restaurantId"
+                element={
+                    <Layout showHero={false}>
+                        <DetailPage />
+                    </Layout>
+                }
+            />
+            <Route element={<ProtectedRoute />}>
                 <Route
                     path="/order_status"
                     element={
@@ -66,18 +79,28 @@ const AppRoutes = () => {
                         </OrderPageLayout>
                     }
                 />
-                <Route 
-                    path="/user_profile" 
-                    element={ <Layout showHero={false}>
-                        <UserProfilepage /></Layout> } />
-                <Route 
-                    path="/manage_restaurant" 
-                    element={ <Layout showHero={false}>
-                        <ManageRestaurantPage /></Layout> } />
-                <Route 
+                <Route
+                    path="/user_profile"
+                    element={
+                        <Layout showHero={false}>
+                            <UserProfilepage />
+                        </Layout>
+                    }
+                />
+                <Route
+                    path="/manage_restaurant"
+                    element={
+                        <Layout showHero={false}>
+                            <ManageRestaurantPage />
+                        </Layout>
+                    }
+                />
+                <Route
                     path="/address/:Id?"
                     element={
-                        <Layout showHero={false}><AddressPage /></Layout>
+                        <Layout showHero={false}>
+                            <AddressPage />
+                        </Layout>
                     }
                 />
                 <Route
@@ -86,14 +109,12 @@ const AppRoutes = () => {
                         <Layout showHero={false}>
                             <AddressListPage />
                         </Layout>
-                    } 
-                
+                    }
                 />
             </Route>
             <Route path="*" element={<Navigate to="/" />} />
         </Routes>
-        
-    )
-}
+    );
+};
 
 export default AppRoutes;

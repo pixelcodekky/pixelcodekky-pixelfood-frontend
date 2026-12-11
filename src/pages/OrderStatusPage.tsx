@@ -1,11 +1,11 @@
-import { useGetMyOrders } from "@/api/OrderApi"
-import LoadingSkeleton from "@/components/LoadingSkeleton";
-import OrderStatusDetails from "@/components/OrderStatusDetails";
-import OrderStatusHeader from "@/components/OrderStatusHeader";
-import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import { MapPin } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useGetMyOrders } from '@/api/OrderApi';
+import LoadingSkeleton from '@/components/LoadingSkeleton';
+import OrderStatusDetails from '@/components/OrderStatusDetails';
+import OrderStatusHeader from '@/components/OrderStatusHeader';
+import { Button } from '@/components/ui/button';
+import { Separator } from '@/components/ui/separator';
+import { MapPin } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 const OrderStatusPage = () => {
     const navigate = useNavigate();
@@ -13,18 +13,23 @@ const OrderStatusPage = () => {
 
     if (isLoading) return <LoadingSkeleton />;
 
-    if (isError) return (
-        <p className="text-center text-red-500 py-10">Failed to load orders. Please try again.</p>
-    );
+    if (isError)
+        return (
+            <p className="text-center text-red-500 py-10">
+                Failed to load orders. Please try again.
+            </p>
+        );
 
-    if (!orders || orders.length === 0) return (
-        <p className="text-center text-gray-500 py-10">No orders found.</p>
-    );
+    if (!orders || orders.length === 0)
+        return <p className="text-center text-gray-500 py-10">No orders found.</p>;
 
     return (
         <div className="flex flex-col items-center justify-center space-y-5 px-4 md:px-10">
             {orders.map((order) => (
-                <div key={order._id} className="w-full lg:w-1/2 space-y-3 bg-white border p-5 rounded-lg">
+                <div
+                    key={order._id}
+                    className="w-full lg:w-1/2 space-y-3 bg-white border p-5 rounded-lg"
+                >
                     <OrderStatusHeader order={order} />
                     <Separator />
                     <OrderStatusDetails order={order} />
@@ -51,6 +56,6 @@ const OrderStatusPage = () => {
             ))}
         </div>
     );
-}
+};
 
 export default OrderStatusPage;
