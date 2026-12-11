@@ -11,10 +11,13 @@ nearby restaurants (list or map) → cart → Stripe-hosted checkout → order t
 - `npm run dev` — Vite dev server
 - `npm run build` — `tsc` + `vite build`
 - `npx tsc --noEmit` — type-check only
-- `npm run lint` — ESLint, `--max-warnings 0` (currently failing, ~50 known problems; fixed in Phase 2 — don't add new ones)
-- `npm run format` / `npm run format:check` — Prettier (repo not yet formatted; format only files you touch)
-- Tests: none yet (Vitest arrives in Phase 2)
+- `npm run lint` — ESLint, `--max-warnings 0` (must stay at 0 problems)
+- `npm run format` / `npm run format:check` — Prettier
+- `npm run test` / `test:watch` / `test:coverage` — Vitest + Testing Library + MSW (helpers in `src/test/`)
 - Node 22 (`.nvmrc`). Docker: `dockerfile` (node:22 build → nginx)
+- CI (`.github/workflows/ci.yml`): tsc → lint → format:check → test → build on every PR
+- A PostToolUse hook (`.claude/hooks/format-file.mjs`) runs Prettier + ESLint --fix on edited
+  `src/**/*.ts(x)` files; exit 2 means lint problems remain — fix them.
 
 ## Stack
 
@@ -64,6 +67,6 @@ Vars are listed in `.env.example`. **Never read, print or commit `.env` files.**
 ## Working agreements
 
 - One refactor phase (or one feature in Phase 3) per branch. Plan mode for multi-file changes.
-- Before finishing: `npx tsc --noEmit && npm run build` (+ lint/test once Phase 2 lands).
+- Before finishing: `npx tsc --noEmit && npm run lint && npm run test && npm run build`.
 - Never push or open PRs without explicit approval.
 - After each task, report a verification checklist (what changed, how it was checked).

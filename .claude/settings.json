@@ -22,5 +22,18 @@
             "Read(./.env.production)",
             "Bash(git push:*)"
         ]
+    },
+    "hooks": {
+        "PostToolUse": [
+            {
+                "matcher": "Edit|Write",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "node .claude/hooks/format-file.mjs"
+                    }
+                ]
+            }
+        ]
     }
 }
