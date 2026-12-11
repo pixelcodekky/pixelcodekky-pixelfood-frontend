@@ -1,6 +1,5 @@
 import { SearchState } from '@/types';
 import { PayloadAction, createSlice } from '@reduxjs/toolkit';
-import { RootState } from '../store';
 
 const initialState: SearchState = {
     searchQuery: '',
@@ -36,5 +35,6 @@ const SearchPageSlice = createSlice({
 
 export const { dataSortOption, dataSelectedCuisines, dataPage, dataSearchQuery, dataResetSearch } =
     SearchPageSlice.actions;
-export const SearchPageSelector = (state: RootState) => state.searchPage;
-export default SearchPageSlice.reducer;
+// Typed against any state with a `searchPage` slice, so this module doesn't import the store.
+export const SearchPageSelector = (state: { searchPage: SearchState }) => state.searchPage;
+export const searchPageReducer = SearchPageSlice.reducer;

@@ -13,8 +13,7 @@ import { useDispatch } from 'react-redux';
 import { Restaurant, SearchState } from '@/types';
 import { MapViewSelector, setViewport } from '@/statemgmt/map/MapViewSlice';
 import { useAppSelector } from '@/statemgmt/hooks';
-import { useSearchRestaurants } from '@/features/restaurants';
-import SearchResultCard from '@/components/search/SearchResultCard';
+import { SearchResultCard, useSearchRestaurants } from '@/features/restaurants';
 import CurrentPin from '@/components/map/pins/CurrentPin';
 import Pin from '@/components/map/pins/Pin';
 

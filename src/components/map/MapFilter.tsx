@@ -1,9 +1,8 @@
 import { useState } from 'react';
-import CuisineFilter from '@/components/search/CuisineFilter';
+import { CuisineFilter, SearchPageSelector, dataSelectedCuisines } from '@/features/restaurants';
 import { Dialog, DialogTrigger, DialogContent } from '@/components/ui/dialog';
 import { SearchState } from '@/types';
 import { useDispatch } from 'react-redux';
-import { SearchPageSelector, dataSelectedCuisines } from '@/statemgmt/map/SearchPageSlice';
 import { useAppSelector } from '@/statemgmt/hooks';
 
 type Props = {

@@ -304,7 +304,7 @@ Done when
 - [ ] **Review checkpoint** — agree on the pattern before continuing
 
 ### 3c. Repeat for remaining features (one PR each)
-- [ ] `restaurants` search — remove artificial 500 ms delay, remove Redux copy of results (`RestaurantReducer`), make city configurable instead of hardcoded `Singapore`
+- [x] `restaurants` search — remove artificial 500 ms delay, remove Redux copy of results (`RestaurantReducer`), make city configurable instead of hardcoded `Singapore`
 - [ ] `location` / map (MapGL, MapSideBar, geocoding, pins)
 - [ ] `address`
 - [ ] `checkout` (delivery form, Stripe session)

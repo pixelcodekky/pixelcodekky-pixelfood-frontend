@@ -23,7 +23,7 @@ Library: **TanStack Query v5** (`@tanstack/react-query`). Reference: `src/featur
   sent as JSON; `FormData` as multipart.
 - Errors are `ApiError` (`status`, server `message`). Don't catch-and-rethrow generic errors.
 - Auth-only queries: `enabled: isAuthenticated` (from `useAuth0()`).
-- No artificial delays (legacy `useSearchRestaurants` delay is removed in 3c).
+- No artificial delays (`setTimeout` promises) in request functions.
 
 ## Query keys
 

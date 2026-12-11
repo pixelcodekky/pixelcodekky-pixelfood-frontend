@@ -34,7 +34,7 @@ React Hook Form + Zod, Sonner toasts, framer-motion.
   `shared/api` (`apiRequest`, `useAuthedApi`, `ApiError`).
 - `src/app/queryClient.ts` — QueryClient factory (global error toasts, retry policy).
 - `src/components/` is grouped by domain, ready to move into features in 3c: `layout/`, `common/`,
-  `search/` (restaurant results), `location/` (delivery-location picker), `map/` (+ `pins/`),
+  `location/` (delivery-location picker), `map/` (+ `pins/`),
   `address/`, `orders/`, `manage-restaurant/`; `ui/` = shadcn. No loose files at the top level.
 - Not yet migrated (Phase 3c): `src/api/*.ts` (hooks per resource), `src/statemgmt/` (store, slices,
   typed hooks in `hooks.ts`), `src/pages/`, `src/forms/`, `src/common/`, `src/config/`.
@@ -44,7 +44,7 @@ React Hook Form + Zod, Sonner toasts, framer-motion.
 ## Architecture decisions
 
 - Server data belongs to TanStack Query; Redux is for client state only (location, profile selection,
-  map view, cart). Legacy exception: `useSearchRestaurants` copies results into Redux — removed in 3c.
+  map view, cart, search filters in `searchPage`).
 - HTTP only through `apiRequest` / `useAuthedApi` (never raw `fetch`). Query keys come from per-resource
   factories (`restaurantKeys.detail(id, coords)`); query error toasts via `meta: { errorMessage }`.
 - Env only through `env` from `@/shared/config/env` (never `import.meta.env`).
@@ -59,7 +59,8 @@ React Hook Form + Zod, Sonner toasts, framer-motion.
 ## Singapore-specific assumptions
 
 - Phone regex `/^[89][0-9]{7}$/` in `FormSchemas.ts` (SG mobile only).
-- Restaurant search URL hardcodes city: `/api/restaurant/search/Singapore`.
+- Restaurant search city: `env.searchCity` (optional `VITE_SEARCH_CITY`, default `Singapore`) →
+  `/api/restaurant/search/<city>`.
 - GST % from `VITE_GST_PERCENT` (`env.gstPercent`), charged on items + delivery. Prices are stored in
   **cents**; format with `formatSGD(cents)` from `@/features/cart`.
 
