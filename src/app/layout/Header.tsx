@@ -1,12 +1,15 @@
 import { useLocation, useNavigate } from 'react-router-dom';
-import MobileNav from '@/app/layout/MobileNav';
+import { lazy, Suspense } from 'react';
 import MainNav from '@/app/layout/MainNav';
 import pixelfootphoto from '@/assets/pixel_food_logo.png';
-import { MapPin, Pencil, X } from 'lucide-react';
+import { MapPin, Menu, Pencil, X } from 'lucide-react';
 import { useAppSelector } from '@/app/hooks';
 import { HoverItem } from '@/shared/animation/AnimatedPage';
 import { useDispatch } from 'react-redux';
 import { EditLocationSelector, setIsEdit } from '@/features/location';
+
+// Radix sheet: loaded after first paint, outside the main chunk. Same-size icon as fallback.
+const MobileNav = lazy(() => import('@/app/layout/MobileNav'));
 
 const Header = () => {
     const location = useLocation();
@@ -99,7 +102,16 @@ const Header = () => {
                         className="size-[60px] rounded-full object-cover dark:bg-foreground"
                     />
                 </button>
-                <MobileNav />
+                <Suspense
+                    fallback={
+                        <span className="flex items-center gap-2" aria-hidden>
+                            <span className="size-9" />
+                            <Menu className="text-primary" />
+                        </span>
+                    }
+                >
+                    <MobileNav />
+                </Suspense>
             </div>
             <div className="flex md:hidden justify-center items-center mt-1">{renderAddress()}</div>
         </header>

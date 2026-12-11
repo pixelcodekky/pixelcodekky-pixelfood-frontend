@@ -9,16 +9,13 @@ export default defineConfig({
             '@': path.resolve(__dirname, './src'),
         },
     },
+    // Default port 5173. No strictPort / hmr.clientPort pin, so `--port <n>` works for both the
+    // page and hot reload (a pinned clientPort made other ports reload in a loop).
     preview: {
         host: true,
-        port: 5173,
     },
     server: {
         port: 5173,
-        strictPort: true,
         host: true,
-        hmr: {
-            clientPort: 5173,
-        },
     },
 });

@@ -71,8 +71,11 @@ React Hook Form + Zod, Sonner toasts, framer-motion.
   factories (`restaurantKeys.detail(id, coords)`); query error toasts via `meta: { errorMessage }`.
 - Env only through `env` from `@/shared/config/env` (never `import.meta.env`). It's validated by hand,
   not with zod, to keep zod out of the main bundle.
-- **Bundle budget: main chunk < 500 KB** (now ~491 KB). `package.json` `sideEffects: ["**/*.css"]` lets
-  unused barrel exports tree-shake. Animations use `m.*` from framer-motion inside
+- **Bundle budget: main chunk < 500 KB** (now ~434 KB). `package.json` `sideEffects: ["**/*.css"]` lets
+  unused barrel exports tree-shake. Header menus (theme toggle, user menu, mobile sheet) are lazy so Radix menu/dialog stay out
+  of it. **Auth0 is held at `@auth0/auth0-react ~2.11` + `overrides` `@auth0/auth0-spa-js ~2.11.3`**:
+  spa-js ≥ 2.12 ships a pre-bundled ~240 KB file that can't be tree-shaken (main chunk → 724 KB).
+  Don't lift it without re-checking the budget. Animations use `m.*` from framer-motion inside
   `MotionProvider` (LazyMotion, strict) — never `motion.*`. Check with `npm run build`.
 - Redux persists `map`, `profile`, `cart` (localStorage key `pixelfoodStateRoot`).
 - **Cart** = `features/cart`: one slice `{ restaurantId, items[] }`; components use `useCart()`

@@ -1,11 +1,16 @@
+import { lazy, Suspense } from 'react';
 import { useAuth0 } from '@auth0/auth0-react';
 import { Button } from '@/shared/ui/button';
-import { UsernameMenu } from '@/app/layout/UsernameMenu';
 import { LogIn, ShoppingCart } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useAppSelector } from '@/app/hooks';
 import { selectCartItemCount, selectCartRestaurantId } from '@/features/cart';
 import { ThemeToggle } from '@/shared/theme';
+
+// Radix dropdown: loaded only for signed-in users, outside the main chunk.
+const UsernameMenu = lazy(() =>
+    import('@/app/layout/UsernameMenu').then((m) => ({ default: m.UsernameMenu })),
+);
 
 const MainNav = () => {
     const { loginWithRedirect, isAuthenticated } = useAuth0();
@@ -32,9 +37,9 @@ const MainNav = () => {
                     </Link>
                 )}
                 {isAuthenticated ? (
-                    <>
+                    <Suspense fallback={<span className="inline-block h-9 w-24" aria-hidden />}>
                         <UsernameMenu />
-                    </>
+                    </Suspense>
                 ) : (
                     <Button
                         variant="ghost"
