@@ -33,8 +33,11 @@ React Hook Form + Zod, Sonner toasts, framer-motion.
 - `src/shared/` — never imports from `features/`. `shared/config/env.ts` (validated env),
   `shared/api` (`apiRequest`, `useAuthedApi`, `ApiError`).
 - `src/app/queryClient.ts` — QueryClient factory (global error toasts, retry policy).
+- `src/components/` is grouped by domain, ready to move into features in 3c: `layout/`, `common/`,
+  `search/` (restaurant results), `location/` (delivery-location picker), `map/` (+ `pins/`),
+  `address/`, `orders/`, `manage-restaurant/`; `ui/` = shadcn. No loose files at the top level.
 - Not yet migrated (Phase 3c): `src/api/*.ts` (hooks per resource), `src/statemgmt/` (store, slices,
-  typed hooks in `hooks.ts`), `src/components/`, `src/pages/`, `src/forms/`, `src/common/`, `src/config/`.
+  typed hooks in `hooks.ts`), `src/pages/`, `src/forms/`, `src/common/`, `src/config/`.
 - `src/main.tsx` providers · `src/AppRoutes.tsx` routes · `src/auth/` Auth0 provider + `ProtectedRoute`
 - `src/types.ts` — shared API types (split per feature in 3d)
 

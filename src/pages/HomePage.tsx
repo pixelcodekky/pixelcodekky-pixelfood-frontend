@@ -7,11 +7,11 @@ import mainimg2 from '../assets/main_2.png';
 import { LucideTruck, MapPinned, Search, SquareMousePointer } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { useState } from 'react';
-import SearchBarGeolocation from '@/components/Search/SearchBarGeolocation';
-import SearchResultList from '@/components/Search/SearchResultList';
+import SearchBarGeolocation from '@/components/location/SearchBarGeolocation';
+import SearchResultList from '@/components/location/SearchResultList';
 import { setProfile } from '@/statemgmt/profile/ProfileReducer';
 import { useDispatch } from 'react-redux';
-import SavedAddressList from '@/components/Search/SavedAddressList';
+import SavedAddressList from '@/components/location/SavedAddressList';
 import { useGeocodingSearch } from '@/common/useGeocodingSearch';
 
 export const HomePage = () => {

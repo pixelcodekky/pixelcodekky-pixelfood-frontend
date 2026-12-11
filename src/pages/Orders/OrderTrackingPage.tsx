@@ -1,7 +1,7 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { useGetMyOrders } from '@/api/OrderApi';
-import LoadingSkeleton from '@/components/LoadingSkeleton';
-import OrderTrackingMap from '@/components/OrderTracking/OrderTrackingMap';
+import LoadingSkeleton from '@/components/common/LoadingSkeleton';
+import OrderTrackingMap from '@/components/orders/OrderTrackingMap';
 import { ORDER_STATUS } from '@/config/order_status_config';
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';

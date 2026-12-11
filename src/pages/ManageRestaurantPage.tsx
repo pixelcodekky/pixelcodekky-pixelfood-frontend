@@ -4,7 +4,7 @@ import {
     useGetMyRestaurantOrders,
     useUpdateRestaurant,
 } from '@/api/MyRestaurantApi';
-import OrderItemCard from '@/components/OrderItemCard';
+import OrderItemCard from '@/components/manage-restaurant/OrderItemCard';
 import { Tabs, TabsList, TabsContent, TabsTrigger } from '@/components/ui/tabs';
 import ManageRestaurantForm from '@/forms/manage_restaurant_form/ManageRestaurantForm';
 

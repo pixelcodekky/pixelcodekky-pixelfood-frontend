@@ -4,7 +4,7 @@ import { FieldErrors, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
 import { Form } from '@/components/ui/form';
-import { LoadingButton } from '@/components/LoadingButton';
+import { LoadingButton } from '@/components/common/LoadingButton';
 import { Button } from '@/components/ui/button';
 import CheckoutDeliveryAddress from './CheckoutDeliveryAddress';
 import CheckoutDeliveryUserInfo from './CheckoutDeliveryUserInfo';

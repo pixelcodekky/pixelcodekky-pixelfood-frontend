@@ -1,5 +1,5 @@
 import { useCreateAddress, useGetUserAddress, useUpdateAddress } from '@/api/MyAddressApi';
-import AddressMap from '@/components/Address/AddressMap';
+import AddressMap from '@/components/address/AddressMap';
 import AddressDetails from '@/forms/address_form/AddressDetails';
 import { useAppSelector } from '@/statemgmt/hooks';
 import { MapViewSelector } from '@/statemgmt/map/MapViewSlice';

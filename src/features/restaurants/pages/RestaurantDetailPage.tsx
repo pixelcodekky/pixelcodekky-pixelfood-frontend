@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { CircleArrowLeft } from 'lucide-react';
 import { useCreateCheckoutSession } from '@/api/OrderApi';
 import { CheckoutAddressFormData } from '@/common/FormSchemas';
-import LoadingSkeleton from '@/components/LoadingSkeleton';
+import LoadingSkeleton from '@/components/common/LoadingSkeleton';
 import { AspectRatio } from '@/components/ui/aspect-ratio';
 import { Button } from '@/components/ui/button';
 import { CartPanel, MobileCartBar, ReplaceCartDialog, useCart } from '@/features/cart';

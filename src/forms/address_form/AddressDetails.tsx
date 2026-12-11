@@ -1,6 +1,6 @@
 import { AddressDetailsFormData, AddressDetailsFormSchema } from '@/common/FormSchemas';
-import AddressDetailsSection from '@/components/Address/AddressDetailsSection';
-import { LoadingButton } from '@/components/LoadingButton';
+import AddressDetailsSection from '@/components/address/AddressDetailsSection';
+import { LoadingButton } from '@/components/common/LoadingButton';
 import { Button } from '@/components/ui/button';
 import { Form } from '@/components/ui/form';
 import { AddressContext } from '@/pages/Address/AddressPage';

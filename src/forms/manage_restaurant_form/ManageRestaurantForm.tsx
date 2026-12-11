@@ -2,7 +2,7 @@ import { Form } from '@/components/ui/form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { FieldErrors, useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { LoadingButton } from '@/components/LoadingButton';
+import { LoadingButton } from '@/components/common/LoadingButton';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@radix-ui/react-separator';
 import { CuisinesSection } from './CuisinesSection';

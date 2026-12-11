@@ -1,7 +1,7 @@
 import { useGetMyOrders } from '@/api/OrderApi';
-import LoadingSkeleton from '@/components/LoadingSkeleton';
-import OrderStatusDetails from '@/components/OrderStatusDetails';
-import OrderStatusHeader from '@/components/OrderStatusHeader';
+import LoadingSkeleton from '@/components/common/LoadingSkeleton';
+import OrderStatusDetails from '@/components/orders/OrderStatusDetails';
+import OrderStatusHeader from '@/components/orders/OrderStatusHeader';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { MapPin } from 'lucide-react';

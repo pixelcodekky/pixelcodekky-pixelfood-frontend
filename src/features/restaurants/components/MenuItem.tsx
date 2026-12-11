@@ -1,6 +1,6 @@
 import { MenuItem as MenuItemType } from '@/types';
 import menuItem_bg from '@/assets/menuItem_bg.jpg';
-import { QuantityButton } from '@/components/QuantityButton';
+import { QuantityButton } from '@/components/common/QuantityButton';
 
 type Props = {
     menuItem: MenuItemType;
