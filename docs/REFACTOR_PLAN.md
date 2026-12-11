@@ -21,7 +21,7 @@
 - [x] Phase 1 — Claude Code foundation
 - [x] Phase 2 — Safety net (tests, lint, hooks, CI)
 - [x] Phase 3 — Architecture refactor (feature by feature)
-- [ ] Phase 4 — Project skills & subagents
+- [x] Phase 4 — Project skills & subagents
 - [ ] Phase 5 — Design system & UI pass
 - [ ] Phase 6 — Optional major upgrades
 
@@ -370,6 +370,8 @@ Done when
 ---
 
 ## Phase 5 — Design system & UI pass (~2–4 days)
+
+> **Status:** audit done + decisions recorded in `docs/UI_AUDIT.md` (brand = green-700, dark mode in scope). Next: plan + implement tokens.
 
 **Goal:** consistent, polished UI that Claude can extend without drifting.
 
