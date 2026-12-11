@@ -23,7 +23,16 @@ describe('parseEnv', () => {
             },
             mapboxToken: 'pk.test',
             gstPercent: 9,
+            searchCity: 'Singapore',
         });
+    });
+
+    it('defaults the search city to Singapore when unset or blank', () => {
+        expect(parseEnv(valid).searchCity).toBe('Singapore');
+        expect(parseEnv({ ...valid, VITE_SEARCH_CITY: '  ' }).searchCity).toBe('Singapore');
+        expect(parseEnv({ ...valid, VITE_SEARCH_CITY: 'Kuala Lumpur' }).searchCity).toBe(
+            'Kuala Lumpur',
+        );
     });
 
     it('allows an empty API base URL (same origin)', () => {

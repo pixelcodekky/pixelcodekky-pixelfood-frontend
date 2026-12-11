@@ -22,6 +22,7 @@ jobs:
             VITE_AUTH0_AUDIENCE: ci
             VITE_MAPBOX_API_KEY: ci
             VITE_GST_PERCENT: '9'
+            VITE_SEARCH_CITY: Singapore
         steps:
             - uses: actions/checkout@v4
             - uses: actions/setup-node@v4

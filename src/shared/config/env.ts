@@ -9,6 +9,11 @@ const EnvSchema = z.object({
     VITE_AUTH0_AUDIENCE: z.string().min(1),
     VITE_MAPBOX_API_KEY: z.string().min(1),
     VITE_GST_PERCENT: z.coerce.number().min(0).max(100),
+    // City segment of the restaurant search endpoint
+    VITE_SEARCH_CITY: z
+        .string()
+        .optional()
+        .transform((value) => value?.trim() || 'Singapore'),
 });
 
 export type Env = {
@@ -16,6 +21,7 @@ export type Env = {
     auth0: { domain: string; clientId: string; callbackUrl: string; audience: string };
     mapboxToken: string;
     gstPercent: number;
+    searchCity: string;
 };
 
 /** Validates raw `import.meta.env`-like values; throws one error listing every invalid var. */
@@ -38,6 +44,7 @@ export const parseEnv = (raw: Record<string, unknown>): Env => {
         },
         mapboxToken: e.VITE_MAPBOX_API_KEY,
         gstPercent: e.VITE_GST_PERCENT,
+        searchCity: e.VITE_SEARCH_CITY,
     };
 };
 

@@ -8,6 +8,7 @@ interface ImportMetaEnv {
     readonly VITE_AUTH0_AUDIENCE: string;
     readonly VITE_MAPBOX_API_KEY: string;
     readonly VITE_GST_PERCENT: string;
+    readonly VITE_SEARCH_CITY?: string;
 }
 
 interface ImportMeta {

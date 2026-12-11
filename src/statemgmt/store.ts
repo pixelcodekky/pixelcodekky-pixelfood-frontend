@@ -13,7 +13,6 @@ import storage from 'redux-persist/lib/storage';
 
 import MapViewSlice from './map/MapViewSlice';
 import SearchPageReducer from './map/SearchPageSlice';
-import RestaurantReducer from './restaurant/RestaurantReducer';
 import ProfileReducer from './profile/ProfileReducer';
 import EditLocationSlice from './location/EditLocationSlice';
 import { cartReducer } from '@/features/cart/cartSlice';
@@ -39,7 +38,6 @@ const persistConfig = {
 export const rootReducer = combineReducers({
     map: MapViewSlice,
     searchPage: SearchPageReducer,
-    restaurants: RestaurantReducer,
     profile: ProfileReducer,
     location: EditLocationSlice,
     cart: cartReducer,

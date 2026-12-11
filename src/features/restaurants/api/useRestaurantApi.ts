@@ -1,24 +1,20 @@
 import { useQuery } from '@tanstack/react-query';
-import { useDispatch } from 'react-redux';
 import { apiRequest } from '@/shared/api';
+import { env } from '@/shared/config/env';
 import { useAppSelector } from '@/statemgmt/hooks';
-import { setRestaurant } from '@/statemgmt/restaurant/RestaurantReducer';
 import { Restaurant, RestaurantSearchResponse, SearchState } from '@/types';
 import { restaurantKeys } from './queryKeys';
 
+/** Restaurants near the delivery location, filtered by the search state. */
 export const useSearchRestaurants = (searchState: SearchState) => {
     const profile = useAppSelector((x) => x.profile);
-    const dispatch = useDispatch();
     const coords = { lat: profile.lat, lng: profile.lng };
 
     const { data: results, isLoading } = useQuery({
         queryKey: restaurantKeys.search(searchState, coords),
-        queryFn: async ({ signal }) => {
-            // Legacy behaviour kept until the Phase 3c restaurants refactor:
-            // artificial delay + copying results into Redux.
-            await new Promise((d) => setTimeout(d, 500));
-            const data = await apiRequest<RestaurantSearchResponse>(
-                '/api/restaurant/search/Singapore',
+        queryFn: ({ signal }) =>
+            apiRequest<RestaurantSearchResponse>(
+                `/api/restaurant/search/${encodeURIComponent(env.searchCity)}`,
                 {
                     signal,
                     timeoutMs: 7000,
@@ -31,10 +27,7 @@ export const useSearchRestaurants = (searchState: SearchState) => {
                         longitude: coords.lng,
                     },
                 },
-            );
-            dispatch(setRestaurant(data));
-            return data;
-        },
+            ),
         enabled: !!profile.lat && !!profile.lng,
     });
 
