@@ -1,5 +1,5 @@
-import MapSideBar from '@/features/location/components/MapSideBar';
-import { MapGLDefault } from '@/features/location/components/MapGLDefault';
+import MapSideBar from '../components/MapSideBar';
+import { MapGLDefault } from '../components/MapGLDefault';
 import { AnimatedPage } from '@/animotion/AnimatedPage';
 import { SearchFooter } from '@/features/restaurants';
 

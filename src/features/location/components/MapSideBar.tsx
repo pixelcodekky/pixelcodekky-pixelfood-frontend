@@ -2,9 +2,9 @@ import React from 'react';
 import './MapSideBar.css';
 import { FilterIcon, Layers, List } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { MapFilter } from '@/features/location/components/MapFilter';
+import { MapFilter } from './MapFilter';
 import { useDispatch } from 'react-redux';
-import { MapViewSelector, setMapStyle } from '@/features/location/mapViewSlice';
+import { MapViewSelector, setMapStyle } from '../mapViewSlice';
 import { useAppSelector } from '@/statemgmt/hooks';
 
 type Props = {

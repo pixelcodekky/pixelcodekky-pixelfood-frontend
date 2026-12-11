@@ -1,6 +1,6 @@
 import { Restaurant } from '@/types';
-import PopupSearchCard from '@/features/restaurants/components/cards/PopupSearchCard';
-import MainSearchCard from '@/features/restaurants/components/cards/MainSearchCard';
+import PopupSearchCard from './cards/PopupSearchCard';
+import MainSearchCard from './cards/MainSearchCard';
 
 type Props = {
     restaurant: Restaurant;

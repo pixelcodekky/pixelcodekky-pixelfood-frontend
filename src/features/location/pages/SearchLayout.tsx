@@ -1,9 +1,9 @@
 import { Footer } from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
 import { Hero } from '@/components/layout/Hero';
-import EditLocation from '@/features/location/components/EditLocation';
+import EditLocation from '../components/EditLocation';
 import { useAppSelector } from '@/statemgmt/hooks';
-import { EditLocationSelector, setIsEdit } from '@/features/location/editLocationSlice';
+import { EditLocationSelector, setIsEdit } from '../editLocationSlice';
 import { useDispatch } from 'react-redux';
 
 type Props = {

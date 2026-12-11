@@ -1,6 +1,6 @@
 import { useSearchRestaurants } from '@/features/restaurants';
-import CuisineFilter from '@/features/restaurants/components/CuisineFilter';
-import { SearchBar, SearchForm } from '@/features/restaurants/components/SearchBar';
+import CuisineFilter from '../components/CuisineFilter';
+import { SearchBar, SearchForm } from '../components/SearchBar';
 import { Button } from '@/components/ui/button';
 import { ListFilter, Loader, Map } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -13,13 +13,13 @@ import {
     dataResetSearch,
     dataSearchQuery,
     dataSelectedCuisines,
-} from '@/features/restaurants/searchSlice';
+} from '../searchSlice';
 import { useAppSelector } from '@/statemgmt/hooks';
 import { AnimatedPage, LoadingAnimation } from '@/animotion/AnimatedPage';
-import RestaurantList from '@/features/restaurants/components/RestaurantList';
-import SortOptionRadio from '@/features/restaurants/components/SortOptionRadio';
+import RestaurantList from '../components/RestaurantList';
+import SortOptionRadio from '../components/SortOptionRadio';
 import { Collapsible, CollapsibleContent } from '@/components/ui/collapsible';
-import SearchFooter from '@/features/restaurants/components/SearchFooter';
+import SearchFooter from '../components/SearchFooter';
 
 export const SearchPage = () => {
     const dispatch = useDispatch();

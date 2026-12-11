@@ -1,21 +1,21 @@
 import { env } from '@/shared/config/env';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Map, { Marker, ViewStateChangeEvent, MapRef } from 'react-map-gl';
-import SearchBarGeolocation from '@/features/location/components/SearchBarGeolocation';
+import SearchBarGeolocation from './SearchBarGeolocation';
 import { Button } from '@/components/ui/button';
 import { Locate, Search } from 'lucide-react';
-import SearchResultList from '@/features/location/components/SearchResultList';
+import SearchResultList from './SearchResultList';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { useAppSelector } from '@/statemgmt/hooks';
-import { MapViewSelector, setViewport } from '@/features/location/mapViewSlice';
+import { MapViewSelector, setViewport } from '../mapViewSlice';
 import { SearchResultType } from '@/types';
-import { useGeocodingReverse } from '@/features/location/api/useGeocodingApi';
+import { useGeocodingReverse } from '../api/useGeocodingApi';
 import { useGeocodingSearch } from '../hooks/useGeocodingSearch';
 import CurrentPin from '@/shared/components/map/CurrentPin';
-import { setProfile } from '@/features/location/deliveryLocationSlice';
-import { setIsEdit } from '@/features/location/editLocationSlice';
-import SavedAddressList from '@/features/location/components/SavedAddressList';
+import { setProfile } from '../deliveryLocationSlice';
+import { setIsEdit } from '../editLocationSlice';
+import SavedAddressList from './SavedAddressList';
 import { useAuth0 } from '@auth0/auth0-react';
 
 const TOKEN = env.mapboxToken;
