@@ -1,4 +1,4 @@
-import UserProfileFormDetail from '../user_profile_form/UserProfileFormDetail';
+import UserProfileFormDetail from '@/forms/user_profile_form/UserProfileFormDetail';
 
 const CheckoutDeliveryUserInfo = () => {
     return (

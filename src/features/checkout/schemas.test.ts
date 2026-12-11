@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CheckoutAddressFormSchema } from './FormSchemas';
+import { CheckoutAddressFormSchema } from './schemas';
 
 const validCheckout = {
     name: 'Tan Ah Kow',

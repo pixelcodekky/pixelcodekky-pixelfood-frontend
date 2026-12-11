@@ -1,12 +1,11 @@
 import { useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { CircleArrowLeft } from 'lucide-react';
-import { useCreateCheckoutSession } from '@/api/OrderApi';
-import { CheckoutAddressFormData } from '@/common/FormSchemas';
 import LoadingSkeleton from '@/components/common/LoadingSkeleton';
 import { AspectRatio } from '@/components/ui/aspect-ratio';
 import { Button } from '@/components/ui/button';
 import { CartPanel, MobileCartBar, ReplaceCartDialog, useCart } from '@/features/cart';
+import { CheckoutButton } from '@/features/checkout';
 import { useAppSelector } from '@/statemgmt/hooks';
 import { useGetRestaurant } from '../api/useRestaurantApi';
 import RestaurantInfo from '../components/RestaurantInfo';
@@ -19,7 +18,6 @@ const RestaurantDetailPage = () => {
     const cart = useCart();
 
     const { restaurant, isLoading } = useGetRestaurant(restaurantId);
-    const { createCheckoutSession, isLoading: isCheckoutLoading } = useCreateCheckoutSession();
 
     // Restaurants are location-based: without a delivery location, start from the home page.
     useEffect(() => {
@@ -30,38 +28,9 @@ const RestaurantDetailPage = () => {
         return <LoadingSkeleton />;
     }
 
-    // TODO(phase 3c checkout): move into features/checkout.
-    const onCheckout = async (formData: CheckoutAddressFormData) => {
-        const data = await createCheckoutSession({
-            cartItems: cart.items.map((item) => ({
-                menuItemId: item._id,
-                name: item.name,
-                quantity: item.quantity.toString(),
-                price: 0,
-            })),
-            restaurantId: restaurant._id,
-            deliveryDetails: {
-                name: formData.name,
-                email: formData.email as string,
-                mobileNumber: formData.mobileNumber,
-                countryCode: formData.countryCode,
-                buildingName: formData.buildingName || '',
-                floor: formData.floor || '',
-                unitNumber: formData.unitNumber || '',
-                deliveryInstruction: formData.deliveryInstruction,
-                fullName: formData.fullName || '',
-                lat: formData.lat || 0,
-                lng: formData.lng || 0,
-            },
-            gst: cart.gstPercent,
-            deliveryfee: restaurant.deliveryPrice,
-        });
-        window.location.href = data.url; // Stripe-hosted checkout
-    };
-
     // While the cart belongs to another restaurant, this menu shows nothing in the cart.
     const cartIsHere = cart.restaurantId === restaurant._id;
-    const cartPanelProps = { restaurant, onCheckout, isCheckoutLoading };
+    const cartPanelProps = { restaurant, checkout: <CheckoutButton restaurant={restaurant} /> };
 
     return (
         <div className="flex flex-col relative gap-4">

@@ -1,5 +1,5 @@
 import { User, UserAddress } from '@/types';
-import { CheckoutAddressFormData, CheckoutAddressFormSchema } from '@/common/FormSchemas';
+import { CheckoutAddressFormData, CheckoutAddressFormSchema } from '../schemas';
 import { FieldErrors, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
