@@ -181,7 +181,7 @@ Done when
 **Goal:** Claude understands the project and works safely in it.
 
 Tasks
-- [ ] Run `/init`, then hand-edit `CLAUDE.md` (keep it short, < ~150 lines). Include:
+- [x] Run `/init`, then hand-edit `CLAUDE.md` (keep it short, < ~150 lines). Include:
   - What the app is (Singapore food delivery SPA, location-first discovery, Stripe-hosted checkout)
   - Commands: `dev`, `build`, `lint`, `format`, `test` (Phase 2)
   - Stack + key decisions (React Query owns server state; Redux only client state; zod schemas in one place)
@@ -189,8 +189,8 @@ Tasks
   - Conventions: `@/` imports, shadcn components via CLI, no `any`, no `String`/`Number` wrapper types
   - "Never read or print `.env` files"
   - Pointer: "Refactor in progress — see docs/REFACTOR_PLAN.md"
-- [ ] Migrate still-true notes from `memory/` into `CLAUDE.md`, then delete `memory/`
-- [ ] Create `.claude/settings.json` (starting point — adjust as needed):
+- [x] Migrate still-true notes from `memory/` into `CLAUDE.md`, then delete `memory/`
+- [x] Create `.claude/settings.json` (starting point — adjust as needed):
   ```json
   {
     "permissions": {
@@ -213,8 +213,8 @@ Tasks
   }
   ```
   (Keep `.env.example` readable — if the deny pattern blocks it, narrow the pattern.)
-- [ ] Add `CLAUDE.local.md` and `.claude/settings.local.json` to `.gitignore`
-- [ ] Create `.claude/rules/`:
+- [x] Add `CLAUDE.local.md` and `.claude/settings.local.json` to `.gitignore`
+- [x] Create `.claude/rules/`:
   - `api.md` (frontmatter `paths: ["src/api/**", "src/**/api/**"]`): how hooks are written, query-key naming, error handling, no Redux dispatch inside query fns
   - `components.md` (`paths: ["src/**/*.tsx"]`): shadcn first, Tailwind only, no inline styles, stable `key`s (never `generateuuid()` / index), forms use RHF + zod
   - `testing.md` (added in Phase 2)
@@ -228,7 +228,7 @@ Drop anything in memory/ that is no longer true (check the files exist). Show me
 
 Done when
 - [ ] New Claude session can answer "how do I run, build, and where does cart state live?" from `CLAUDE.md` alone
-- [ ] `memory/` removed
+- [x] `memory/` removed
 - [ ] `/permissions` shows the project rules
 
 ---

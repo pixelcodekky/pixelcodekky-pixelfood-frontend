@@ -27,3 +27,7 @@ dist-ssr
 
 # Vite cache
 .vite/
+
+# Claude Code (personal)
+CLAUDE.local.md
+.claude/settings.local.json
