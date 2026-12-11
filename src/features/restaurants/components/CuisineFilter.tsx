@@ -50,7 +50,7 @@ const CuisineFilter = memo(
                                         />
                                         <Label
                                             htmlFor={`cuisine_${cuisine}`}
-                                            className={`flex flex-1 items-center cursor-pointer rounded-full px-2 py-1 font-semibold ${isSelected ? 'border border-green-600 text-green-600' : 'border border-slate-400'}`}
+                                            className={`flex flex-1 items-center cursor-pointer rounded-full px-2 py-1 font-semibold ${isSelected ? 'border border-primary text-primary' : 'border border-border'}`}
                                         >
                                             {cuisine}
                                         </Label>
@@ -61,7 +61,8 @@ const CuisineFilter = memo(
                     <div className="item-center flex flex-row justify-center">
                         <Button
                             onClick={onExpandedClick}
-                            className="bg-white-500 text-black hover:bg-green-600 hover:text-white max-w-[200px] mb-5"
+                            variant="ghost"
+                            className="mb-5 max-w-[200px]"
                         >
                             {isExpanded ? (
                                 <span className="flex flex-row items-center">

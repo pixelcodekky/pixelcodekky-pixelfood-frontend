@@ -150,7 +150,7 @@ const AddressMap = ({ customClass, BackButton = true }: Props) => {
                         <div className="flex flex-row">
                             <Button
                                 variant="secondary"
-                                className="flex flex-row items-center justify-center gap-1 hover:bg-green-500 hover:text-white"
+                                className="flex flex-row items-center justify-center gap-1"
                                 onClick={handleLocateMe}
                             >
                                 <Locate size={18} strokeWidth={2.5} />
@@ -161,7 +161,7 @@ const AddressMap = ({ customClass, BackButton = true }: Props) => {
 
                     {isDebounceLoading ? (
                         <div className="w-full flex flex-col relative">
-                            <div className="flex flex-row p-4 gap-2 z-10 min-h-10 absolute w-full rounded-lg shadow-xl bg-zinc-100">
+                            <div className="flex flex-row p-4 gap-2 z-10 min-h-10 absolute w-full rounded-lg border bg-popover text-popover-foreground shadow-md">
                                 <Search className="animate-bounce" />
                                 <span className="animate-bounce"> Loading...</span>
                             </div>
@@ -197,7 +197,7 @@ const AddressMap = ({ customClass, BackButton = true }: Props) => {
                         {RenderMarker()}
                     </Map>
                     {selectedAddress !== '' && (
-                        <div className="absolute flex flex-col w-full items-center justify-center p-2 bg-opacity-70 bg-green-400">
+                        <div className="absolute flex flex-col w-full items-center justify-center p-2 bg-primary-soft/90 text-primary-soft-foreground backdrop-blur-sm">
                             <label className="font-medium">{selectedAddress}</label>
                         </div>
                     )}
@@ -206,7 +206,7 @@ const AddressMap = ({ customClass, BackButton = true }: Props) => {
                 <div className="flex flex-row w-full mt-5 justify-between">
                     {BackButton && (
                         <Button
-                            className="bg-white text-green-500"
+                            className="bg-background text-primary"
                             onClick={(e) => {
                                 e.preventDefault();
                                 navigate('/address_list');
@@ -216,7 +216,6 @@ const AddressMap = ({ customClass, BackButton = true }: Props) => {
                         </Button>
                     )}
                     <Button
-                        className="bg-green-600 hover:bg-white hover:text-green-500"
                         onClick={() => ctx?.setNextPage(true)}
                         disabled={selectedAddress === ''}
                     >

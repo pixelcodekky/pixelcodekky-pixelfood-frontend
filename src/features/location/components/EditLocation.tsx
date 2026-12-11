@@ -15,12 +15,12 @@ const EditLocation = ({ renderSavedAddresses }: Props) => {
     };
 
     return (
-        <div className="flex flex-col min-h-[560px] w-full max-w-2xl bg-white border shadow-lg rounded-lg p-5">
+        <div className="flex flex-col min-h-[560px] w-full max-w-2xl bg-card border shadow-md rounded-lg p-5">
             <div className="flex flex-row justify-between items-center w-full mb-2">
                 <h1 className="font-medium text-xl">Change Location</h1>
                 <button
                     onClick={handleClose}
-                    className="p-1 rounded-full hover:bg-gray-100 transition-colors"
+                    className="p-1 rounded-full hover:bg-accent transition-colors"
                     aria-label="Close"
                 >
                     <X size={20} strokeWidth={2} />

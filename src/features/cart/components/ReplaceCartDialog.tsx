@@ -31,7 +31,7 @@ const ReplaceCartDialog = ({ open, onConfirm, onCancel }: Props) => (
                 <Button variant="outline" onClick={onCancel}>
                     Cancel
                 </Button>
-                <Button className="bg-green-700 hover:bg-green-600" onClick={onConfirm}>
+                <Button className="bg-primary hover:bg-primary-hover" onClick={onConfirm}>
                     OK
                 </Button>
             </DialogFooter>

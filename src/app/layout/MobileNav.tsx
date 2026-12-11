@@ -21,13 +21,13 @@ const MobileNav = () => {
             <ThemeToggle />
             <Sheet>
                 <SheetTrigger aria-label="Open menu">
-                    <Menu className="text-green-500" />
+                    <Menu className="text-primary" />
                 </SheetTrigger>
                 <SheetContent>
                     <SheetTitle>
                         {isAuthenticated ? (
                             <span className="flex items-center font-bold gap-2">
-                                <CircleUserRound className="text-green-500" />
+                                <CircleUserRound className="text-primary" />
                                 {user?.given_name}
                             </span>
                         ) : (
@@ -39,10 +39,7 @@ const MobileNav = () => {
                         {isAuthenticated ? (
                             <MobileNavLinks />
                         ) : (
-                            <Button
-                                onClick={handleLogin}
-                                className="flex-1 font-bold bg-orange-500"
-                            >
+                            <Button onClick={handleLogin} className="flex-1 font-bold ">
                                 <LogIn size={15} /> Log In
                             </Button>
                         )}

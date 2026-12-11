@@ -71,9 +71,7 @@ const CheckoutDelivery = ({
                                 {isLoading ? (
                                     <LoadingButton />
                                 ) : (
-                                    <Button type="submit" className="bg-green-600">
-                                        {buttonText}
-                                    </Button>
+                                    <Button type="submit">{buttonText}</Button>
                                 )}
                             </div>
                         </form>

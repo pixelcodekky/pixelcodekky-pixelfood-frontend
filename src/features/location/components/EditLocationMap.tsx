@@ -169,7 +169,7 @@ const EditLocationMap = ({ customClass, renderSavedAddresses }: Props) => {
                                 <div className="flex flex-row">
                                     <Button
                                         variant="secondary"
-                                        className="flex flex-row items-center justify-center gap-1 hover:bg-green-500 hover:text-white"
+                                        className="flex flex-row items-center justify-center gap-1"
                                         onClick={handleLocateMe}
                                     >
                                         <Locate size={18} strokeWidth={2.5} />
@@ -180,7 +180,7 @@ const EditLocationMap = ({ customClass, renderSavedAddresses }: Props) => {
 
                             {isDebounceLoading ? (
                                 <div className="w-full flex flex-col relative">
-                                    <div className="flex flex-row p-4 gap-2 z-10 min-h-10 absolute w-full rounded-lg shadow-xl bg-zinc-100">
+                                    <div className="flex flex-row p-4 gap-2 z-10 min-h-10 absolute w-full rounded-lg border bg-popover text-popover-foreground shadow-md">
                                         <Search className="animate-bounce" />
                                         <span className="animate-bounce"> Loading...</span>
                                     </div>
@@ -216,7 +216,7 @@ const EditLocationMap = ({ customClass, renderSavedAddresses }: Props) => {
                                 {RenderMarker()}
                             </Map>
                             {selectedAddress !== '' && (
-                                <div className="absolute flex flex-col w-full items-center justify-center p-2 bg-opacity-70 bg-green-400">
+                                <div className="absolute flex flex-col w-full items-center justify-center p-2 bg-primary-soft/90 text-primary-soft-foreground backdrop-blur-sm">
                                     <label className="font-medium">{selectedAddress}</label>
                                 </div>
                             )}
@@ -225,7 +225,7 @@ const EditLocationMap = ({ customClass, renderSavedAddresses }: Props) => {
                 ) : (
                     <div className="flex flex-col mt-5">
                         {selectedAddress !== '' && (
-                            <div className="flex flex-row w-full items-center justify-center p-2 bg-opacity-70 bg-green-400">
+                            <div className="flex flex-row w-full items-center justify-center p-2 bg-primary-soft/90 text-primary-soft-foreground backdrop-blur-sm">
                                 <label className="font-medium">{selectedAddress}</label>
                             </div>
                         )}
@@ -239,7 +239,6 @@ const EditLocationMap = ({ customClass, renderSavedAddresses }: Props) => {
 
                 <div className="flex flex-row w-full mt-5 justify-between">
                     <Button
-                        className="bg-green-600 hover:bg-white hover:text-green-500"
                         onClick={(e) => {
                             e.stopPropagation();
                             handleUpdateLocation();
@@ -250,7 +249,8 @@ const EditLocationMap = ({ customClass, renderSavedAddresses }: Props) => {
                     </Button>
                     {isAuthenticated && (
                         <Button
-                            className="bg-white text-green-500 hover:bg-green-500 hover:text-white"
+                            variant="outline"
+                            className="text-primary"
                             onClick={(e) => {
                                 e.stopPropagation();
                                 setShowSavedAddress(!showSavedAddress);

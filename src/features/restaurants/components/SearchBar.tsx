@@ -50,13 +50,9 @@ export const SearchBar = ({ onSubmit, placeHolder, onReset, searchQuery, classNa
         <Form {...form}>
             <form
                 onSubmit={form.handleSubmit(onSubmit)}
-                className={`flex items-center m-2 gap-3 justify-between flex-row border-2 rounded-full p-1 ${className} ${form.formState.errors.searchQuery && 'border-red-500'}`}
+                className={`flex items-center m-2 gap-3 justify-between flex-row border-2 rounded-full p-1 ${className} ${form.formState.errors.searchQuery && 'border-destructive'}`}
             >
-                <Search
-                    strokeWidth={2.5}
-                    size={30}
-                    className="ml-1 text-green-500 hidden md:block"
-                />
+                <Search strokeWidth={2.5} size={30} className="ml-1 text-primary hidden md:block" />
                 <FormField
                     control={form.control}
                     name="searchQuery"
@@ -83,7 +79,7 @@ export const SearchBar = ({ onSubmit, placeHolder, onReset, searchQuery, classNa
                     </Button>
                 ) : null}
 
-                <Button type="submit" className="rounded-full bg-green-500">
+                <Button type="submit" className="rounded-full">
                     <span className="hidden md:block">Search</span>
                     <SearchIcon className="md:hidden" size={18} />
                 </Button>

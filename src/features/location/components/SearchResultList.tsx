@@ -13,13 +13,13 @@ const SearchResultList = ({ className, results, handler }: Props) => {
         <>
             {results.length > 0 ? (
                 <div
-                    className={`flex flex-col z-10 absolute w-full rounded-lg shadow-xl bg-zinc-100 ${className ? className : ''} `}
+                    className={`flex flex-col z-10 absolute w-full rounded-lg border bg-popover text-popover-foreground shadow-md ${className ? className : ''} `}
                 >
                     <ul className="flex flex-col rounded-lg overflow-y-auto transition ease-in-out delay-150">
                         {results.map((data) => (
                             <li
                                 key={data.key}
-                                className="flex flex-row p-4 gap-2 min-h-10 border-l-gray-300 text-left cursor-pointer hover:bg-green-200"
+                                className="flex flex-row p-4 gap-2 min-h-10 border-l-border text-left cursor-pointer hover:bg-primary-soft"
                                 onClick={(e) => {
                                     e.stopPropagation();
                                     handler(data);
@@ -31,7 +31,7 @@ const SearchResultList = ({ className, results, handler }: Props) => {
                         ))}
                         <li
                             key={`powerbyMapbox`}
-                            className={`flex flex-col p-1 gap-2 min-h-7 border-l-gray-300 text-sm text-right bg-slate-300`}
+                            className={`flex flex-col p-1 gap-2 min-h-7 border-l-border text-sm text-right bg-muted`}
                         >
                             Powered by Mapbox
                         </li>

@@ -23,7 +23,7 @@ const MenuItemInput = ({ index, removeMenuItem }: Props) => {
                             Name <FormMessage />
                         </FormLabel>
                         <FormControl>
-                            <Input {...field} placeholder="Fried Rice" className="bg-white" />
+                            <Input {...field} placeholder="Fried Rice" className="bg-background" />
                         </FormControl>
                     </FormItem>
                 )}
@@ -37,7 +37,7 @@ const MenuItemInput = ({ index, removeMenuItem }: Props) => {
                             Price (SGD) <FormMessage />
                         </FormLabel>
                         <FormControl>
-                            <Input {...field} placeholder="5.5" className="bg-white" />
+                            <Input {...field} placeholder="5.5" className="bg-background" />
                         </FormControl>
                     </FormItem>
                 )}
@@ -46,9 +46,9 @@ const MenuItemInput = ({ index, removeMenuItem }: Props) => {
                 type="button"
                 onClick={removeMenuItem}
                 aria-label={`Remove menu item ${index + 1}`}
-                className="bg-white hover:bg-white"
+                className="bg-background hover:bg-accent"
             >
-                <Trash className="text-red-500 hover:text-red-600 h-fit" />
+                <Trash className="text-destructive hover:text-destructive h-fit" />
             </Button>
         </div>
     );

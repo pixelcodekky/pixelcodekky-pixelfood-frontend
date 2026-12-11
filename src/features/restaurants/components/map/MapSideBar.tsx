@@ -35,13 +35,13 @@ const MapSideBar = ({ children }: Props) => {
             <div id="mapPanel" className="relative">
                 <div className="absolute top-25 left-1/2 transform -translate-x-1/2 z-20 flex flex-row gap-2 py-3">
                     <MapFilter>
-                        <button className="bg-white hover:bg-green-700 hover:text-white text-green-500 py-2 px-4 rounded-full shadow-xl gap-2 flex flex-row">
+                        <button className="rounded-full bg-background px-4 py-2 text-primary shadow-md transition-colors hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring gap-2 flex flex-row">
                             Filters
                             <FilterIcon />
                         </button>
                     </MapFilter>
                     <button
-                        className="bg-white hover:bg-green-700 hover:text-white text-green-500 py-2 px-4 rounded-full shadow-xl gap-2 flex flex-row items-center"
+                        className="rounded-full bg-background px-4 py-2 text-primary shadow-md transition-colors hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring gap-2 flex flex-row items-center"
                         onClick={toggleMapStyle}
                     >
                         {isStreets ? 'Satellite' : 'Streets'}
@@ -53,7 +53,7 @@ const MapSideBar = ({ children }: Props) => {
 
                 <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-20">
                     <button
-                        className="bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-full shadow-xl flex gap-2 flex-row justify-center"
+                        className="rounded-full bg-primary px-4 py-2 text-primary-foreground shadow-md transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 flex gap-2 flex-row justify-center"
                         onClick={handleShowList}
                     >
                         Show List

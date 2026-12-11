@@ -44,7 +44,7 @@ const OrderStatusHeader = ({ order }: Props) => {
                     <span>
                         <CalendarDays />
                     </span>
-                    <small className="text-gray-600 font-bold">{getCreatedDate()}</small>
+                    <small className="text-muted-foreground font-bold">{getCreatedDate()}</small>
                 </div>
             </div>
             <div className="flex flex-row justify-between">

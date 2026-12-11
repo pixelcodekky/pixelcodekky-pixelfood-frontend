@@ -36,6 +36,8 @@ jobs:
               run: npm run lint
             - name: Feature dependencies (no cycles)
               run: npm run check:deps
+            - name: Design tokens (no raw colours)
+              run: npm run check:colors
             - name: Format check
               run: npm run format:check
             - name: Test

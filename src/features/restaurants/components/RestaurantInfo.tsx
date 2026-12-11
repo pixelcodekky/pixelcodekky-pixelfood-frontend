@@ -15,6 +15,7 @@ import { m } from 'framer-motion';
 import { Collapsible, CollapsibleContent } from '@/shared/ui/collapsible';
 import { AccordionAnimation } from '@/shared/animation/AnimatedPage';
 import { Skeleton } from '@/shared/ui/skeleton';
+import { formatSGD } from '@/shared/lib/money';
 
 type Props = {
     restaurant: Restaurant;
@@ -30,50 +31,36 @@ const RestaurantInfo = ({ restaurant }: Props) => {
     const showinMap = address ? `https://www.google.com/maps?q=${address.lat},${address.lon}` : '';
     const { data: staticMap, isLoading } = useGetcodingStaticMap(longitude, latitude);
 
-    if (isLoading) {
-        return (
-            <Card className="border-1">
-                <CardHeader>
-                    <CardTitle>
-                        <Skeleton className="h-[30px] w-[300px]" />
-                    </CardTitle>
-                    <CardContent>
-                        <Skeleton className="h-[50px] w-full" />
-                    </CardContent>
-                </CardHeader>
-            </Card>
-        );
-    }
-
     return (
-        <Card className="border-1">
+        <Card className="shadow-sm">
             <CardHeader>
-                <CardTitle className="text-3xl font-bold tracking-tight">
-                    <div className="flex flex-row gap-2 items-center">
+                <CardTitle className="text-2xl font-bold tracking-tight md:text-3xl">
+                    <h1 className="flex flex-row items-center gap-2">
                         {restaurant.restaurantName}
-                        {address &&
-                            (isMoreInfoOpen ? (
-                                <CircleChevronUp
-                                    className="text-green-400 cursor-pointer hover:text-green-500"
-                                    onClick={toggleMoreInfo}
-                                />
-                            ) : (
-                                <CircleChevronDown
-                                    className="text-green-400 cursor-pointer hover:text-green-500"
-                                    onClick={toggleMoreInfo}
-                                />
-                            ))}
-                    </div>
+                        {address && (
+                            <button
+                                type="button"
+                                onClick={toggleMoreInfo}
+                                aria-expanded={isMoreInfoOpen}
+                                aria-label={isMoreInfoOpen ? 'Hide address' : 'Show address'}
+                                className="rounded-full text-primary transition-colors hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            >
+                                {isMoreInfoOpen ? <CircleChevronUp /> : <CircleChevronDown />}
+                            </button>
+                        )}
+                    </h1>
                 </CardTitle>
             </CardHeader>
             <CardContent className="flex flex-col">
                 <Collapsible open={isMoreInfoOpen} onOpenChange={setIsMoreInfoOpen}>
                     <div className={`flex ${isMoreInfoOpen ? 'pb-5' : ''}`}>
-                        <CollapsibleContent className="space-y-2 border-1 p-2 rounded-md shadow-md">
+                        <CollapsibleContent className="space-y-2 rounded-md border p-2">
                             <AccordionAnimation>
                                 <div className="flex flex-col py-1 gap-2">
                                     <div className="flex flex-col">
-                                        <span className="text-xs">Address</span>
+                                        <span className="text-xs text-muted-foreground">
+                                            Address
+                                        </span>
                                         <span className="md:text-xl">
                                             {address ? address.display_name : ''}
                                         </span>
@@ -83,12 +70,16 @@ const RestaurantInfo = ({ restaurant }: Props) => {
                                         <a
                                             href={`${showinMap}`}
                                             target="_blank"
-                                            className="hover:underline hover:text-green-500 font-bold"
+                                            rel="noreferrer"
+                                            className="hover:underline hover:text-primary font-bold"
                                         >
                                             <span>Show in Map</span>
                                         </a>
                                     </div>
                                     <div className="flex flex-col w-full items-center">
+                                        {isLoading && (
+                                            <Skeleton className="h-[200px] w-full max-w-[600px]" />
+                                        )}
                                         {staticMap && (
                                             <m.img
                                                 src={staticMap}
@@ -105,26 +96,26 @@ const RestaurantInfo = ({ restaurant }: Props) => {
                     </div>
                 </Collapsible>
                 <div className="flex flex-col gap-1">
-                    <div className="flex flex-row gap-2 text-xs">
+                    <div className="flex flex-row flex-wrap gap-2 text-sm text-muted-foreground">
                         <div className="flex flex-row items-center gap-1">
-                            <MapPin size={14} className="text-green-500" />
+                            <MapPin size={14} className="text-primary" />
                             {restaurant.distance !== undefined
                                 ? `${restaurant?.distance?.toFixed(1)}km away | `
                                 : null}
                         </div>
                         <div className="flex flex-row items-center gap-2">
-                            <Truck size={14} strokeWidth="2" className="text-green-500" />
-                            {`S$ ${(restaurant.deliveryPrice / 100).toFixed(2)} |`}
+                            <Truck size={14} strokeWidth="2" className="text-primary" />
+                            {`${formatSGD(restaurant.deliveryPrice)} |`}
                         </div>
                         <div className="flex flex-row items-center gap-2">
-                            <Clock size={14} className="text-green-500" />
+                            <Clock size={14} className="text-primary" />
                             {` ${restaurant.estimatedDeliveryTime} min(s)`}
                         </div>
                     </div>
                 </div>
                 <div className="flex flex-row">
                     {restaurant.cuisines.map((d, idx) => (
-                        <div className="flex text-xs font-bold text-gray-500" key={d}>
+                        <div className="flex text-xs font-bold text-muted-foreground" key={d}>
                             <span>{d}</span>
                             {idx < restaurant.cuisines.length - 1 && <Dot size={18} />}
                         </div>

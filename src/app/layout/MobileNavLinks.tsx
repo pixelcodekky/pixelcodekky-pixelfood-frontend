@@ -10,32 +10,33 @@ export const MobileNavLinks = () => {
         <>
             <Link
                 to="/order_status"
-                className="flex bg-white items-center font-bold hover:text-green-500"
+                className="flex bg-background items-center font-bold hover:text-primary"
             >
                 Orders
             </Link>
             <Link
                 to="/manage_restaurant"
-                className="flex bg-white items-center font-bold hover:text-green-500"
+                className="flex bg-background items-center font-bold hover:text-primary"
             >
                 Manage Restaurant
             </Link>
             <Link
                 to="/user_profile"
-                className="flex bg-white items-center font-bold hover:text-green-500"
+                className="flex bg-background items-center font-bold hover:text-primary"
             >
                 User Profile
             </Link>
             <Link
                 to="/address_list"
-                className="flex bg-white items-center font-bold hover:text-green-500"
+                className="flex bg-background items-center font-bold hover:text-primary"
             >
                 Address
             </Link>
             <Separator className="my-3" />
             <Button
-                onClick={async () => await logout}
-                className="flex flex-1 font-bold text-red-400 bg-white-200 hover:bg-red-400 hover:text-white gap-2"
+                onClick={() => logout()}
+                variant="ghost"
+                className="flex flex-1 gap-2 font-bold text-destructive hover:bg-destructive hover:text-destructive-foreground"
             >
                 <LogOut /> Log Out
             </Button>

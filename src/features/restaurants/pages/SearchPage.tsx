@@ -101,7 +101,7 @@ export const SearchPage = () => {
                             <div className="flex flex-row justify-between md:justify-center gap-2">
                                 <Button
                                     onClick={handleShowMap}
-                                    className="flex flex-row justify-center rounded-full bg-green-600 hover:bg-green-700 p-5"
+                                    className="flex flex-row justify-center rounded-full bg-primary hover:bg-primary-hover p-5"
                                 >
                                     Show Map
                                     <Map strokeWidth={2.5} className="ml-1 hidden md:block" />
@@ -109,7 +109,7 @@ export const SearchPage = () => {
                                 <div className="md:hidden">
                                     <Button
                                         onClick={() => setIsFilterOpen((prev) => !prev)}
-                                        className="flex flex-row justify-center text-green-500 bg-white-200 rounded-full hover:bg-green-200 p-5"
+                                        className="flex flex-row justify-center text-primary  rounded-full hover:bg-primary-soft p-5"
                                     >
                                         Filters
                                         <ListFilter strokeWidth={2} />

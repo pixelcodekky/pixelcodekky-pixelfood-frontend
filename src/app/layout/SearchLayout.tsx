@@ -27,7 +27,7 @@ const SearchLayout = ({ children, showHero = false }: Props) => {
             <Footer />
             {isEditLocation.isEdit && (
                 <div
-                    className="fixed inset-0 z-50 bg-gray-400 bg-opacity-50 animate-model-fade"
+                    className="fixed inset-0 z-50 bg-background/80 backdrop-blur-sm animate-model-fade"
                     onClick={() => dispatch(setIsEdit())}
                 >
                     <div

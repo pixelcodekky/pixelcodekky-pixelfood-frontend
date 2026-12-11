@@ -58,9 +58,12 @@ const AppRoutes = () => {
                 <Route
                     path="/detail/:restaurantId"
                     element={
-                        <Layout showHero={false}>
-                            <RestaurantDetailPage />
-                        </Layout>
+                        // SearchLayout: shows the delivery-location pill and its edit overlay.
+                        <SearchLayout showHero={false}>
+                            <div className="container px-4 py-3 md:px-6">
+                                <RestaurantDetailPage />
+                            </div>
+                        </SearchLayout>
                     }
                 />
                 <Route element={<ProtectedRoute />}>

@@ -23,12 +23,12 @@ export const ManageRestaurantPage = () => {
                 <TabsTrigger value="manage_restaurant">Manage Restaurant</TabsTrigger>
             </TabsList>
 
-            <TabsContent value="orders" className="space-y-5 bg-gray-50 rounded-lg">
+            <TabsContent value="orders" className="space-y-5 bg-muted rounded-lg">
                 <h2 className="text-2xl font-bold">{orders?.length ?? 0} active orders</h2>
                 {!ordersLoading &&
                     orders?.map((order) => <OrderItemCard key={order._id} order={order} />)}
             </TabsContent>
-            <TabsContent value="manage_restaurant" className="space-y-5 bg-gray-50 rounded-lg">
+            <TabsContent value="manage_restaurant" className="space-y-5 bg-muted rounded-lg">
                 <ManageRestaurantForm
                     restaurant={restaurant}
                     onSave={isEditing ? updateRestaurant : createRestaurant}

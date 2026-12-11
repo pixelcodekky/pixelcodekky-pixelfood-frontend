@@ -24,7 +24,7 @@ const OrderTrackingPage = () => {
 
     if (isError)
         return (
-            <p className="text-center text-red-500 py-10">
+            <p className="text-center text-destructive py-10">
                 Failed to load order. Please try again.
             </p>
         );
@@ -34,7 +34,7 @@ const OrderTrackingPage = () => {
     if (!order)
         return (
             <div className="flex flex-col items-center justify-center py-20 gap-4">
-                <p className="text-gray-500">Order not found.</p>
+                <p className="text-muted-foreground">Order not found.</p>
                 <Button onClick={() => navigate('/order_status')}>Back to Orders</Button>
             </div>
         );
@@ -67,20 +67,20 @@ const OrderTrackingPage = () => {
             <div className="flex items-center gap-2 mb-4 text-sm">
                 <Button
                     variant="link"
-                    className="text-green-500 gap-1 p-0 h-auto"
+                    className="text-primary gap-1 p-0 h-auto"
                     onClick={() => navigate('/order_status')}
                 >
                     <CircleArrowLeft size={16} />
                     Orders
                 </Button>
-                <span className="text-gray-300">/</span>
-                <span className="text-gray-500 font-medium">Track Order</span>
+                <span className="text-muted-foreground">/</span>
+                <span className="text-muted-foreground font-medium">Track Order</span>
             </div>
 
             {/* Status card */}
-            <div className="bg-white rounded-lg border p-4 mb-4 space-y-3">
+            <div className="bg-background rounded-lg border p-4 mb-4 space-y-3">
                 <div className="flex items-center justify-between flex-wrap gap-2">
-                    <div className="flex items-center gap-2 text-sm text-gray-500">
+                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
                         <CalendarDays size={15} />
                         <span>{formatDate(new Date(order.createdAt))}</span>
                     </div>
@@ -92,18 +92,16 @@ const OrderTrackingPage = () => {
                 </div>
                 <div className="flex justify-between text-sm flex-wrap gap-1">
                     <span className="font-semibold">{order.restaurant?.restaurantName}</span>
-                    <span className="text-gray-500">
+                    <span className="text-muted-foreground">
                         Expected by <strong>{getExpectedDeliveryTime(order)}</strong>
                     </span>
                 </div>
                 <Progress value={statusInfo.progressValue} className="animate-pulse" />
-                <div className="flex justify-between text-xs text-gray-400">
+                <div className="flex justify-between text-xs text-muted-foreground">
                     {ORDER_STATUS.map((s) => (
                         <span
                             key={s.value}
-                            className={
-                                order.status === s.value ? 'text-green-600 font-semibold' : ''
-                            }
+                            className={order.status === s.value ? 'text-primary font-semibold' : ''}
                         >
                             {s.label.split(' ')[0]}
                         </span>
@@ -114,7 +112,7 @@ const OrderTrackingPage = () => {
             {/* Main content — map left, details right */}
             <div className="grid lg:grid-cols-[3fr_2fr] gap-4">
                 {/* Map */}
-                <div className="h-[400px] lg:h-[520px] rounded-lg overflow-hidden border bg-gray-100">
+                <div className="h-[400px] lg:h-[520px] rounded-lg overflow-hidden border bg-muted">
                     {restaurantCoords ? (
                         <OrderTrackingMap
                             restaurantCoords={restaurantCoords}
@@ -122,7 +120,7 @@ const OrderTrackingPage = () => {
                             restaurantName={order.restaurant?.restaurantName ?? ''}
                         />
                     ) : (
-                        <div className="flex items-center justify-center h-full text-gray-400 text-sm">
+                        <div className="flex items-center justify-center h-full text-muted-foreground text-sm">
                             Map location not available
                         </div>
                     )}
@@ -131,43 +129,45 @@ const OrderTrackingPage = () => {
                 {/* Details panel */}
                 <div className="flex flex-col gap-4">
                     {/* Delivery addresses */}
-                    <div className="bg-white rounded-lg border p-4 space-y-3">
+                    <div className="bg-background rounded-lg border p-4 space-y-3">
                         <h3 className="font-semibold text-sm flex items-center gap-2">
-                            <Truck size={16} className="text-green-600" />
+                            <Truck size={16} className="text-primary" />
                             Delivery Route
                         </h3>
                         <div className="space-y-2">
                             <div className="flex items-start gap-3">
-                                <MapPin size={16} className="text-green-500 mt-0.5 shrink-0" />
+                                <MapPin size={16} className="text-primary mt-0.5 shrink-0" />
                                 <div>
-                                    <p className="text-xs text-gray-400 uppercase tracking-wide">
+                                    <p className="text-xs text-muted-foreground uppercase tracking-wide">
                                         From
                                     </p>
                                     <p className="text-sm font-medium">
                                         {order.restaurant?.restaurantName}
                                     </p>
                                     {restaurantAddress?.display_name && (
-                                        <p className="text-xs text-gray-500 leading-tight">
+                                        <p className="text-xs text-muted-foreground leading-tight">
                                             {restaurantAddress.display_name}
                                         </p>
                                     )}
                                 </div>
                             </div>
-                            <div className="ml-2 w-0.5 h-5 bg-dashed bg-gray-200 border-l-2 border-dashed border-gray-200" />
+                            <div className="ml-2 w-0.5 h-5 bg-dashed bg-muted border-l-2 border-dashed border-border" />
                             <div className="flex items-start gap-3">
-                                <MapPin size={16} className="text-red-500 mt-0.5 shrink-0" />
+                                <MapPin size={16} className="text-destructive mt-0.5 shrink-0" />
                                 <div>
-                                    <p className="text-xs text-gray-400 uppercase tracking-wide">
+                                    <p className="text-xs text-muted-foreground uppercase tracking-wide">
                                         To
                                     </p>
                                     <p className="text-sm font-medium">
                                         {order.deliveryDetails?.fullName}
                                     </p>
                                     {deliveryAddress && (
-                                        <p className="text-xs text-gray-500">{deliveryAddress}</p>
+                                        <p className="text-xs text-muted-foreground">
+                                            {deliveryAddress}
+                                        </p>
                                     )}
                                     {order.deliveryDetails?.deliveryInstruction && (
-                                        <p className="text-xs italic text-gray-400 mt-1 border rounded px-2 py-0.5">
+                                        <p className="text-xs italic text-muted-foreground mt-1 border rounded px-2 py-0.5">
                                             "{order.deliveryDetails.deliveryInstruction}"
                                         </p>
                                     )}
@@ -177,15 +177,15 @@ const OrderTrackingPage = () => {
                     </div>
 
                     {/* Order items + cost */}
-                    <div className="bg-white rounded-lg border p-4 space-y-3">
+                    <div className="bg-background rounded-lg border p-4 space-y-3">
                         <h3 className="font-semibold text-sm flex items-center gap-2">
-                            <Package size={16} className="text-green-600" />
+                            <Package size={16} className="text-primary" />
                             Order Summary
                         </h3>
                         <ul className="space-y-1.5">
                             {(order.cartItems ?? []).map((item) => (
                                 <li key={item.menuItemId} className="flex justify-between text-sm">
-                                    <span className="text-gray-700">
+                                    <span className="text-muted-foreground">
                                         <span className="font-medium">{item.quantity}×</span>{' '}
                                         {item.name}
                                     </span>
@@ -197,11 +197,11 @@ const OrderTrackingPage = () => {
                         </ul>
                         <Separator />
                         <div className="space-y-1 text-sm">
-                            <div className="flex justify-between text-gray-500">
+                            <div className="flex justify-between text-muted-foreground">
                                 <span>Delivery fee</span>
                                 <span>{formatSGD(amounts.deliveryCents)}</span>
                             </div>
-                            <div className="flex justify-between text-gray-500">
+                            <div className="flex justify-between text-muted-foreground">
                                 <span>GST ({order.gst ?? 0}% incl.)</span>
                                 <span>{formatSGD(amounts.gstCents)}</span>
                             </div>

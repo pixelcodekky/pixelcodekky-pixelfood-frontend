@@ -26,7 +26,7 @@ export const MapFilter = ({ children }: Props) => {
     return (
         <Dialog>
             <DialogTrigger asChild>{children}</DialogTrigger>
-            <DialogContent className="max-w-[815px] md:min-w-[400px] min-h-[430px] max-h-[860px] bg-gray-50">
+            <DialogContent className="max-w-[815px] md:min-w-[400px] min-h-[430px] max-h-[860px] bg-muted">
                 <div className="">
                     <span className="text-2xl flex flex-row justify-center">Filters</span>
                     <CuisineFilter

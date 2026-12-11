@@ -45,7 +45,7 @@ const SearchBarGeolocation = ({
                     <Search
                         strokeWidth={2.5}
                         size={30}
-                        className="ml-1 text-green-500 hidden md:block"
+                        className="ml-1 text-primary hidden md:block"
                     />
                     <Input
                         type="text"
@@ -62,7 +62,7 @@ const SearchBarGeolocation = ({
                         <X
                             strokeWidth={3}
                             size={18}
-                            className="rounded-full b-[10px] border bg-white-400 text-black w-[30px] hover:pointer hover:text-black hover:bg-gray-200"
+                            className="rounded-full b-[10px] border  text-foreground w-[30px] hover:pointer hover:text-foreground hover:bg-accent"
                             onClick={() => {
                                 setGeocodingCollectionState(); // clear all suggestion and input value
                             }}
@@ -71,7 +71,7 @@ const SearchBarGeolocation = ({
 
                     <Button
                         type="button"
-                        className="rounded-full bg-green-500 hover:bg-green-600"
+                        className="rounded-full bg-primary hover:bg-primary-hover"
                         onClick={handleOnClick}
                     >
                         <span className="hidden md:block">Search</span>

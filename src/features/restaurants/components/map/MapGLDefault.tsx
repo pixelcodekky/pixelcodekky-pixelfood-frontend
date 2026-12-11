@@ -159,7 +159,7 @@ export const MapGLDefault = () => {
     return (
         <div className="relative">
             {!isLoading && results && (
-                <div className="absolute top-4 right-4 z-10 bg-white rounded-full px-3 py-1 shadow-md text-sm font-semibold text-green-700 pointer-events-none">
+                <div className="absolute top-4 right-4 z-10 bg-background rounded-full px-3 py-1 shadow-md text-sm font-semibold text-primary pointer-events-none">
                     {restaurantCount} restaurant{restaurantCount !== 1 ? 's' : ''} nearby
                 </div>
             )}
