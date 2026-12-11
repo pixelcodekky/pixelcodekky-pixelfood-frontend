@@ -1,6 +1,7 @@
 import { Order } from '@/types';
 import { Progress } from '@/components/ui/progress';
-import { ORDER_STATUS } from '../lib/orderStatus';
+import { getExpectedDeliveryTime } from '../lib/orderAmounts';
+import { getOrderStatusInfo } from '../lib/orderStatus';
 import { CalendarDays } from 'lucide-react';
 
 type Props = {
@@ -8,18 +9,6 @@ type Props = {
 };
 
 const OrderStatusHeader = ({ order }: Props) => {
-    const getExpectedDelivery = () => {
-        const created = new Date(order.createdAt);
-        created.setMinutes(created.getMinutes() + order.restaurant.estimatedDeliveryTime);
-
-        const hours = created.getHours();
-        const minutes = created.getMinutes();
-        const paddedHours = hours < 10 ? `0${hours}` : `${hours}`;
-        const paddedMinutes = minutes < 10 ? `0${minutes}` : `${minutes}`;
-
-        return `${paddedHours}:${paddedMinutes}`;
-    };
-
     const getCreatedDate = () => {
         const created = new Date(order.createdAt);
         const year = created.getFullYear();
@@ -45,9 +34,7 @@ const OrderStatusHeader = ({ order }: Props) => {
         return `${paddedHours}:${paddedMinutes}:${paddedSeconds}`;
     };
 
-    const getOrderStatusInfo = () => {
-        return ORDER_STATUS.find((item) => item.value === order.status) || ORDER_STATUS[0];
-    };
+    const statusInfo = getOrderStatusInfo(order.status);
 
     return (
         <>
@@ -63,15 +50,15 @@ const OrderStatusHeader = ({ order }: Props) => {
                 <div className="flex flex-col">
                     <div className="flex flex-col">
                         <span>Order Status</span>
-                        <span className="font-bold">{getOrderStatusInfo().label}</span>
+                        <span className="font-bold">{statusInfo.label}</span>
                     </div>
                 </div>
                 <div className="flex flex-col">
                     <span>Expected By</span>
-                    <span className="font-bold">{getExpectedDelivery()}</span>
+                    <span className="font-bold">{getExpectedDeliveryTime(order)}</span>
                 </div>
             </div>
-            <Progress className="animate-pulse" value={getOrderStatusInfo().progressValue} />
+            <Progress className="animate-pulse" value={statusInfo.progressValue} />
         </>
     );
 };

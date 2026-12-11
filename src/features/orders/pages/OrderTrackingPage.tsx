@@ -2,30 +2,17 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useGetMyOrders } from '../api/useOrdersApi';
 import LoadingSkeleton from '@/components/common/LoadingSkeleton';
 import OrderTrackingMap from '../components/OrderTrackingMap';
-import { ORDER_STATUS } from '../lib/orderStatus';
+import { getExpectedDeliveryTime, getOrderAmounts } from '../lib/orderAmounts';
+import { ORDER_STATUS, ORDER_STATUS_COLORS, getOrderStatusInfo } from '../lib/orderStatus';
+import { formatSGD } from '@/shared/lib/money';
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { CalendarDays, CircleArrowLeft, MapPin, Package, Truck } from 'lucide-react';
-import { Order } from '@/types';
-
-const STATUS_COLORS: Record<string, string> = {
-    delivered: 'bg-green-100 text-green-700',
-    outForDelivery: 'bg-blue-100 text-blue-700',
-    inProgress: 'bg-orange-100 text-orange-700',
-    paid: 'bg-yellow-100 text-yellow-700',
-    placed: 'bg-gray-100 text-gray-600',
-};
 
 function formatDate(date: Date) {
     const pad = (n: number) => String(n).padStart(2, '0');
     return `${pad(date.getDate())}/${pad(date.getMonth() + 1)}/${date.getFullYear()} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
-}
-
-function getExpectedDelivery(order: Order) {
-    const d = new Date(order.createdAt);
-    d.setMinutes(d.getMinutes() + (order.restaurant?.estimatedDeliveryTime ?? 0));
-    return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 }
 
 const OrderTrackingPage = () => {
@@ -52,7 +39,8 @@ const OrderTrackingPage = () => {
             </div>
         );
 
-    const statusInfo = ORDER_STATUS.find((s) => s.value === order.status) ?? ORDER_STATUS[0];
+    const statusInfo = getOrderStatusInfo(order.status);
+    const amounts = getOrderAmounts(order);
     const restaurantAddress = order.restaurant?.address;
 
     const restaurantCoords: [number, number] | null =
@@ -64,12 +52,6 @@ const OrderTrackingPage = () => {
         order.deliveryDetails?.lng && order.deliveryDetails?.lat
             ? [order.deliveryDetails.lng, order.deliveryDetails.lat]
             : null;
-
-    const getGst = () => {
-        const total = (order.totalAmount ?? 0) / 100;
-        const gst = order.gst ?? 0;
-        return gst > 0 ? ((total * gst) / (100 + gst)).toFixed(2) : '0.00';
-    };
 
     const deliveryAddress = [
         order.deliveryDetails?.buildingName,
@@ -103,7 +85,7 @@ const OrderTrackingPage = () => {
                         <span>{formatDate(new Date(order.createdAt))}</span>
                     </div>
                     <span
-                        className={`text-xs font-semibold px-3 py-1 rounded-full ${STATUS_COLORS[order.status] ?? STATUS_COLORS.placed}`}
+                        className={`text-xs font-semibold px-3 py-1 rounded-full ${ORDER_STATUS_COLORS[order.status] ?? ORDER_STATUS_COLORS.placed}`}
                     >
                         {statusInfo.label}
                     </span>
@@ -111,7 +93,7 @@ const OrderTrackingPage = () => {
                 <div className="flex justify-between text-sm flex-wrap gap-1">
                     <span className="font-semibold">{order.restaurant?.restaurantName}</span>
                     <span className="text-gray-500">
-                        Expected by <strong>{getExpectedDelivery(order)}</strong>
+                        Expected by <strong>{getExpectedDeliveryTime(order)}</strong>
                     </span>
                 </div>
                 <Progress value={statusInfo.progressValue} className="animate-pulse" />
@@ -208,7 +190,7 @@ const OrderTrackingPage = () => {
                                         {item.name}
                                     </span>
                                     <span className="font-medium shrink-0 ml-2">
-                                        S$ {(((item.price ?? 0) * item.quantity) / 100).toFixed(2)}
+                                        {formatSGD((item.price ?? 0) * item.quantity)}
                                     </span>
                                 </li>
                             ))}
@@ -217,20 +199,15 @@ const OrderTrackingPage = () => {
                         <div className="space-y-1 text-sm">
                             <div className="flex justify-between text-gray-500">
                                 <span>Delivery fee</span>
-                                <span>
-                                    S${' '}
-                                    {order.deliveryfee
-                                        ? (order.deliveryfee / 100).toFixed(2)
-                                        : '0.00'}
-                                </span>
+                                <span>{formatSGD(amounts.deliveryCents)}</span>
                             </div>
                             <div className="flex justify-between text-gray-500">
-                                <span>GST ({order.gst ?? 0}%)</span>
-                                <span>S$ {getGst()}</span>
+                                <span>GST ({order.gst ?? 0}% incl.)</span>
+                                <span>{formatSGD(amounts.gstCents)}</span>
                             </div>
                             <div className="flex justify-between font-bold pt-2 border-t mt-2">
                                 <span>Total</span>
-                                <span>S$ {(order.totalAmount / 100).toFixed(2)}</span>
+                                <span>{formatSGD(amounts.totalCents)}</span>
                             </div>
                         </div>
                     </div>

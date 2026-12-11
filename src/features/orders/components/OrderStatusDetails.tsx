@@ -3,6 +3,8 @@ import { Separator } from '@/components/ui/separator';
 import { CircleChevronDown, MapPin } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { formatSGD } from '@/shared/lib/money';
+import { getOrderAmounts } from '../lib/orderAmounts';
 type Props = {
     order: Order;
 };
@@ -11,19 +13,7 @@ const OrderStatusDetails = ({ order }: Props) => {
     const [isOpen, setIsOpen] = useState(false);
     const ref = useRef(null);
 
-    const getgst = () => {
-        const total = parseFloat((order.totalAmount / 100).toFixed(2));
-        const inclgst = (total * order.gst) / (100 + order.gst);
-        return inclgst.toFixed(2);
-    };
-
-    const getsubcharge = () => {
-        const total = order.cartItems.reduce(
-            (total, item) => total + (item.price ?? 0) * (item.quantity ?? 0),
-            0,
-        );
-        return total;
-    };
+    const amounts = getOrderAmounts(order);
 
     return (
         <>
@@ -87,7 +77,7 @@ const OrderStatusDetails = ({ order }: Props) => {
                                             <span>{item.quantity}X</span>
                                             <span>{item.name} </span>
                                         </div>
-                                        <div>S$ {((item.price ?? 0) * item.quantity) / 100}</div>
+                                        <div>{formatSGD((item.price ?? 0) * item.quantity)}</div>
                                     </div>
                                 </li>
                             ))}
@@ -97,35 +87,34 @@ const OrderStatusDetails = ({ order }: Props) => {
                     <div className="py-1">
                         <div className="flex flex-row justify-between">
                             <span className="font-medium text-sm">Sub-charge</span>
-                            <span className="font-medium text-sm">S$ {getsubcharge()}</span>
+                            <span className="font-medium text-sm">
+                                {formatSGD(amounts.itemsCents)}
+                            </span>
                         </div>
                         <div className="flex flex-row justify-between">
                             <span className="font-medium text-sm">Delivery fee</span>
                             <span className="font-medium text-sm">
-                                S${' '}
-                                {order.deliveryfee
-                                    ? parseFloat((order.deliveryfee / 100).toFixed(2))
-                                    : 0}
+                                {formatSGD(amounts.deliveryCents)}
                             </span>
                         </div>
                         <div className="flex flex-row justify-between">
                             <span className="font-medium text-sm">Platform fee</span>
-                            <span className="font-medium text-sm">S$ 0</span>
+                            <span className="font-medium text-sm">{formatSGD(0)}</span>
                         </div>
                         <div className="flex flex-row justify-between">
                             <span className="font-medium text-sm">
-                                GST ({order.gst ? order.gst : 0}% exclusive)
+                                GST ({order.gst ?? 0}% incl.)
                             </span>
-                            <span className="font-medium text-sm">S$ {getgst()}</span>
+                            <span className="font-medium text-sm">
+                                {formatSGD(amounts.gstCents)}
+                            </span>
                         </div>
                         <div className="flex flex-row justify-between pt-3">
                             <span className="font-bold">Total</span>
                             <div>
-                                {order.totalAmount && (
-                                    <span className="font-semibold">
-                                        S$ {(order.totalAmount / 100).toFixed(2)}
-                                    </span>
-                                )}
+                                <span className="font-semibold">
+                                    {formatSGD(amounts.totalCents)}
+                                </span>
                             </div>
                         </div>
                     </div>

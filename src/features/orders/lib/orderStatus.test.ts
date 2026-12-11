@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { OrderStatus } from '@/types';
-import { ORDER_STATUS } from './orderStatus';
+import { ORDER_STATUS, ORDER_STATUS_COLORS, getOrderStatusInfo } from './orderStatus';
 
 const ALL_STATUSES: OrderStatus[] = ['placed', 'paid', 'inProgress', 'outForDelivery', 'delivered'];
 
@@ -25,5 +25,22 @@ describe('ORDER_STATUS', () => {
         expect(progress[0]).toBe(0);
         expect(progress.at(-1)).toBe(100);
         progress.slice(1).forEach((value, i) => expect(value).toBeGreaterThan(progress[i]));
+    });
+});
+
+describe('getOrderStatusInfo', () => {
+    it('finds the status step', () => {
+        expect(getOrderStatusInfo('outForDelivery')).toMatchObject({
+            label: 'Out for Delivery',
+            progressValue: 75,
+        });
+    });
+
+    it('falls back to "Placed" for an unknown status', () => {
+        expect(getOrderStatusInfo('lost' as OrderStatus).label).toBe('Placed');
+    });
+
+    it('has a colour for every status', () => {
+        expect(Object.keys(ORDER_STATUS_COLORS).sort()).toEqual([...ALL_STATUSES].sort());
     });
 });
