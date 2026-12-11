@@ -1,18 +1,5 @@
 import { z } from 'zod';
 
-export const AddressDetailsFormSchema = z.object({
-    buildingName: z.string().optional(),
-    floor: z.string().optional(),
-    unitNumber: z.string().optional(),
-    deliveryInstruction: z.string().optional(),
-    addressName: z.string({
-        required_error: 'Required',
-    }),
-    fullName: z.string().optional(),
-});
-
-export type AddressDetailsFormData = z.infer<typeof AddressDetailsFormSchema>;
-
 // Singapore mobile numbers only: 8 digits, starting with 8 or 9
 const phoneValidation = /^[89][0-9]{7}$/;
 export const CheckoutAddressFormSchema = z.object({

@@ -1,4 +1,4 @@
-import { useGetUserAddress } from '@/api/MyAddressApi';
+import { useGetUserAddress } from '@/features/address';
 import { SearchResultType, UserAddress } from '@/types';
 import { useAuth0 } from '@auth0/auth0-react';
 import { MapPin } from 'lucide-react';

@@ -1,9 +1,9 @@
-import { AddressDetailsFormData, AddressDetailsFormSchema } from '@/common/FormSchemas';
-import AddressDetailsSection from '@/components/address/AddressDetailsSection';
+import { AddressDetailsFormData, AddressDetailsFormSchema } from '../schemas';
+import AddressDetailsSection from './AddressDetailsSection';
 import { LoadingButton } from '@/components/common/LoadingButton';
 import { Button } from '@/components/ui/button';
 import { Form } from '@/components/ui/form';
-import { AddressContext } from '@/pages/Address/AddressPage';
+import { AddressContext } from '../addressContext';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useContext } from 'react';
 import { FieldErrors, useForm } from 'react-hook-form';

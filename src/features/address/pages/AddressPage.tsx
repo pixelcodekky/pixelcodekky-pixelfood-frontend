@@ -1,10 +1,11 @@
-import { useCreateAddress, useGetUserAddress, useUpdateAddress } from '@/api/MyAddressApi';
-import AddressMap from '@/components/address/AddressMap';
-import AddressDetails from '@/forms/address_form/AddressDetails';
+import { useCreateAddress, useGetUserAddress, useUpdateAddress } from '../api/useAddressApi';
+import AddressMap from '../components/AddressMap';
+import AddressDetails from '../components/AddressDetailsForm';
 import { useAppSelector } from '@/statemgmt/hooks';
 import { MapViewSelector } from '@/features/location';
 import { UserAddress } from '@/types';
-import { createContext, useEffect, useRef, useState } from 'react';
+import { AddressContext, type Coordinate } from '../addressContext';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
 const initialUserAddress = {
@@ -21,42 +22,6 @@ const initialUserAddress = {
     addressName: '',
     fullName: '',
 };
-
-interface Coordinate {
-    lat: number;
-    lng: number;
-}
-
-interface IAddressContext {
-    coords: Coordinate;
-    setCoords: (newState: Coordinate) => void;
-    setNextPage: (value: boolean) => void;
-    setFeatureName: (value: string) => void;
-    featureName: string;
-    selectedUserAddress: UserAddress;
-}
-
-export const AddressContext = createContext<IAddressContext | undefined>({
-    coords: { lat: 0, lng: 0 },
-    setCoords: () => {},
-    setNextPage: () => {},
-    setFeatureName: () => {},
-    featureName: '',
-    selectedUserAddress: {
-        _id: '',
-        user: '',
-        buildingName: '',
-        floor: '',
-        unitNumber: '',
-        deliveryInstruction: '',
-        postalcode: '',
-        lon: 0,
-        lat: 0,
-        isDefault: false,
-        addressName: '',
-        fullName: '',
-    },
-});
 
 const AddressPage = () => {
     const navigate = useNavigate();

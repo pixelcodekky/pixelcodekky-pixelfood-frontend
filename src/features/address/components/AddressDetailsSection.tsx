@@ -2,7 +2,7 @@ import { useContext } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { AddressContext } from '@/pages/Address/AddressPage';
+import { AddressContext } from '../addressContext';
 import { MapPin } from 'lucide-react';
 
 type Props = {

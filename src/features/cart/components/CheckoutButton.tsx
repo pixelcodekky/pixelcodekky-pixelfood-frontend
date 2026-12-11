@@ -6,7 +6,7 @@ import { Dialog, DialogTrigger, DialogContent } from '@/components/ui/dialog';
 import { useGetUser } from '@/api/MyUserApi';
 import CheckoutDelivery from '@/forms/checkout_delivery_form/CheckoutDelivery';
 import { CheckoutAddressFormData } from '@/common/FormSchemas';
-import { useGetUserAddress } from '@/api/MyAddressApi';
+import { useGetUserAddress } from '@/features/address';
 import { useEffect, useState } from 'react';
 import { useAppSelector } from '@/statemgmt/hooks';
 import { UserAddress } from '@/types';

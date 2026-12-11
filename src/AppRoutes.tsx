@@ -11,8 +11,7 @@ import OrderStatusPage from './pages/OrderStatusPage';
 import OrderTrackingPage from './pages/Orders/OrderTrackingPage';
 import { AnimatedPage } from './animotion/AnimatedPage';
 import OrderPageLayout from './pages/Orders/OrderPageLayout';
-import AddressPage from './pages/Address/AddressPage';
-import AddressListPage from './pages/Address/AddressListPage';
+import { AddressListPage, AddressPage } from '@/features/address';
 
 const AppRoutes = () => {
     const location = useLocation();

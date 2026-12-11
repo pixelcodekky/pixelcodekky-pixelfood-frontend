@@ -3,12 +3,7 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { useAuthedApi } from '@/shared/api';
 import { UserAddress } from '@/types';
-
-export const addressKeys = {
-    all: ['addresses'] as const,
-    list: () => [...addressKeys.all, 'list'] as const,
-    detail: (id: string) => [...addressKeys.all, 'detail', id] as const,
-};
+import { addressKeys } from './queryKeys';
 
 export const useCreateAddress = () => {
     const api = useAuthedApi();

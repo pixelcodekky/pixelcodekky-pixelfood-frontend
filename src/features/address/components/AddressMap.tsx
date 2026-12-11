@@ -16,7 +16,7 @@ import { useDispatch } from 'react-redux';
 import { useAppSelector } from '@/statemgmt/hooks';
 import { Button } from '@/components/ui/button';
 import CurrentPin from '@/shared/components/map/CurrentPin';
-import { AddressContext } from '@/pages/Address/AddressPage';
+import { AddressContext } from '../addressContext';
 import { useNavigate } from 'react-router-dom';
 
 const TOKEN = env.mapboxToken;

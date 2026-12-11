@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AddressDetailsFormSchema, CheckoutAddressFormSchema } from './FormSchemas';
+import { CheckoutAddressFormSchema } from './FormSchemas';
 
 const validCheckout = {
     name: 'Tan Ah Kow',
@@ -48,15 +48,5 @@ describe('CheckoutAddressFormSchema', () => {
             deliveryInstruction: undefined,
         });
         expect(result.success).toBe(false);
-    });
-});
-
-describe('AddressDetailsFormSchema', () => {
-    it('requires addressName', () => {
-        expect(AddressDetailsFormSchema.safeParse({}).success).toBe(false);
-    });
-
-    it('accepts addressName with optional fields omitted', () => {
-        expect(AddressDetailsFormSchema.safeParse({ addressName: 'Home' }).success).toBe(true);
     });
 });
