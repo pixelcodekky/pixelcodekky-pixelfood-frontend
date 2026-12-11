@@ -3,6 +3,7 @@ export { default as RestaurantDetailPage } from './pages/RestaurantDetailPage';
 export { SearchPage } from './pages/SearchPage';
 export { useGetRestaurant, useSearchRestaurants } from './api/useRestaurantApi';
 export { restaurantKeys } from './api/queryKeys';
+export { cuisineList } from './lib/cuisines';
 export {
     SearchPageSelector,
     dataPage,

@@ -3,10 +3,10 @@ import {
     useGetMyRestaurant,
     useGetMyRestaurantOrders,
     useUpdateRestaurant,
-} from '@/api/MyRestaurantApi';
-import OrderItemCard from '@/components/manage-restaurant/OrderItemCard';
+} from '../api/useMyRestaurantApi';
+import OrderItemCard from '../components/OrderItemCard';
 import { Tabs, TabsList, TabsContent, TabsTrigger } from '@/components/ui/tabs';
-import ManageRestaurantForm from '@/forms/manage_restaurant_form/ManageRestaurantForm';
+import ManageRestaurantForm from '../components/ManageRestaurantForm';
 
 export const ManageRestaurantPage = () => {
     const { createRestaurant, isLoading: createLoading } = useCreateMyRestaurant();

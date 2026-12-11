@@ -1,4 +1,4 @@
-import { cuisineList } from '@/config/restaurant_options_config';
+import { cuisineList } from '../lib/cuisines';
 import { Label } from '@/components/ui/label';
 import { ChevronDown, ChevronUp, Filter } from 'lucide-react';
 import { ChangeEvent, memo } from 'react';

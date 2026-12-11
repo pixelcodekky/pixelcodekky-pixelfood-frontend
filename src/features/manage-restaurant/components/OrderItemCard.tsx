@@ -11,7 +11,7 @@ import {
     SelectValue,
 } from '@/components/ui/select';
 import { ORDER_STATUS } from '@/features/orders';
-import { useMyRestaurantUpdate } from '@/api/MyRestaurantApi';
+import { useUpdateOrderStatus } from '../api/useMyRestaurantApi';
 import { useEffect, useState } from 'react';
 
 type Props = {
@@ -19,7 +19,7 @@ type Props = {
 };
 
 const OrderItemCard = ({ order }: Props) => {
-    const { updateRestaurantStatus, isLoading } = useMyRestaurantUpdate();
+    const { updateRestaurantStatus, isLoading } = useUpdateOrderStatus();
 
     const [status, setStatus] = useState<OrderStatus>(order.status);
 

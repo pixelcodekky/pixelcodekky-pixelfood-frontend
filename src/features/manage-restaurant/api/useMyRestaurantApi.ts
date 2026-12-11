@@ -2,12 +2,7 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { useAuthedApi } from '@/shared/api';
 import { Order, Restaurant } from '@/types';
-
-export const myRestaurantKeys = {
-    all: ['myRestaurant'] as const,
-    detail: () => [...myRestaurantKeys.all, 'detail'] as const,
-    orders: () => [...myRestaurantKeys.all, 'orders'] as const,
-};
+import { myRestaurantKeys } from './queryKeys';
 
 export const useCreateMyRestaurant = () => {
     const api = useAuthedApi();
@@ -70,7 +65,7 @@ type UpdateOrderStatusRequest = {
     status: string;
 };
 
-export const useMyRestaurantUpdate = () => {
+export const useUpdateOrderStatus = () => {
     const api = useAuthedApi();
 
     const { mutateAsync: updateRestaurantStatus, isPending } = useMutation({

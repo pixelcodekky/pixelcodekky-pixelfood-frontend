@@ -4,7 +4,7 @@ import { HomePage } from './pages/HomePage';
 import { AuthCallbackPage } from '@/auth/AuthCallbackPage';
 import { UserProfilePage } from '@/features/profile';
 import { ProtectedRoute } from './auth/ProtectedRoute';
-import { ManageRestaurantPage } from './pages/ManageRestaurantPage';
+import { ManageRestaurantPage } from '@/features/manage-restaurant';
 import { LocationFromUrl, MapPage, SearchLayout } from '@/features/location';
 import { RestaurantDetailPage, SearchPage } from './features/restaurants';
 import { AnimatedPage } from './animotion/AnimatedPage';
