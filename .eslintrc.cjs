@@ -15,7 +15,7 @@ module.exports = {
     overrides: [
         {
             // shadcn/ui files export variants and hooks alongside components by design
-            files: ['src/components/ui/**'],
+            files: ['src/shared/ui/**'],
             rules: { 'react-refresh/only-export-components': 'off' },
         },
     ],

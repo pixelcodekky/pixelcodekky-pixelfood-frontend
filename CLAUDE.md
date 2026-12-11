@@ -3,8 +3,8 @@
 Singapore food-delivery SPA. Location-first discovery: user sets a delivery location → browses
 nearby restaurants (list or map) → cart → Stripe-hosted checkout → order tracking.
 
-> Refactor in progress — see docs/REFACTOR_PLAN.md (phase tracker at the top). Follow the target
-> structure there for new code; don't refactor outside the current phase.
+> Refactor plan and progress: docs/REFACTOR_PLAN.md (Phases 0–3 done: structure, tests, CI).
+> Next phases: skills/subagents (4), design system (5), upgrades (6).
 
 ## Commands
 
@@ -21,43 +21,80 @@ nearby restaurants (list or map) → cart → Stripe-hosted checkout → order t
 
 ## Stack
 
-React 18, Vite 5, TypeScript strict, React Router 6, React Query **v3** (`react-query`; v5 migration
-in Phase 3), Redux Toolkit + redux-persist, Auth0, shadcn/ui (new-york) + Tailwind 3,
-Mapbox GL + react-map-gl 7, React Hook Form + Zod, Sonner toasts, framer-motion.
+React 18, Vite 5, TypeScript strict, React Router 6, **TanStack Query v5** (`@tanstack/react-query`),
+Redux Toolkit + redux-persist, Auth0, shadcn/ui (new-york) + Tailwind 3, Mapbox GL + react-map-gl 7,
+React Hook Form + Zod, Sonner toasts, framer-motion.
 
-## Layout (current, pre-refactor)
+## Layout — three layers: `app` → `features` → `shared`
 
-- `src/main.tsx` providers · `src/AppRoutes.tsx` routes · `src/auth/` Auth0 provider + `ProtectedRoute`
-- `src/api/*.tsx` — React Query hooks (one file per resource; plain fetch + `getAccessTokenSilently`)
-- `src/statemgmt/` — Redux store (`store.ts`), slices per area, typed hooks in `hooks.ts`
-- `src/common/` — `FormSchemas.ts` (all zod schemas), `useGeocodingSearch.ts`, `Utilities.ts`
-- `src/config/` — static config (order status mapping, country codes, restaurant options)
-- `src/components/` (+ `components/ui` = shadcn), `src/pages/`, `src/forms/`, `src/layouts/`
-- `src/types.ts` — shared API types
+- **`src/app/`** — composes features: `AppRoutes`, `store.ts` + typed `hooks.ts` (`useAppSelector`,
+  `useAppDispatch`), `queryClient.ts`, `layout/` (Header, Footer, AppLayout, SearchLayout,
+  OrdersLayout…), `pages/HomePage`. May import any feature (via its index; the store alone imports
+  slice files directly).
+- **`src/features/<name>/`** — `api/`, `components/`, `hooks/`, `lib/`, `pages/`, `schemas.ts`,
+  `types.ts`, `index.ts`. **Reference implementations: `features/cart` and `features/restaurants`.**
+  Other code imports a feature **only via its `index.ts`**; inside a feature use **relative** paths.
+  Slices type selectors with a local `{ sliceKey: State }` type (never import the store).
+    - Features: `cart`, `restaurants` (detail, search + `searchPage` filters, **map view**), `location`
+      (delivery location `profile` slice, geocoding, location picker, `LocationFromUrl` — the
+      `/search/:lng/:lat` URL wins over the saved location), `address` (saved addresses incl.
+      `SavedAddressList`), `checkout` (`useStartCheckout` → Stripe), `orders` (`getOrderAmounts` —
+      totals include GST), `profile` (`useGetUser`, `UserContactFields`), `manage-restaurant` (owner
+      page; prices typed in dollars, stored in cents via `lib/restaurantForm`).
+    - **Dependencies are one-way, no cycles (type imports included):** restaurants → cart, checkout,
+      location · checkout → cart, address, location, profile · address → location · orders →
+      location, profile, restaurants · manage-restaurant → orders, restaurants. When a lower feature
+      must show a higher one's UI, use a slot prop (`CartPanel checkout={…}`,
+      `EditLocation renderSavedAddresses={…}`) or a structural type (`CartRestaurant`,
+      `CheckoutRestaurant`) instead of importing it.
+    - **Pages are exported from indexes as `React.lazy`** (`export const MapPage = lazy(() => …)`);
+      layouts wrap pages in `<Suspense>`. Components with a Mapbox map must only be reached from lazy
+      pages/overlays and import `mapbox-gl/dist/mapbox-gl.css` themselves.
+- **`src/shared/`** — never imports `features/` or `app/`: `ui/` (shadcn), `components/`
+  (LoadingButton, LoadingSkeleton, PaginationSelector, QuantityButton, `map/` pins), `api/`,
+  `config/env`, `hooks/`, `lib/` (`utils` `cn`, `money` `formatSGD`, `validation`), `animation/`.
+- `src/auth/` — Auth0 provider, `ProtectedRoute`, `AuthCallbackPage`. `src/test/` — test utils,
+  MSW, fixtures. `src/main.tsx` — providers.
 
 ## Architecture decisions
 
-- Server data belongs to React Query; Redux is for client state only (location, profile selection,
-  map view, cart). Legacy exception: `RestaurantApi` copies search results into Redux — don't copy the pattern.
-- Redux persists only `map` and `profile` (localStorage key `pixelfoodStateRoot`).
-- **Cart state is split** (until Phase 3b): items in `sessionStorage` key `cartItems-${restaurantId}`
-  (managed in `src/pages/DetailPage.tsx`); `{ restaurantId, totalItems }` in `src/statemgmt/cart/CartSlice.ts`.
-- All zod form schemas live in `src/common/FormSchemas.ts`.
-- Checkout: backend creates the Stripe session; frontend redirects to `data.url`.
+- Server data belongs to TanStack Query; Redux is for client state only (location, profile selection,
+  map view, cart, search filters in `searchPage`).
+- HTTP only through `apiRequest` / `useAuthedApi` (never raw `fetch`). Query keys come from per-resource
+  factories (`restaurantKeys.detail(id, coords)`); query error toasts via `meta: { errorMessage }`.
+- Env only through `env` from `@/shared/config/env` (never `import.meta.env`). It's validated by hand,
+  not with zod, to keep zod out of the main bundle.
+- **Bundle budget: main chunk < 500 KB** (now ~486 KB). `package.json` `sideEffects: ["**/*.css"]` lets
+  unused barrel exports tree-shake. Animations use `m.*` from framer-motion inside
+  `MotionProvider` (LazyMotion, strict) — never `motion.*`. Check with `npm run build`.
+- Redux persists `map`, `profile`, `cart` (localStorage key `pixelfoodStateRoot`).
+- **Cart** = `features/cart`: one slice `{ restaurantId, items[] }`; components use `useCart()`
+  (add/decrement/remove/clear, `totals(deliveryCents)`, `belongsToOtherRestaurant(id)`). Adding from
+  another restaurant starts a new cart; the detail page asks first (`ReplaceCartDialog`).
+- Zod form schemas live in their feature's `schemas.ts` (e.g. `features/address/schemas.ts`,
+  SG phone rule in `features/checkout/schemas.ts`).
+- Mutations invalidate their resource's query keys on success (e.g. `addressKeys.all`) — never
+  refetch manually or wait with timers.
+- Checkout: backend creates the Stripe session (prices items itself; we send GST % and delivery fee);
+  `useStartCheckout` redirects to the returned `url` via `redirectTo.assign` (stub it in tests).
 - Mutation toasts go in React Query `onSuccess`/`onError`, not render-time checks.
 
 ## Singapore-specific assumptions
 
-- Phone regex `/^[89][0-9]{7}$/` in `FormSchemas.ts` (SG mobile only).
-- Restaurant search URL hardcodes city: `/api/restaurant/search/Singapore`.
-- GST % from `VITE_GST_PERCENT`. Prices are stored in **cents**; display as `S$${(cents / 100).toFixed(2)}`.
+- Phone regex `SG_MOBILE_REGEX` (`/^[89][0-9]{7}$/`, SG mobile only) in `shared/lib/validation.ts`,
+  used by the profile and checkout schemas.
+- Restaurant search city: `env.searchCity` (optional `VITE_SEARCH_CITY`, default `Singapore`) →
+  `/api/restaurant/search/<city>`.
+- GST % from `VITE_GST_PERCENT` (`env.gstPercent`), charged on items + delivery. Prices are stored in
+  **cents**; format with `formatSGD(cents)` from `@/shared/lib/money` (always `S$x.xx`).
 
 ## Conventions
 
 - Imports via `@/` alias. TypeScript strict; no `any`; use `string`/`number`, never `String`/`Number`.
-- Add shadcn components with the CLI (`npx shadcn@latest add <name>`), don't hand-write them.
+- Add shadcn components with the CLI (`npx shadcn@latest add <name>` → `src/shared/ui`), don't
+  hand-write them.
 - Tailwind only; no inline styles. Stable list `key`s (ids) — never `generateuuid()` or the index.
-- Forms: React Hook Form + zodResolver with a schema from `FormSchemas.ts`.
+- Forms: React Hook Form + zodResolver with a schema from the feature's `schemas.ts`.
 - Gotcha: `UserAddress` uses `lon`, checkout form schema uses `lng` — map explicitly.
 
 ## Env
@@ -66,7 +103,7 @@ Vars are listed in `.env.example`. **Never read, print or commit `.env` files.**
 
 ## Working agreements
 
-- One refactor phase (or one feature in Phase 3) per branch. Plan mode for multi-file changes.
+- One phase / feature per branch. Plan mode for multi-file changes.
 - Before finishing: `npx tsc --noEmit && npm run lint && npm run test && npm run build`.
 - Never push or open PRs without explicit approval.
 - After each task, report a verification checklist (what changed, how it was checked).

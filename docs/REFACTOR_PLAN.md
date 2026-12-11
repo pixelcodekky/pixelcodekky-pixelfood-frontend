@@ -290,35 +290,35 @@ Done when
 **Goal:** clear patterns Claude can repeat. Do **one reference feature first**, review it carefully, then repeat.
 
 ### 3a. Shared foundations
-- [ ] `src/shared/config/env.ts` — read + validate all `VITE_*` vars with zod, fail fast; replace direct `import.meta.env` use
-- [ ] `src/shared/api/apiClient.ts` — base URL, JSON, auth token injection (via a hook wrapper around Auth0 `getAccessTokenSilently`), timeout/abort (replace `fetchWithTimeout`), typed `ApiError` with status
-- [ ] Migrate `react-query` v3 → `@tanstack/react-query` v5 (+ devtools in dev). Move toasts for queries to a global `QueryCache` `onError`
-- [ ] Query-key factory per feature, e.g. `restaurantKeys.detail(id)`, `restaurantKeys.search(params)`
-- [ ] Rename `src/api/*.tsx` → `.ts`
+- [x] `src/shared/config/env.ts` — read + validate all `VITE_*` vars with zod, fail fast; replace direct `import.meta.env` use
+- [x] `src/shared/api/apiClient.ts` — base URL, JSON, auth token injection (via a hook wrapper around Auth0 `getAccessTokenSilently`), timeout/abort (replace `fetchWithTimeout`), typed `ApiError` with status
+- [x] Migrate `react-query` v3 → `@tanstack/react-query` v5 (+ devtools in dev). Move toasts for queries to a global `QueryCache` `onError`
+- [x] Query-key factory per feature, e.g. `restaurantKeys.detail(id)`, `restaurantKeys.search(params)`
+- [x] Rename `src/api/*.tsx` → `.ts`
 
 ### 3b. Reference feature: restaurant detail + cart
-- [ ] `features/cart/`: single persisted Redux slice holding `{ restaurantId, items[] }` (replace sessionStorage + count-only slice); selectors for total items / subtotal / GST / total; `useCart()` hook
-- [ ] Keep the "cart belongs to another restaurant" warning dialog behaviour
-- [ ] Split `DetailPage` (274 lines) into page + `RestaurantMenu`, `CartPanel`, `ReplaceCartDialog`
-- [ ] Tests: cart slice, `useCart`, DetailPage add/remove/switch-restaurant flow (MSW)
+- [x] `features/cart/`: single persisted Redux slice holding `{ restaurantId, items[] }` (replace sessionStorage + count-only slice); selectors for total items / subtotal / GST / total; `useCart()` hook
+- [x] Keep the "cart belongs to another restaurant" warning dialog behaviour
+- [x] Split `DetailPage` (274 lines) into page + `RestaurantMenu`, `CartPanel`, `ReplaceCartDialog`
+- [x] Tests: cart slice, `useCart`, DetailPage add/remove/switch-restaurant flow (MSW)
 - [ ] **Review checkpoint** — agree on the pattern before continuing
 
 ### 3c. Repeat for remaining features (one PR each)
-- [ ] `restaurants` search — remove artificial 500 ms delay, remove Redux copy of results (`RestaurantReducer`), make city configurable instead of hardcoded `Singapore`
-- [ ] `location` / map (MapGL, MapSideBar, geocoding, pins)
-- [ ] `address`
-- [ ] `checkout` (delivery form, Stripe session)
-- [ ] `orders` (status, history, tracking)
-- [ ] `profile` (fix `String` types, `!response` bug in `useCreateMyUser`)
-- [ ] `manage-restaurant`
+- [x] `restaurants` search — remove artificial 500 ms delay, remove Redux copy of results (`RestaurantReducer`), make city configurable instead of hardcoded `Singapore`
+- [x] `location` / map (MapGL, MapSideBar, geocoding, pins)
+- [x] `address`
+- [x] `checkout` (delivery form, Stripe session)
+- [x] `orders` (status, history, tracking)
+- [x] `profile` (fix `String` types, `!response` bug in `useCreateMyUser`)
+- [x] `manage-restaurant`
 
 ### 3d. Cross-cutting
-- [ ] Move shadcn `components/ui` → `shared/ui` and update `components.json` aliases
-- [ ] Split `src/types.ts` into per-feature `types.ts`
-- [ ] Lazy-load routes with `React.lazy` + `Suspense`; map pages must not load mapbox on the home page
-- [ ] Rename `animotion` → `shared/animation`; delete unused `GlobalAnimation` if still unused
-- [ ] Remove commented-out code (`store.ts`, `Utilities.ts`, `main.tsx`)
-- [ ] Optimise images (`landing.png` 945 KB → WebP/AVIF)
+- [x] Move shadcn `components/ui` → `shared/ui` and update `components.json` aliases
+- [x] Split `src/types.ts` into per-feature `types.ts`
+- [x] Lazy-load routes with `React.lazy` + `Suspense`; map pages must not load mapbox on the home page
+- [x] Rename `animotion` → `shared/animation`; delete unused `GlobalAnimation` if still unused
+- [x] Remove commented-out code (`store.ts`, `Utilities.ts`, `main.tsx`)
+- [x] Optimise images (`landing.png` 945 KB → WebP/AVIF)
 
 Prompt (3b, reference feature)
 ```
@@ -335,9 +335,9 @@ Add tests for its hooks and main component. Don't touch other features except im
 ```
 
 Done when
-- [ ] No file left in old `src/api`, `src/statemgmt`, loose `src/components`
-- [ ] Main JS chunk well under 500 KB; mapbox loads only on map routes
-- [ ] All tests, lint, build green
+- [x] No file left in old `src/api`, `src/statemgmt`, loose `src/components` — *`src/api` removed; `statemgmt` keeps only `store.ts` + typed hooks (app-level); no loose files in `src/components`*
+- [x] Main JS chunk well under 500 KB; mapbox loads only on map routes — *823 KB → 486 KB (gzip 158 KB); verified on the production build: no mapbox request on `/` or the search list*
+- [x] All tests, lint, build green
 
 ---
 

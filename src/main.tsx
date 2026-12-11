@@ -2,22 +2,18 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './global.css';
 import { BrowserRouter as Router } from 'react-router-dom';
-import AppRoutes from './AppRoutes';
+import AppRoutes from '@/app/AppRoutes';
 import Auth0ProviderWithNavigate from './auth/Auth0ProviderWithNavigate';
-import { QueryClient, QueryClientProvider } from 'react-query';
-import { Toaster } from './components/ui/sonner';
+import { QueryClientProvider } from '@tanstack/react-query';
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
+import { createQueryClient } from './app/queryClient';
+import { Toaster } from '@/shared/ui/sonner';
 import { Provider } from 'react-redux';
-import { store, persistor } from './statemgmt/store';
-//import { GlobalAnimation } from './animotion/GlobalAnimation';
+import { store, persistor } from '@/app/store';
 import { PersistGate } from 'redux-persist/integration/react';
+import { MotionProvider } from '@/shared/animation/MotionProvider';
 
-const queryClient = new QueryClient({
-    defaultOptions: {
-        queries: {
-            refetchOnWindowFocus: false,
-        },
-    },
-});
+const queryClient = createQueryClient();
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
     <React.StrictMode>
@@ -26,11 +22,11 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
                 <Router>
                     <QueryClientProvider client={queryClient}>
                         <Auth0ProviderWithNavigate>
-                            {/* <GlobalAnimation>
-                <AppRoutes />
-              </GlobalAnimation> */}
-                            <AppRoutes />
+                            <MotionProvider>
+                                <AppRoutes />
+                            </MotionProvider>
                             <Toaster visibleToasts={1} position="bottom-right" richColors />
+                            <ReactQueryDevtools initialIsOpen={false} />
                         </Auth0ProviderWithNavigate>
                     </QueryClientProvider>
                 </Router>

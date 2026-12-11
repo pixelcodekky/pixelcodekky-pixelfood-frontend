@@ -1,0 +1,24 @@
+import { Suspense } from 'react';
+import LoadingSkeleton from '@/shared/components/LoadingSkeleton';
+import { Footer } from '@/app/layout/Footer';
+import Header from '@/app/layout/Header';
+import { Hero } from '@/app/layout/Hero';
+
+type Props = {
+    children: React.ReactNode;
+    showHero?: boolean;
+};
+const OrdersLayout = ({ children, showHero = false }: Props) => {
+    return (
+        <div className="flex flex-col min-h-screen">
+            <Header />
+            {showHero && <Hero />}
+            <div className="bg-gray-50 py-5">
+                <Suspense fallback={<LoadingSkeleton />}>{children}</Suspense>
+            </div>
+            <Footer />
+        </div>
+    );
+};
+
+export default OrdersLayout;

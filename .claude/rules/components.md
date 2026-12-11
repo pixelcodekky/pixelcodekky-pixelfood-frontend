@@ -6,9 +6,9 @@ paths: ['src/**/*.tsx']
 
 ## UI building blocks
 
-- shadcn/ui first: import from `@/components/ui/*`. Add new ones with the CLI
+- shadcn/ui first: import from `@/shared/ui/*`. Add new ones with the CLI
   (`npx shadcn@latest add <name>`); don't hand-write them.
-- Don't edit `src/components/ui/*` by hand except to fix a real bug.
+- Don't edit `src/shared/ui/*` by hand except to fix a real bug.
 - Icons: `lucide-react`. Toasts: `sonner`.
 
 ## Styling
@@ -22,14 +22,16 @@ paths: ['src/**/*.tsx']
 
 ## Forms
 
-- React Hook Form + `zodResolver(schema)`, schema from `src/common/FormSchemas.ts`.
+- React Hook Form + `zodResolver(schema)`, schema from the feature's `schemas.ts`.
 - Use shadcn `Form`, `FormField`, `FormItem`, `FormLabel`, `FormMessage` for fields.
 
 ## Data & logic
 
-- Keep components presentational; fetch data through hooks in `src/api`, not `fetch` in components.
-- Read Redux via typed hooks from `src/statemgmt/hooks.ts`.
-- Money is in cents; format only at render: `S$${(cents / 100).toFixed(2)}`.
+- Keep components presentational; fetch data through the feature's `api/` hooks, never `fetch`.
+- Read Redux via typed hooks from `@/app/hooks` (`useAppSelector`, `useAppDispatch`).
+- Animations: `m.*` from framer-motion (never `motion.*`; `MotionProvider` loads features lazily).
+- New pages: export them from the feature index as `React.lazy`.
+- Money is in cents; format only at render with `formatSGD(cents)` from `@/shared/lib/money`.
 
 ## TypeScript & files
 
