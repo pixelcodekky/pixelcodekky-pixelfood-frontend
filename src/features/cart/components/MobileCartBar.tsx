@@ -3,6 +3,7 @@ import { Button } from '@/shared/ui/button';
 import { Dialog, DialogContent, DialogTrigger } from '@/shared/ui/dialog';
 import { useCart } from '../hooks/useCart';
 import { formatSGD } from '@/shared/lib/money';
+import { Presence } from '@/shared/animation/Presence';
 import CartPanel, { type CartPanelProps } from './CartPanel';
 
 type Props = Omit<CartPanelProps, 'className'>;
@@ -12,11 +13,13 @@ const MobileCartBar = (props: Props) => {
     const cart = useCart();
     const { grandTotalCents } = cart.totals(props.restaurant.deliveryPrice);
 
-    // Nothing to review until something is in the cart.
-    if (cart.itemCount === 0) return null;
-
     return (
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t bg-background/95 p-2 shadow-md backdrop-blur lg:hidden">
+        // Nothing to review until something is in the cart; slides up / down as it fills / empties.
+        <Presence
+            show={cart.itemCount > 0}
+            y="100%"
+            className="fixed inset-x-0 bottom-0 z-30 border-t bg-background/95 p-2 shadow-md backdrop-blur lg:hidden"
+        >
             <Dialog>
                 <DialogTrigger asChild>
                     <Button className="h-auto w-full justify-between py-2 shadow-md">
@@ -37,7 +40,7 @@ const MobileCartBar = (props: Props) => {
                     <CartPanel {...props} className="mt-5" />
                 </DialogContent>
             </Dialog>
-        </div>
+        </Presence>
     );
 };
 

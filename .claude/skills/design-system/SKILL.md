@@ -67,9 +67,21 @@ text-muted-foreground` hint; disable actions that need content (e.g. checkout wi
 
 ## Motion
 
-- `m.*` from framer-motion inside `MotionProvider` (never `motion.*`).
-- UI feedback 150–200 ms (`transition-colors` default 150 ms; accordions 0.2 s); page
-  transitions 0.3 s (`AnimatedPage`). Hover scale ≤ 1.03. Nothing over 0.4 s except looping loaders.
+- **Configured once in `src/global.css`** (Motion block): tokens `--motion-fast` 150 ms (hover,
+  colour), `--motion-base` 200 ms (show/hide, open/close), `--motion-slow` 300 ms (pages, sheets),
+  `--ease-out`. Tailwind reads them (`duration` / `duration-base` / `duration-slow`, `ease-out`);
+  framer-motion reads `MOTION` from `src/shared/animation/tokens.ts` (keep in sync). Never hard-code
+  a duration.
+- Automatic, nothing to add: state changes on interactive elements (links, buttons, inputs, ARIA
+  roles, `[data-state]`); fade-in of `section` / `article` / `li` / `[data-animate]` /
+  `[role=alert|status]` mounted inside `<main>` (layouts render `<main>`); Radix Collapsible
+  open/close by height; `prefers-reduced-motion` turns it all off.
+- Hiding needs the element kept mounted: wrap the conditional in `<Presence show={…}>` from
+  `@/shared/animation/Presence` instead of `{show && …}` (`y="100%"` for bottom bars; keep `y` 0
+  when the content has `position: fixed` children). Radix overlays already animate their exit.
+- `m.*` from framer-motion inside `MotionProvider` (never `motion.*`); `MotionConfig` there sets
+  token defaults and `reducedMotion="user"`.
+- Hover scale ≤ 1.03. Nothing over 0.4 s except looping loaders.
 
 ## Check
 

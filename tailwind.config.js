@@ -63,8 +63,17 @@ module.exports = {
                     foreground: 'hsl(var(--card-foreground))',
                 },
             },
+            // Motion tokens live in src/global.css (--motion-*, --ease-*).
             transitionDuration: {
-                DEFAULT: '150ms',
+                DEFAULT: 'var(--motion-fast)',
+                fast: 'var(--motion-fast)',
+                base: 'var(--motion-base)',
+                slow: 'var(--motion-slow)',
+            },
+            transitionTimingFunction: {
+                DEFAULT: 'var(--ease-out)',
+                out: 'var(--ease-out)',
+                in: 'var(--ease-in)',
             },
             borderRadius: {
                 lg: 'var(--radius)',
@@ -94,11 +103,11 @@ module.exports = {
                 },
             },
             animation: {
-                'accordion-down': 'accordion-down 0.2s ease-out',
-                'accordion-up': 'accordion-up 0.2s ease-out',
-                fadeIn: 'fadeIn 0.5s ease-in-out',
-                'model-fade': 'model-fade 0.1s ease-in',
-                'model-zoom': 'model-zoom 0.1s ease-in',
+                'accordion-down': 'accordion-down var(--motion-base) var(--ease-out)',
+                'accordion-up': 'accordion-up var(--motion-base) var(--ease-out)',
+                fadeIn: 'fadeIn var(--motion-slow) var(--ease-out)',
+                'model-fade': 'model-fade var(--motion-base) var(--ease-out)',
+                'model-zoom': 'model-zoom var(--motion-base) var(--ease-out)',
             },
         },
     },

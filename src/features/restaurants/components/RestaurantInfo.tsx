@@ -13,7 +13,6 @@ import { useGetcodingStaticMap } from '@/features/location';
 import { useState } from 'react';
 import { m } from 'framer-motion';
 import { Collapsible, CollapsibleContent } from '@/shared/ui/collapsible';
-import { AccordionAnimation } from '@/shared/animation/AnimatedPage';
 import { Skeleton } from '@/shared/ui/skeleton';
 import { formatSGD } from '@/shared/lib/money';
 
@@ -52,8 +51,8 @@ const RestaurantInfo = ({ restaurant }: Props) => {
             <CardContent className="flex flex-col">
                 <Collapsible open={isMoreInfoOpen} onOpenChange={setIsMoreInfoOpen}>
                     <div className={`flex ${isMoreInfoOpen ? 'pb-5' : ''}`}>
-                        <CollapsibleContent className="space-y-2 rounded-md border p-2">
-                            <AccordionAnimation>
+                        <CollapsibleContent className="w-full">
+                            <div className="space-y-2 rounded-md border p-2">
                                 <div className="flex flex-col py-1 gap-2">
                                     <div className="flex flex-col">
                                         <span className="text-xs text-muted-foreground">
@@ -89,7 +88,7 @@ const RestaurantInfo = ({ restaurant }: Props) => {
                                         )}
                                     </div>
                                 </div>
-                            </AccordionAnimation>
+                            </div>
                         </CollapsibleContent>
                     </div>
                 </Collapsible>

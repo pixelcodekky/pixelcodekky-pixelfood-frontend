@@ -122,8 +122,10 @@ export const SearchPage = () => {
                         <div className="hidden md:block">{renderFilter()}</div>
                         <div className="md:hidden">
                             <Collapsible open={isFilterOpen} onOpenChange={setIsFilterOpen}>
-                                <CollapsibleContent className="space-y-2 rounded-md border p-2">
-                                    <AnimatedPage>{renderFilter()}</AnimatedPage>
+                                <CollapsibleContent>
+                                    <div className="space-y-2 rounded-md border p-2">
+                                        {renderFilter()}
+                                    </div>
                                 </CollapsibleContent>
                             </Collapsible>
                         </div>

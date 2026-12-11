@@ -14,9 +14,9 @@ const Layout = ({ children, showHero = false }: Props) => {
         <div className="relative flex flex-col min-h-screen">
             <Header />
             {showHero && <Hero />}
-            <div className="container mx-auto flex-1 py-3">
+            <main className="container mx-auto flex-1 py-3">
                 <Suspense fallback={<LoadingSkeleton />}>{children}</Suspense>
-            </div>
+            </main>
             <Footer />
         </div>
     );
