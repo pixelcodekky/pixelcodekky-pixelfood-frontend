@@ -1,4 +1,3 @@
-import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { FieldErrors, useForm } from 'react-hook-form';
 import {
@@ -15,30 +14,8 @@ import { Button } from '@/components/ui/button';
 import { User } from '@/types';
 import { useEffect } from 'react';
 import { toast } from 'sonner';
-import UserProfileFormDetail from './UserProfileFormDetail';
-
-const phoneValidation = /^[89][0-9]{7}$/; //new RegExp();
-
-const formSchema = z.object({
-    email: z.string().optional(),
-    name: z
-        .string({ required_error: 'Name required' })
-        .refine((value) => value !== '', { message: 'Name required' }),
-    addressLine1: z.string().optional(),
-    city: z.string().optional(),
-    country: z.string().optional(),
-    mobileNumber: z
-        .number({ required_error: 'Mobile number required.' })
-        .refine((value) => phoneValidation.test(value.toString()), {
-            message: 'Invalid Phone Number',
-        })
-        .refine((value) => value.toString().length === 8, 'Phone Number must be 8 digit long.'),
-    countryCode: z
-        .string({ required_error: 'Country Code required.' })
-        .refine((value) => value !== 'NA', { message: 'Please select Country Code' }),
-});
-
-export type UserFormData = z.infer<typeof formSchema>;
+import UserContactFields from './UserContactFields';
+import { UserFormData, UserFormSchema } from '../schemas';
 
 type Props = {
     currentUser: User;
@@ -56,7 +33,7 @@ export const UserProfileForm = ({
     buttonText = 'Submit',
 }: Props) => {
     const form = useForm<UserFormData>({
-        resolver: zodResolver(formSchema),
+        resolver: zodResolver(UserFormSchema),
         defaultValues: currentUser,
     });
     useEffect(() => {
@@ -82,7 +59,7 @@ export const UserProfileForm = ({
                 </FormDescription> */}
                     </div>
 
-                    <UserProfileFormDetail />
+                    <UserContactFields />
 
                     <div className="hidden flex flex-col md:flex-row gap-4">
                         <FormField

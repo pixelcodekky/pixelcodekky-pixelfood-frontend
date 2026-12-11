@@ -8,10 +8,10 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select';
-import { COUNTRY_CODE } from '@/config/country_code_config';
+import { COUNTRY_CODE } from '../lib/countryCodes';
 import { useFormContext } from 'react-hook-form';
 
-const UserProfileFormDetail = () => {
+const UserContactFields = () => {
     const { control } = useFormContext();
 
     return (
@@ -109,4 +109,4 @@ const UserProfileFormDetail = () => {
     );
 };
 
-export default UserProfileFormDetail;
+export default UserContactFields;

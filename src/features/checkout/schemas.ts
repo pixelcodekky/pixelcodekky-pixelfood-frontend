@@ -1,7 +1,6 @@
 import { z } from 'zod';
+import { SG_MOBILE_REGEX } from '@/shared/lib/validation';
 
-// Singapore mobile numbers only: 8 digits, starting with 8 or 9
-const phoneValidation = /^[89][0-9]{7}$/;
 export const CheckoutAddressFormSchema = z.object({
     email: z.string().optional(),
     name: z
@@ -9,7 +8,7 @@ export const CheckoutAddressFormSchema = z.object({
         .refine((value) => value !== '', { message: 'required' }),
     mobileNumber: z
         .number({ required_error: 'required.' })
-        .refine((value) => phoneValidation.test(value.toString()), {
+        .refine((value) => SG_MOBILE_REGEX.test(value.toString()), {
             message: 'Invalid Phone Number',
         })
         .refine((value) => value.toString().length === 8, 'Phone Number must be 8 digit long.'),

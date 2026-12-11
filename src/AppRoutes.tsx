@@ -1,8 +1,8 @@
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Layout from './layouts/layout';
 import { HomePage } from './pages/HomePage';
-import { AuthCallbackpage } from './pages/AuthCallbackpage';
-import { UserProfilepage } from './pages/UserProfilepage';
+import { AuthCallbackPage } from '@/auth/AuthCallbackPage';
+import { UserProfilePage } from '@/features/profile';
 import { ProtectedRoute } from './auth/ProtectedRoute';
 import { ManageRestaurantPage } from './pages/ManageRestaurantPage';
 import { LocationFromUrl, MapPage, SearchLayout } from '@/features/location';
@@ -23,7 +23,7 @@ const AppRoutes = () => {
                     </Layout>
                 }
             />
-            <Route path="/auth_callback/:returnTo?" element={<AuthCallbackpage />} />
+            <Route path="/auth_callback/:returnTo?" element={<AuthCallbackPage />} />
             <Route
                 path="/search/:lng/:lat"
                 element={
@@ -77,7 +77,7 @@ const AppRoutes = () => {
                     path="/user_profile"
                     element={
                         <Layout showHero={false}>
-                            <UserProfilepage />
+                            <UserProfilePage />
                         </Layout>
                     }
                 />

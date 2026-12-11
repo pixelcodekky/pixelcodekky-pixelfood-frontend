@@ -3,11 +3,7 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { useAuthedApi } from '@/shared/api';
 import { User } from '@/types';
-
-export const userKeys = {
-    all: ['user'] as const,
-    me: () => [...userKeys.all, 'me'] as const,
-};
+import { userKeys } from './queryKeys';
 
 export const useGetUser = () => {
     const api = useAuthedApi();

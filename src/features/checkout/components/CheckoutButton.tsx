@@ -1,7 +1,7 @@
 import { useAuth0 } from '@auth0/auth0-react';
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { useGetUser } from '@/api/MyUserApi';
+import { useGetUser } from '@/features/profile';
 import { LoadingButton } from '@/components/common/LoadingButton';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';

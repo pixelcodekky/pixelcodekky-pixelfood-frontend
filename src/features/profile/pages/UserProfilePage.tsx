@@ -1,7 +1,7 @@
-import { useGetUser, useUpdateMyUser } from '@/api/MyUserApi';
-import { UserProfileForm } from '@/forms/user_profile_form/UserProfileForm';
+import { useGetUser, useUpdateMyUser } from '../api/useUserApi';
+import { UserProfileForm } from '../components/UserProfileForm';
 
-export const UserProfilepage = () => {
+export const UserProfilePage = () => {
     const { currentUser, isLoading: isGetLoading } = useGetUser();
     const { updateUser, isLoading: isUpdateLoading } = useUpdateMyUser();
 

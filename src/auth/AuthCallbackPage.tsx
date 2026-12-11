@@ -1,9 +1,9 @@
-import { useCreateMyUser } from '@/api/MyUserApi';
+import { useCreateMyUser } from '@/features/profile';
 import { useAuth0 } from '@auth0/auth0-react';
 import { useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-export const AuthCallbackpage = () => {
+export const AuthCallbackPage = () => {
     const navigate = useNavigate();
     const location = useLocation();
     const queryParams = new URLSearchParams(location.search);

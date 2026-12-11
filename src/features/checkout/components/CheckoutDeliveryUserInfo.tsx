@@ -1,10 +1,10 @@
-import UserProfileFormDetail from '@/forms/user_profile_form/UserProfileFormDetail';
+import { UserContactFields } from '@/features/profile';
 
 const CheckoutDeliveryUserInfo = () => {
     return (
         <>
             <div>
-                <UserProfileFormDetail />
+                <UserContactFields />
             </div>
         </>
     );

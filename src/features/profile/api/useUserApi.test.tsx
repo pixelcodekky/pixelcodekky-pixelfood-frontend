@@ -7,7 +7,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { createQueryClient } from '@/app/queryClient';
 import { mockAuth0 } from '@/test/auth0';
 import { server } from '@/test/msw/server';
-import { useCreateMyUser, useGetUser } from './MyUserApi';
+import { useCreateMyUser, useGetUser } from './useUserApi';
 
 vi.mock('@auth0/auth0-react', () => ({ useAuth0: vi.fn() }));
 
