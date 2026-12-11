@@ -6,7 +6,7 @@ type Props = {
     children: React.ReactNode;
     showHero?: boolean;
 };
-const OrderPageLayout = ({ children, showHero = false }: Props) => {
+const OrdersLayout = ({ children, showHero = false }: Props) => {
     return (
         <div className="flex flex-col min-h-screen">
             <Header />
@@ -17,4 +17,4 @@ const OrderPageLayout = ({ children, showHero = false }: Props) => {
     );
 };
 
-export default OrderPageLayout;
+export default OrdersLayout;

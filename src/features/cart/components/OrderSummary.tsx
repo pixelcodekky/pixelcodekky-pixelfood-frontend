@@ -4,7 +4,7 @@ import { CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import type { Restaurant } from '@/types';
 import { useCart } from '../hooks/useCart';
-import { formatSGD } from '../lib/money';
+import { formatSGD } from '@/shared/lib/money';
 
 type Props = {
     restaurant: Restaurant;

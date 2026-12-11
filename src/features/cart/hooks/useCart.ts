@@ -11,7 +11,7 @@ import {
     selectCartItems,
     selectCartRestaurantId,
 } from '../cartSlice';
-import { getCartTotals } from '../lib/money';
+import { getCartTotals } from '../lib/cartTotals';
 
 /** The one way components read and change the cart. */
 export const useCart = () => {

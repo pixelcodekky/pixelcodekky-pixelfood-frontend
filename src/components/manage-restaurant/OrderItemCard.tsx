@@ -10,7 +10,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select';
-import { ORDER_STATUS } from '@/config/order_status_config';
+import { ORDER_STATUS } from '@/features/orders';
 import { useMyRestaurantUpdate } from '@/api/MyRestaurantApi';
 import { useEffect, useState } from 'react';
 

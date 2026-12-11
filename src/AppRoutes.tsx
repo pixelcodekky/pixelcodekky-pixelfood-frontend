@@ -7,10 +7,8 @@ import { ProtectedRoute } from './auth/ProtectedRoute';
 import { ManageRestaurantPage } from './pages/ManageRestaurantPage';
 import { LocationFromUrl, MapPage, SearchLayout } from '@/features/location';
 import { RestaurantDetailPage, SearchPage } from './features/restaurants';
-import OrderStatusPage from './pages/OrderStatusPage';
-import OrderTrackingPage from './pages/Orders/OrderTrackingPage';
 import { AnimatedPage } from './animotion/AnimatedPage';
-import OrderPageLayout from './pages/Orders/OrderPageLayout';
+import { OrderStatusPage, OrdersLayout, OrderTrackingPage } from '@/features/orders';
 import { AddressListPage, AddressPage } from '@/features/address';
 
 const AppRoutes = () => {
@@ -62,17 +60,17 @@ const AppRoutes = () => {
                 <Route
                     path="/order_status"
                     element={
-                        <OrderPageLayout showHero={false}>
+                        <OrdersLayout showHero={false}>
                             <OrderStatusPage />
-                        </OrderPageLayout>
+                        </OrdersLayout>
                     }
                 />
                 <Route
                     path="/order/:orderId/track"
                     element={
-                        <OrderPageLayout showHero={false}>
+                        <OrdersLayout showHero={false}>
                             <OrderTrackingPage />
-                        </OrderPageLayout>
+                        </OrdersLayout>
                     }
                 />
                 <Route

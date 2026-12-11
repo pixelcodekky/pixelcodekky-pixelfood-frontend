@@ -1,6 +1,6 @@
 import { Order } from '@/types';
 import { Progress } from '@/components/ui/progress';
-import { ORDER_STATUS } from '@/config/order_status_config';
+import { ORDER_STATUS } from '../lib/orderStatus';
 import { CalendarDays } from 'lucide-react';
 
 type Props = {
