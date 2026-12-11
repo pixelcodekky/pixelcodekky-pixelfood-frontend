@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useGeocodingForward } from '@/api/GeocodingApi';
+import { useGeocodingForward } from '@/features/location/api/useGeocodingApi';
 import { Feature, SearchResultType } from '@/types';
-import { useDebounce } from './Utilities';
+import { useDebounce } from '@/shared/hooks/useDebounce';
 
 const initialState: SearchResultType = {
     value: '',

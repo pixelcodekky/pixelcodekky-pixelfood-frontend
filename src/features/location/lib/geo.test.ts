@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { RestaurantSearchResponse, SearchResultType } from '@/types';
 import { makeRestaurant } from '@/test/fixtures/restaurant';
-import { calculateDistanceHelper, haversineDistance } from './Utilities';
+import { calculateDistanceHelper, haversineDistance } from './geo';
 
 // [lon, lat]
 const MARINA_BAY_SANDS: [number, number] = [103.8607, 1.2834];

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import reducer, { setMapStyle, setViewport } from './MapViewSlice';
+import { mapViewReducer as reducer, setMapStyle, setViewport } from './mapViewSlice';
 
 describe('MapViewSlice', () => {
     it('starts centred on Singapore', () => {

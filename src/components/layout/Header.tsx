@@ -6,7 +6,7 @@ import { MapPin, Pencil, X } from 'lucide-react';
 import { useAppSelector } from '@/statemgmt/hooks';
 import { HoverItem } from '@/animotion/AnimatedPage';
 import { useDispatch } from 'react-redux';
-import { EditLocationSelector, setIsEdit } from '@/statemgmt/location/EditLocationSlice';
+import { EditLocationSelector, setIsEdit } from '@/features/location';
 
 const Header = () => {
     const location = useLocation();

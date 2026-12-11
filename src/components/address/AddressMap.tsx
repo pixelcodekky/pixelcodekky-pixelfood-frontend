@@ -1,17 +1,21 @@
 import { env } from '@/shared/config/env';
 import { useCallback, useContext, useEffect, useRef, useState } from 'react';
-import SearchBarGeolocation from '@/components/location/SearchBarGeolocation';
+import {
+    MapViewSelector,
+    SearchBarGeolocation,
+    SearchResultList,
+    setViewport,
+    useGeocodingReverse,
+    useGeocodingSearch,
+} from '@/features/location';
 import { Locate, Search } from 'lucide-react';
-import SearchResultList from '@/components/location/SearchResultList';
 import { SearchResultType } from '@/types';
-import { generateuuid, useGeocodingSearch } from '@/common';
-import { useGeocodingReverse } from '@/api/GeocodingApi';
+import { generateuuid } from '@/common';
 import Map, { Marker, ViewStateChangeEvent, MapRef } from 'react-map-gl';
 import { useDispatch } from 'react-redux';
 import { useAppSelector } from '@/statemgmt/hooks';
-import { MapViewSelector, setViewport } from '@/statemgmt/map/MapViewSlice';
 import { Button } from '@/components/ui/button';
-import CurrentPin from '@/components/map/pins/CurrentPin';
+import CurrentPin from '@/shared/components/map/CurrentPin';
 import { AddressContext } from '@/pages/Address/AddressPage';
 import { useNavigate } from 'react-router-dom';
 

@@ -1,6 +1,5 @@
 import { ViewMapState } from '@/types';
 import { PayloadAction, createSlice } from '@reduxjs/toolkit';
-import { RootState } from '../store';
 
 const initialState: ViewMapState = {
     mapStyle: 'mapbox://styles/mapbox/streets-v12',
@@ -24,6 +23,7 @@ const mapViewSlice = createSlice({
     },
 });
 
-export default mapViewSlice.reducer;
-export const MapViewSelector = (state: RootState) => state.map;
+export const mapViewReducer = mapViewSlice.reducer;
+// Typed against any state with a `map` slice, so this module does not import the store.
+export const MapViewSelector = (state: { map: ViewMapState }) => state.map;
 export const { setViewport, setMapStyle } = mapViewSlice.actions;

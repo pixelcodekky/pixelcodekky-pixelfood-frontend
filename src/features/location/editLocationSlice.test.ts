@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import reducer, { setIsEdit } from './EditLocationSlice';
+import { editLocationReducer as reducer, setIsEdit } from './editLocationSlice';
 
 describe('EditLocationSlice', () => {
     it('starts not editing', () => {

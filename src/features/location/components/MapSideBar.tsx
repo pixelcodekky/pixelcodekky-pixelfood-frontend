@@ -2,9 +2,9 @@ import React from 'react';
 import './MapSideBar.css';
 import { FilterIcon, Layers, List } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { MapFilter } from '@/components/map/MapFilter';
+import { MapFilter } from '@/features/location/components/MapFilter';
 import { useDispatch } from 'react-redux';
-import { MapViewSelector, setMapStyle } from '@/statemgmt/map/MapViewSlice';
+import { MapViewSelector, setMapStyle } from '@/features/location/mapViewSlice';
 import { useAppSelector } from '@/statemgmt/hooks';
 
 type Props = {
@@ -14,7 +14,7 @@ type Props = {
 const STREETS = 'mapbox://styles/mapbox/streets-v12';
 const SATELLITE = 'mapbox://styles/mapbox/satellite-streets-v12';
 
-const ShowOnMapDefault = ({ children }: Props) => {
+const MapSideBar = ({ children }: Props) => {
     const navigate = useNavigate();
     const { lng, lat } = useParams();
     const dispatch = useDispatch();
@@ -65,4 +65,4 @@ const ShowOnMapDefault = ({ children }: Props) => {
     );
 };
 
-export default ShowOnMapDefault;
+export default MapSideBar;

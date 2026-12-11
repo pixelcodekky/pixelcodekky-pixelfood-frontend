@@ -23,4 +23,6 @@ const profileSlice = createSlice({
 });
 
 export const { setProfile, resetProfile } = profileSlice.actions;
-export default profileSlice.reducer;
+/** The saved delivery location (persisted under the `profile` key). */
+export const deliveryLocationReducer = profileSlice.reducer;
+export const selectDeliveryLocation = (state: { profile: SearchResultType }) => state.profile;

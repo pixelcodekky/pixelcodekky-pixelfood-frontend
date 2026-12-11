@@ -1,7 +1,7 @@
 import { X } from 'lucide-react';
 import { useDispatch } from 'react-redux';
-import { setIsEdit } from '@/statemgmt/location/EditLocationSlice';
-import EditLocationMap from '@/components/location/EditLocationMap';
+import { setIsEdit } from '@/features/location/editLocationSlice';
+import EditLocationMap from '@/features/location/components/EditLocationMap';
 
 const EditLocation = () => {
     const dispatch = useDispatch();

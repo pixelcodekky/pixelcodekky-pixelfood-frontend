@@ -11,10 +11,10 @@ import {
 } from 'redux-persist';
 import storage from 'redux-persist/lib/storage';
 
-import MapViewSlice from './map/MapViewSlice';
+import { mapViewReducer } from '@/features/location/mapViewSlice';
 import { searchPageReducer } from '@/features/restaurants/searchSlice';
-import ProfileReducer from './profile/ProfileReducer';
-import EditLocationSlice from './location/EditLocationSlice';
+import { deliveryLocationReducer } from '@/features/location/deliveryLocationSlice';
+import { editLocationReducer } from '@/features/location/editLocationSlice';
 import { cartReducer } from '@/features/cart/cartSlice';
 
 //Redux persist config
@@ -25,10 +25,10 @@ const persistConfig = {
 };
 
 export const rootReducer = combineReducers({
-    map: MapViewSlice,
+    map: mapViewReducer,
     searchPage: searchPageReducer,
-    profile: ProfileReducer,
-    location: EditLocationSlice,
+    profile: deliveryLocationReducer,
+    location: editLocationReducer,
     cart: cartReducer,
 });
 

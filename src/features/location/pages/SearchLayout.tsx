@@ -1,9 +1,9 @@
 import { Footer } from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
 import { Hero } from '@/components/layout/Hero';
-import EditLocation from '@/components/location/EditLocation';
+import EditLocation from '@/features/location/components/EditLocation';
 import { useAppSelector } from '@/statemgmt/hooks';
-import { EditLocationSelector, setIsEdit } from '@/statemgmt/location/EditLocationSlice';
+import { EditLocationSelector, setIsEdit } from '@/features/location/editLocationSlice';
 import { useDispatch } from 'react-redux';
 
 type Props = {
@@ -11,7 +11,7 @@ type Props = {
     showHero?: boolean;
 };
 
-const SearchPageLayout = ({ children, showHero = false }: Props) => {
+const SearchLayout = ({ children, showHero = false }: Props) => {
     const dispatch = useDispatch();
     const isEditLocation = useAppSelector(EditLocationSelector);
 
@@ -38,4 +38,4 @@ const SearchPageLayout = ({ children, showHero = false }: Props) => {
     );
 };
 
-export default SearchPageLayout;
+export default SearchLayout;

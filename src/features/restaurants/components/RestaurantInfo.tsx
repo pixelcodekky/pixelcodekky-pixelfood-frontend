@@ -9,7 +9,7 @@ import {
     MapPinned,
     Truck,
 } from 'lucide-react';
-import { useGetcodingStaticMap } from '@/api/GeocodingApi';
+import { useGetcodingStaticMap } from '@/features/location';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Collapsible, CollapsibleContent } from '@/components/ui/collapsible';

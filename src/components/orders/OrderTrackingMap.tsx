@@ -2,10 +2,10 @@ import { env } from '@/shared/config/env';
 import { useState, useEffect, useRef } from 'react';
 import Map, { Source, Layer, Marker, NavigationControl, MapRef } from 'react-map-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
-import Pin from '@/components/map/pins/Pin';
-import CurrentPin from '@/components/map/pins/CurrentPin';
+import Pin from '@/shared/components/map/Pin';
+import CurrentPin from '@/shared/components/map/CurrentPin';
 import { useAppSelector } from '@/statemgmt/hooks';
-import { MapViewSelector } from '@/statemgmt/map/MapViewSlice';
+import { MapViewSelector } from '@/features/location';
 
 const TOKEN = env.mapboxToken;
 

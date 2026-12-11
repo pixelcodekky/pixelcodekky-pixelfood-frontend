@@ -1,14 +1,14 @@
-import ShowOnMapDefault from '@/components/map/MapSideBar';
-import { MapGLDefault } from '@/components/map/MapGLDefault';
+import MapSideBar from '@/features/location/components/MapSideBar';
+import { MapGLDefault } from '@/features/location/components/MapGLDefault';
 import { AnimatedPage } from '@/animotion/AnimatedPage';
 import { SearchFooter } from '@/features/restaurants';
 
 export const MapPage = () => {
     return (
         <AnimatedPage>
-            <ShowOnMapDefault>
+            <MapSideBar>
                 <MapGLDefault />
-            </ShowOnMapDefault>
+            </MapSideBar>
             <div className="flex flex-row p-5">
                 <SearchFooter />
             </div>

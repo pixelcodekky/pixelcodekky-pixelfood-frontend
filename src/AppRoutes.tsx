@@ -5,13 +5,11 @@ import { AuthCallbackpage } from './pages/AuthCallbackpage';
 import { UserProfilepage } from './pages/UserProfilepage';
 import { ProtectedRoute } from './auth/ProtectedRoute';
 import { ManageRestaurantPage } from './pages/ManageRestaurantPage';
-import SearchPageLayout from './pages/SearchPage/layout';
-import { MapPage } from './pages/MapPage';
+import { LocationFromUrl, MapPage, SearchLayout } from '@/features/location';
 import { RestaurantDetailPage, SearchPage } from './features/restaurants';
 import OrderStatusPage from './pages/OrderStatusPage';
 import OrderTrackingPage from './pages/Orders/OrderTrackingPage';
 import { AnimatedPage } from './animotion/AnimatedPage';
-import BaseSearchPage from './pages/SearchPage/BaseSearchPage';
 import OrderPageLayout from './pages/Orders/OrderPageLayout';
 import AddressPage from './pages/Address/AddressPage';
 import AddressListPage from './pages/Address/AddressListPage';
@@ -32,25 +30,25 @@ const AppRoutes = () => {
             <Route
                 path="/search/:lng/:lat"
                 element={
-                    <SearchPageLayout showHero={false}>
+                    <SearchLayout showHero={false}>
                         <AnimatedPage>
-                            <BaseSearchPage>
+                            <LocationFromUrl>
                                 <SearchPage />
-                            </BaseSearchPage>
+                            </LocationFromUrl>
                         </AnimatedPage>
-                    </SearchPageLayout>
+                    </SearchLayout>
                 }
             />
             <Route
                 path="/search/:lng/:lat/map"
                 element={
-                    <SearchPageLayout showHero={false}>
+                    <SearchLayout showHero={false}>
                         <AnimatedPage>
-                            <BaseSearchPage>
+                            <LocationFromUrl>
                                 <MapPage />
-                            </BaseSearchPage>
+                            </LocationFromUrl>
                         </AnimatedPage>
-                    </SearchPageLayout>
+                    </SearchLayout>
                 }
             />
             <Route

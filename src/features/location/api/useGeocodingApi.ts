@@ -1,16 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
 import { apiRequest } from '@/shared/api';
 import type { Feature } from '@/types';
+import { geocodingKeys } from './queryKeys';
 
 /** Backend geocoder responses wrap Mapbox features in `payload`. */
 export type GeocodingResponse = { payload: Feature[] };
-
-export const geocodingKeys = {
-    all: ['geocoding'] as const,
-    staticMap: (lng: string, lat: string) => [...geocodingKeys.all, 'staticMap', lng, lat] as const,
-    forward: (query: string) => [...geocodingKeys.all, 'forward', query] as const,
-    reverse: (lng: string, lat: string) => [...geocodingKeys.all, 'reverse', lng, lat] as const,
-};
 
 // Geocoding is best-effort: failures are logged and resolve to an empty value so the
 // search/map UIs keep working without a toast.

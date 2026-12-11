@@ -1,6 +1,6 @@
-import { useGeocodingReverse } from '@/api/GeocodingApi';
+import { useGeocodingReverse } from '@/features/location/api/useGeocodingApi';
 import { useAppSelector } from '@/statemgmt/hooks';
-import { setProfile } from '@/statemgmt/profile/ProfileReducer';
+import { setProfile } from '@/features/location/deliveryLocationSlice';
 import { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { useParams } from 'react-router-dom';
@@ -14,7 +14,7 @@ type SearchParams = {
     lat: string;
 };
 
-const BaseSearchPage = ({ children }: Props) => {
+const LocationFromUrl = ({ children }: Props) => {
     const dispatch = useDispatch();
     const profileState = useAppSelector((x) => x.profile);
     const { lng, lat } = useParams<SearchParams>();
@@ -39,4 +39,4 @@ const BaseSearchPage = ({ children }: Props) => {
     return <div>{children}</div>;
 };
 
-export default BaseSearchPage;
+export default LocationFromUrl;
