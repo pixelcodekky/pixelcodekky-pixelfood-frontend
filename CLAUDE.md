@@ -35,7 +35,11 @@ React Hook Form + Zod, Sonner toasts, framer-motion.
 - Features so far: `cart`, `restaurants` (detail + search + `searchPage` filters), `location`
   (delivery location `profile` slice, geocoding, location picker, map page, `/search/:lng/:lat`
   shell — the URL location wins over the saved one), `address` (saved addresses: list, add/edit
-  map → details steps sharing `addressContext`; `useGetUserAddress` is used by cart and location).
+  map → details steps sharing `addressContext`; `useGetUserAddress` is used by checkout and location),
+  `checkout` (delivery form + `useStartCheckout`: cart → session request → Stripe redirect).
+- **Feature dependencies point one way** (no cycles): restaurants → cart, checkout; checkout → cart,
+  address, location. When a lower feature needs to show a higher one's UI, give it a slot prop
+  (e.g. `CartPanel checkout={<CheckoutButton restaurant />}`) instead of importing it.
 - `src/shared/` — never imports from `features/`. `shared/config/env.ts` (validated env),
   `shared/api` (`apiRequest`, `useAuthedApi`, `ApiError`), `shared/components/map` (pins),
   `shared/hooks/useDebounce`.
@@ -58,16 +62,17 @@ React Hook Form + Zod, Sonner toasts, framer-motion.
 - **Cart** = `features/cart`: one slice `{ restaurantId, items[] }`; components use `useCart()`
   (add/decrement/remove/clear, `totals(deliveryCents)`, `belongsToOtherRestaurant(id)`). Adding from
   another restaurant starts a new cart; the detail page asks first (`ReplaceCartDialog`).
-- Zod form schemas live in their feature's `schemas.ts` (e.g. `features/address/schemas.ts`);
-  not-yet-migrated ones are still in `src/common/FormSchemas.ts`.
+- Zod form schemas live in their feature's `schemas.ts` (e.g. `features/address/schemas.ts`,
+  SG phone rule in `features/checkout/schemas.ts`).
 - Mutations invalidate their resource's query keys on success (e.g. `addressKeys.all`) — never
   refetch manually or wait with timers.
-- Checkout: backend creates the Stripe session; frontend redirects to `data.url`.
+- Checkout: backend creates the Stripe session (prices items itself; we send GST % and delivery fee);
+  `useStartCheckout` redirects to the returned `url` via `redirectTo.assign` (stub it in tests).
 - Mutation toasts go in React Query `onSuccess`/`onError`, not render-time checks.
 
 ## Singapore-specific assumptions
 
-- Phone regex `/^[89][0-9]{7}$/` in `FormSchemas.ts` (SG mobile only).
+- Phone regex `/^[89][0-9]{7}$/` in `features/checkout/schemas.ts` (SG mobile only).
 - Restaurant search city: `env.searchCity` (optional `VITE_SEARCH_CITY`, default `Singapore`) →
   `/api/restaurant/search/<city>`.
 - GST % from `VITE_GST_PERCENT` (`env.gstPercent`), charged on items + delivery. Prices are stored in

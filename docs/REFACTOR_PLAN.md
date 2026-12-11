@@ -307,7 +307,7 @@ Done when
 - [x] `restaurants` search — remove artificial 500 ms delay, remove Redux copy of results (`RestaurantReducer`), make city configurable instead of hardcoded `Singapore`
 - [x] `location` / map (MapGL, MapSideBar, geocoding, pins)
 - [x] `address`
-- [ ] `checkout` (delivery form, Stripe session)
+- [x] `checkout` (delivery form, Stripe session)
 - [ ] `orders` (status, history, tracking)
 - [ ] `profile` (fix `String` types, `!response` bug in `useCreateMyUser`)
 - [ ] `manage-restaurant`
