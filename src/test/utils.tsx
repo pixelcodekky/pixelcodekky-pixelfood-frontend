@@ -1,9 +1,10 @@
 import { configureStore } from '@reduxjs/toolkit';
 import { render, type RenderOptions } from '@testing-library/react';
 import type { ReactElement, ReactNode } from 'react';
-import { QueryClient, QueryClientProvider } from 'react-query';
+import { QueryClientProvider } from '@tanstack/react-query';
 import { Provider } from 'react-redux';
 import { MemoryRouter } from 'react-router-dom';
+import { createQueryClient } from '@/app/queryClient';
 import { rootReducer, type RootState } from '@/statemgmt/store';
 
 export const createTestStore = (preloadedState?: Partial<RootState>) =>
@@ -19,9 +20,7 @@ export const renderWithProviders = (
     { route = '/', preloadedState, ...options }: Options = {},
 ) => {
     const store = createTestStore(preloadedState);
-    const queryClient = new QueryClient({
-        defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
-    });
+    const queryClient = createQueryClient({ retry: false });
 
     const Wrapper = ({ children }: { children: ReactNode }) => (
         <Provider store={store}>

@@ -53,7 +53,7 @@ export const useGeocodingSearch = () => {
     );
 
     useEffect(() => {
-        if (geocodeForward?.payload?.length > 0) {
+        if ((geocodeForward?.payload?.length ?? 0) > 0 && geocodeForward) {
             setGeocodingCollection(geocodeForward.payload);
         }
     }, [geocodeForward]);

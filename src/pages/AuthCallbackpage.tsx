@@ -14,7 +14,10 @@ export const AuthCallbackpage = () => {
     const hasCreatedUser = useRef(false);
     useEffect(() => {
         if (user?.sub && user?.email && !hasCreatedUser.current) {
-            createUser({ auth0Id: user.sub, email: user.email });
+            // Fire-and-forget: navigation shouldn't wait on user provisioning.
+            createUser({ auth0Id: user.sub, email: user.email }).catch((error: unknown) => {
+                console.error('Failed to create user record', error);
+            });
             hasCreatedUser.current = true;
         }
         navigate(returnTo || '/');
