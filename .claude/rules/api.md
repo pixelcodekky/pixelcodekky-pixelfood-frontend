@@ -37,6 +37,9 @@ Library: **TanStack Query v5** (`@tanstack/react-query`). Reference: `src/featur
 - Query errors: `meta: { errorMessage: '...' }` → global toast (`src/app/queryClient.ts`). No per-hook
   `onError` on queries (removed in v5).
 - Mutation toasts in `onSuccess` / `onError` (Sonner).
+- Mutations invalidate their resource on success: `onSuccess: () => queryClient.invalidateQueries({
+queryKey: addressKeys.all })` (return the promise so `isPending` covers the refetch). Never call
+  `refetch()` from components or wait with timers. Example: `features/address/api/useAddressApi.ts`.
 - **Never `dispatch` to Redux inside a query/mutation fn.** Components read server data from the hook.
 
 ## Tests

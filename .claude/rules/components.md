@@ -22,7 +22,7 @@ paths: ['src/**/*.tsx']
 
 ## Forms
 
-- React Hook Form + `zodResolver(schema)`, schema from `src/common/FormSchemas.ts`.
+- React Hook Form + `zodResolver(schema)`, schema from the feature's `schemas.ts` (legacy: `src/common/FormSchemas.ts`).
 - Use shadcn `Form`, `FormField`, `FormItem`, `FormLabel`, `FormMessage` for fields.
 
 ## Data & logic

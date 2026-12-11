@@ -306,7 +306,7 @@ Done when
 ### 3c. Repeat for remaining features (one PR each)
 - [x] `restaurants` search — remove artificial 500 ms delay, remove Redux copy of results (`RestaurantReducer`), make city configurable instead of hardcoded `Singapore`
 - [x] `location` / map (MapGL, MapSideBar, geocoding, pins)
-- [ ] `address`
+- [x] `address`
 - [ ] `checkout` (delivery form, Stripe session)
 - [ ] `orders` (status, history, tracking)
 - [ ] `profile` (fix `String` types, `!response` bug in `useCreateMyUser`)

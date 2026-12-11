@@ -34,13 +34,14 @@ React Hook Form + Zod, Sonner toasts, framer-motion.
   `{ sliceKey: State }` type (never import the store); `store.ts` imports the reducers.
 - Features so far: `cart`, `restaurants` (detail + search + `searchPage` filters), `location`
   (delivery location `profile` slice, geocoding, location picker, map page, `/search/:lng/:lat`
-  shell — the URL location wins over the saved one).
+  shell — the URL location wins over the saved one), `address` (saved addresses: list, add/edit
+  map → details steps sharing `addressContext`; `useGetUserAddress` is used by cart and location).
 - `src/shared/` — never imports from `features/`. `shared/config/env.ts` (validated env),
   `shared/api` (`apiRequest`, `useAuthedApi`, `ApiError`), `shared/components/map` (pins),
   `shared/hooks/useDebounce`.
 - `src/app/queryClient.ts` — QueryClient factory (global error toasts, retry policy).
-- `src/components/` (pending 3c moves): `layout/`, `common/`, `address/`, `orders/`,
-  `manage-restaurant/`; `ui/` = shadcn.
+- `src/components/` (pending 3c moves): `layout/`, `common/`, `orders/`, `manage-restaurant/`;
+  `ui/` = shadcn.
 - Not yet migrated (Phase 3c): `src/api/*.ts` (hooks per resource), `src/statemgmt/` (store + typed
   hooks only), `src/pages/`, `src/forms/`, `src/common/`, `src/config/`.
 - `src/main.tsx` providers · `src/AppRoutes.tsx` routes · `src/auth/` Auth0 provider + `ProtectedRoute`
@@ -57,7 +58,10 @@ React Hook Form + Zod, Sonner toasts, framer-motion.
 - **Cart** = `features/cart`: one slice `{ restaurantId, items[] }`; components use `useCart()`
   (add/decrement/remove/clear, `totals(deliveryCents)`, `belongsToOtherRestaurant(id)`). Adding from
   another restaurant starts a new cart; the detail page asks first (`ReplaceCartDialog`).
-- All zod form schemas live in `src/common/FormSchemas.ts`.
+- Zod form schemas live in their feature's `schemas.ts` (e.g. `features/address/schemas.ts`);
+  not-yet-migrated ones are still in `src/common/FormSchemas.ts`.
+- Mutations invalidate their resource's query keys on success (e.g. `addressKeys.all`) — never
+  refetch manually or wait with timers.
 - Checkout: backend creates the Stripe session; frontend redirects to `data.url`.
 - Mutation toasts go in React Query `onSuccess`/`onError`, not render-time checks.
 
@@ -74,7 +78,7 @@ React Hook Form + Zod, Sonner toasts, framer-motion.
 - Imports via `@/` alias. TypeScript strict; no `any`; use `string`/`number`, never `String`/`Number`.
 - Add shadcn components with the CLI (`npx shadcn@latest add <name>`), don't hand-write them.
 - Tailwind only; no inline styles. Stable list `key`s (ids) — never `generateuuid()` or the index.
-- Forms: React Hook Form + zodResolver with a schema from `FormSchemas.ts`.
+- Forms: React Hook Form + zodResolver with a schema from the feature's `schemas.ts`.
 - Gotcha: `UserAddress` uses `lon`, checkout form schema uses `lng` — map explicitly.
 
 ## Env
