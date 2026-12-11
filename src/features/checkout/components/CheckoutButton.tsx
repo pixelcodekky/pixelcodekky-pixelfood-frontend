@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
 import { useGetUserAddress } from '@/features/address';
 import { selectDeliveryLocation } from '@/features/location';
-import { useAppSelector } from '@/statemgmt/hooks';
+import { useAppSelector } from '@/app/hooks';
 import type { Restaurant, UserAddress } from '@/types';
 import { useStartCheckout } from '../hooks/useStartCheckout';
 import CheckoutDeliveryForm from './CheckoutDeliveryForm';

@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { apiRequest } from '@/shared/api';
 import { env } from '@/shared/config/env';
-import { useAppSelector } from '@/statemgmt/hooks';
+import { useAppSelector } from '@/app/hooks';
 import { Restaurant, RestaurantSearchResponse, SearchState } from '@/types';
 import { restaurantKeys } from './queryKeys';
 

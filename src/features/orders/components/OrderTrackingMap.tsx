@@ -4,7 +4,7 @@ import Map, { Source, Layer, Marker, NavigationControl, MapRef } from 'react-map
 import 'mapbox-gl/dist/mapbox-gl.css';
 import Pin from '@/shared/components/map/Pin';
 import CurrentPin from '@/shared/components/map/CurrentPin';
-import { useAppSelector } from '@/statemgmt/hooks';
+import { useAppSelector } from '@/app/hooks';
 import { MapViewSelector } from '@/features/location';
 
 const TOKEN = env.mapboxToken;

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import { useAppDispatch, useAppSelector } from '@/statemgmt/hooks';
+import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { useGeocodingReverse } from '../api/useGeocodingApi';
 import { selectDeliveryLocation, setProfile } from '../deliveryLocationSlice';
 

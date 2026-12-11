@@ -9,7 +9,7 @@ import {
 import { Separator } from '@/components/ui/separator';
 import { Button } from '@/components/ui/button';
 import { useAuth0 } from '@auth0/auth0-react';
-import { MobileNavLinks } from '@/components/layout/MobileNavLinks';
+import { MobileNavLinks } from '@/app/layout/MobileNavLinks';
 
 const MobileNav = () => {
     const { isAuthenticated, loginWithRedirect, user } = useAuth0();

@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from 'react';
 import { env } from '@/shared/config/env';
-import { useAppDispatch, useAppSelector } from '@/statemgmt/hooks';
+import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import {
     addItem,
     clearCart,

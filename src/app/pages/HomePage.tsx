@@ -1,9 +1,9 @@
 import landingImage from '@/assets/landing.png';
-import appDownloadImage from '../assets/appDownload.png';
+import appDownloadImage from '@/assets/appDownload.png';
 import { useNavigate } from 'react-router-dom';
 import { AspectRatio } from '@/components/ui/aspect-ratio';
-import mainimg1 from '../assets/main_1.png';
-import mainimg2 from '../assets/main_2.png';
+import mainimg1 from '@/assets/main_1.png';
+import mainimg2 from '@/assets/main_2.png';
 import { LucideTruck, MapPinned, Search, SquareMousePointer } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { useState } from 'react';

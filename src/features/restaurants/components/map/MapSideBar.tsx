@@ -5,7 +5,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { MapFilter } from './MapFilter';
 import { useDispatch } from 'react-redux';
 import { MapViewSelector, setMapStyle } from '@/features/location';
-import { useAppSelector } from '@/statemgmt/hooks';
+import { useAppSelector } from '@/app/hooks';
 
 type Props = {
     children: React.ReactNode;

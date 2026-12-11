@@ -6,7 +6,7 @@ import { AspectRatio } from '@/components/ui/aspect-ratio';
 import { Button } from '@/components/ui/button';
 import { CartPanel, MobileCartBar, ReplaceCartDialog, useCart } from '@/features/cart';
 import { CheckoutButton } from '@/features/checkout';
-import { useAppSelector } from '@/statemgmt/hooks';
+import { useAppSelector } from '@/app/hooks';
 import { useGetRestaurant } from '../api/useRestaurantApi';
 import RestaurantInfo from '../components/RestaurantInfo';
 import RestaurantMenu from '../components/RestaurantMenu';

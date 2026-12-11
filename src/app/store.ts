@@ -11,6 +11,8 @@ import {
 } from 'redux-persist';
 import storage from 'redux-persist/lib/storage';
 
+// Reducers are imported from the slice files (not feature indexes) so the store never pulls in
+// feature pages/components; this is the one allowed deep import into features.
 import { mapViewReducer } from '@/features/location/mapViewSlice';
 import { searchPageReducer } from '@/features/restaurants/searchSlice';
 import { deliveryLocationReducer } from '@/features/location/deliveryLocationSlice';

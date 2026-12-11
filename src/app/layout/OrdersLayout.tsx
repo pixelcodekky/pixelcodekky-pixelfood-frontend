@@ -1,6 +1,6 @@
-import { Footer } from '@/components/layout/Footer';
-import Header from '@/components/layout/Header';
-import { Hero } from '@/components/layout/Hero';
+import { Footer } from '@/app/layout/Footer';
+import Header from '@/app/layout/Header';
+import { Hero } from '@/app/layout/Hero';
 
 type Props = {
     children: React.ReactNode;

@@ -8,7 +8,7 @@ import { LoadingButton } from '@/components/common/LoadingButton';
 import { Button } from '@/components/ui/button';
 import CheckoutDeliveryAddress from './CheckoutDeliveryAddress';
 import CheckoutDeliveryUserInfo from './CheckoutDeliveryUserInfo';
-import { useAppSelector } from '@/statemgmt/hooks';
+import { useAppSelector } from '@/app/hooks';
 
 type Props = {
     currentUser: User;

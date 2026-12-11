@@ -8,7 +8,7 @@ import { Locate, Search } from 'lucide-react';
 import SearchResultList from './SearchResultList';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import { useAppSelector } from '@/statemgmt/hooks';
+import { useAppSelector } from '@/app/hooks';
 import { MapViewSelector, setViewport } from '../mapViewSlice';
 import { SearchResultType } from '@/types';
 import { useGeocodingReverse } from '../api/useGeocodingApi';

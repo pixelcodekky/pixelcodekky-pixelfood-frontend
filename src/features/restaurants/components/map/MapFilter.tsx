@@ -4,7 +4,7 @@ import { SearchPageSelector, dataSelectedCuisines } from '../../searchSlice';
 import { Dialog, DialogTrigger, DialogContent } from '@/components/ui/dialog';
 import { SearchState } from '@/types';
 import { useDispatch } from 'react-redux';
-import { useAppSelector } from '@/statemgmt/hooks';
+import { useAppSelector } from '@/app/hooks';
 
 type Props = {
     children: React.ReactNode;

@@ -1,15 +1,16 @@
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import Layout from './layouts/layout';
+import Layout from './layout/AppLayout';
 import { HomePage } from './pages/HomePage';
 import { AuthCallbackPage } from '@/auth/AuthCallbackPage';
 import { UserProfilePage } from '@/features/profile';
-import { ProtectedRoute } from './auth/ProtectedRoute';
+import { ProtectedRoute } from '@/auth/ProtectedRoute';
 import { ManageRestaurantPage } from '@/features/manage-restaurant';
 import { LocationFromUrl } from '@/features/location';
-import SearchLayout from '@/app/layout/SearchLayout';
+import SearchLayout from './layout/SearchLayout';
 import { MapPage, RestaurantDetailPage, SearchPage } from '@/features/restaurants';
-import { AnimatedPage } from './animotion/AnimatedPage';
-import { OrderStatusPage, OrdersLayout, OrderTrackingPage } from '@/features/orders';
+import { AnimatedPage } from '@/animotion/AnimatedPage';
+import { OrderStatusPage, OrderTrackingPage } from '@/features/orders';
+import OrdersLayout from './layout/OrdersLayout';
 import { AddressListPage, AddressPage } from '@/features/address';
 
 const AppRoutes = () => {

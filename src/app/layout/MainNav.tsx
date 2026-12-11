@@ -1,9 +1,9 @@
 import { useAuth0 } from '@auth0/auth0-react';
 import { Button } from '@/components/ui/button';
-import { UsernameMenu } from '@/components/layout/UsernameMenu';
+import { UsernameMenu } from '@/app/layout/UsernameMenu';
 import { LogIn, ShoppingCart } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { useAppSelector } from '@/statemgmt/hooks';
+import { useAppSelector } from '@/app/hooks';
 import { selectCartItemCount, selectCartRestaurantId } from '@/features/cart';
 
 const MainNav = () => {

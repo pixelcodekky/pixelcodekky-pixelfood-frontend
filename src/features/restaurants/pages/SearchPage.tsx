@@ -14,7 +14,7 @@ import {
     dataSearchQuery,
     dataSelectedCuisines,
 } from '../searchSlice';
-import { useAppSelector } from '@/statemgmt/hooks';
+import { useAppSelector } from '@/app/hooks';
 import { AnimatedPage, LoadingAnimation } from '@/animotion/AnimatedPage';
 import RestaurantList from '../components/RestaurantList';
 import SortOptionRadio from '../components/SortOptionRadio';

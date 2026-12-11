@@ -1,9 +1,9 @@
 import { useLocation, useNavigate } from 'react-router-dom';
-import MobileNav from '@/components/layout/MobileNav';
-import MainNav from '@/components/layout/MainNav';
+import MobileNav from '@/app/layout/MobileNav';
+import MainNav from '@/app/layout/MainNav';
 import pixelfootphoto from '@/assets/pixel_food_logo.png';
 import { MapPin, Pencil, X } from 'lucide-react';
-import { useAppSelector } from '@/statemgmt/hooks';
+import { useAppSelector } from '@/app/hooks';
 import { HoverItem } from '@/animotion/AnimatedPage';
 import { useDispatch } from 'react-redux';
 import { EditLocationSelector, setIsEdit } from '@/features/location';

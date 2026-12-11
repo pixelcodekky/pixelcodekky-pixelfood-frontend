@@ -1,7 +1,7 @@
 import { useCreateAddress, useGetUserAddress, useUpdateAddress } from '../api/useAddressApi';
 import AddressMap from '../components/AddressMap';
 import AddressDetails from '../components/AddressDetailsForm';
-import { useAppSelector } from '@/statemgmt/hooks';
+import { useAppSelector } from '@/app/hooks';
 import { MapViewSelector } from '@/features/location';
 import { UserAddress } from '@/types';
 import { AddressContext, type Coordinate } from '../addressContext';

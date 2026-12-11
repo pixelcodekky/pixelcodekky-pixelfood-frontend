@@ -1,7 +1,7 @@
-import { Footer } from '@/components/layout/Footer';
-import Header from '@/components/layout/Header';
-import { Hero } from '@/components/layout/Hero';
-import { useAppSelector } from '@/statemgmt/hooks';
+import { Footer } from '@/app/layout/Footer';
+import Header from '@/app/layout/Header';
+import { Hero } from '@/app/layout/Hero';
+import { useAppSelector } from '@/app/hooks';
 import { SavedAddressList } from '@/features/address';
 import { EditLocation, EditLocationSelector, setIsEdit } from '@/features/location';
 import { useDispatch } from 'react-redux';
