@@ -3,3 +3,4 @@
 // except pages that compose it (restaurant detail).
 export { default as CheckoutButton } from './components/CheckoutButton';
 export { useStartCheckout } from './hooks/useStartCheckout';
+export type { CheckoutRestaurant } from './types';

@@ -1,12 +1,13 @@
+import type { CheckoutRestaurant } from '../types';
 import type { CartItem } from '@/features/cart';
-import type { Restaurant } from '@/types';
+
 import type { CheckoutSessionRequest } from '../api/useCheckoutApi';
 import type { CheckoutAddressFormData } from '../schemas';
 
 /** Turns the cart + delivery form into the backend's checkout-session request. */
 export const buildCheckoutRequest = (
     items: CartItem[],
-    restaurant: Pick<Restaurant, '_id' | 'deliveryPrice'>,
+    restaurant: CheckoutRestaurant,
     form: CheckoutAddressFormData,
     gstPercent: number,
 ): CheckoutSessionRequest => ({

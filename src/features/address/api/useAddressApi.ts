@@ -2,7 +2,8 @@ import { useAuth0 } from '@auth0/auth0-react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { useAuthedApi } from '@/shared/api';
-import { UserAddress } from '@/types';
+import type { UserAddress } from '../types';
+
 import { addressKeys } from './queryKeys';
 
 /** Any address change makes every cached address list/detail stale. */

@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { apiRequest } from '@/shared/api';
-import type { Feature } from '@/types';
+import type { Feature } from '../types';
+
 import { geocodingKeys } from './queryKeys';
 
 /** Backend geocoder responses wrap Mapbox features in `payload`. */

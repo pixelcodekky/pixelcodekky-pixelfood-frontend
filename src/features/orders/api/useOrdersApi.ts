@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useAuthedApi } from '@/shared/api';
-import { Order } from '@/types';
+import type { Order } from '../types';
+
 import { orderKeys } from './queryKeys';
 
 export const useGetMyOrders = () => {

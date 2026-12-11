@@ -1,4 +1,5 @@
-import { Order, OrderStatus } from '@/types';
+import type { Order, OrderStatus } from '@/features/orders';
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
 import { Separator } from '@/shared/ui/separator';
 import { Badge } from '@/shared/ui/badge';

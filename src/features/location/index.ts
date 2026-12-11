@@ -23,3 +23,4 @@ export { EditLocationSelector, setIsEdit } from './editLocationSlice';
 export { MapViewSelector, setMapStyle, setViewport } from './mapViewSlice';
 
 export { calculateDistanceHelper, haversineDistance } from './lib/geo';
+export type { Feature, SearchResultType, ViewMapState } from './types';

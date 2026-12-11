@@ -1,4 +1,4 @@
-import type { Feature } from '@/types';
+import type { Feature } from '@/features/location';
 
 /** Minimal Mapbox geocoder feature as returned (in `payload`) by the backend geocoder. */
 export const makeFeature = (

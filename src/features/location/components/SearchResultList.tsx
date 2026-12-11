@@ -1,4 +1,5 @@
-import { SearchResultType } from '@/types';
+import type { SearchResultType } from '../types';
+
 import { MapPin } from 'lucide-react';
 
 type Props = {

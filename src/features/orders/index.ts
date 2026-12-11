@@ -5,3 +5,4 @@ export { useGetMyOrders } from './api/useOrdersApi';
 export { orderKeys } from './api/queryKeys';
 export { ORDER_STATUS, ORDER_STATUS_COLORS, getOrderStatusInfo } from './lib/orderStatus';
 export { getOrderAmounts } from './lib/orderAmounts';
+export type { Order, OrderStatus } from './types';

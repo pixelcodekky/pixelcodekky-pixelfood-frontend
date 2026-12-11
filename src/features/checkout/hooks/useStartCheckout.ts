@@ -1,5 +1,6 @@
+import type { CheckoutRestaurant } from '../types';
 import { useCart } from '@/features/cart';
-import type { Restaurant } from '@/types';
+
 import { useCreateCheckoutSession } from '../api/useCheckoutApi';
 import { buildCheckoutRequest } from '../lib/buildCheckoutRequest';
 import type { CheckoutAddressFormData } from '../schemas';
@@ -13,7 +14,7 @@ export const redirectTo = {
  * Checks out the current cart for `restaurant`: creates a Stripe session from the cart and the
  * delivery form, then leaves the app for Stripe. Errors are toasted by the mutation.
  */
-export const useStartCheckout = (restaurant: Pick<Restaurant, '_id' | 'deliveryPrice'>) => {
+export const useStartCheckout = (restaurant: CheckoutRestaurant) => {
     const cart = useCart();
     const { createCheckoutSession, isLoading } = useCreateCheckoutSession();
 

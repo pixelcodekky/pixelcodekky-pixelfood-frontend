@@ -10,7 +10,8 @@ import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { useAppSelector } from '@/app/hooks';
 import { MapViewSelector, setViewport } from '../mapViewSlice';
-import { SearchResultType } from '@/types';
+import type { SearchResultType } from '../types';
+
 import { useGeocodingReverse } from '../api/useGeocodingApi';
 import { useGeocodingSearch } from '../hooks/useGeocodingSearch';
 import CurrentPin from '@/shared/components/map/CurrentPin';

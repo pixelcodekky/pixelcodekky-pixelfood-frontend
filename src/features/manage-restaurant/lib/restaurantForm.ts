@@ -1,4 +1,5 @@
-import type { Restaurant } from '@/types';
+import type { Restaurant } from '@/features/restaurants';
+
 import type { RestaurantFormData } from '../schemas';
 
 /** Cents (as stored) → dollars (as typed in the form). Keeps the cents: 2289 → 22.89. */

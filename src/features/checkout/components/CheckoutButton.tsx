@@ -8,12 +8,14 @@ import { Dialog, DialogContent, DialogTrigger } from '@/shared/ui/dialog';
 import { useGetUserAddress } from '@/features/address';
 import { selectDeliveryLocation } from '@/features/location';
 import { useAppSelector } from '@/app/hooks';
-import type { Restaurant, UserAddress } from '@/types';
+import type { UserAddress } from '@/features/address';
+import type { CheckoutRestaurant } from '../types';
+
 import { useStartCheckout } from '../hooks/useStartCheckout';
 import CheckoutDeliveryForm from './CheckoutDeliveryForm';
 
 type Props = {
-    restaurant: Pick<Restaurant, '_id' | 'deliveryPrice'>;
+    restaurant: CheckoutRestaurant;
 };
 
 const emptyAddress: UserAddress = {

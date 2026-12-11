@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { OrderStatus } from '@/types';
+import type { OrderStatus } from '../types';
+
 import { ORDER_STATUS, ORDER_STATUS_COLORS, getOrderStatusInfo } from './orderStatus';
 
 const ALL_STATUSES: OrderStatus[] = ['placed', 'paid', 'inProgress', 'outForDelivery', 'delivered'];

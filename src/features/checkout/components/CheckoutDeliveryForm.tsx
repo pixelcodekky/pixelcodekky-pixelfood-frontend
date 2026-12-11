@@ -1,4 +1,6 @@
-import { User, UserAddress } from '@/types';
+import type { User } from '@/features/profile';
+import type { UserAddress } from '@/features/address';
+
 import { CheckoutAddressFormData, CheckoutAddressFormSchema } from '../schemas';
 import { FieldErrors, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';

@@ -1,4 +1,5 @@
-import { Order } from '@/types';
+import type { Order } from '../types';
+
 import { Separator } from '@/shared/ui/separator';
 import { CircleChevronDown, MapPin } from 'lucide-react';
 import { useRef, useState } from 'react';

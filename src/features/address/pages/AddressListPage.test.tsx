@@ -4,7 +4,8 @@ import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { UserAddress } from '@/types';
+import type { UserAddress } from '../types';
+
 import { mockAuth0 } from '@/test/auth0';
 import { makeAddress } from '@/test/fixtures/address';
 import { server } from '@/test/msw/server';

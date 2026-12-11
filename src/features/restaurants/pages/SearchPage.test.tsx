@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { RestaurantSearchResponse } from '@/types';
+import type { RestaurantSearchResponse } from '../types';
 import { makeRestaurant } from '@/test/fixtures/restaurant';
 import { server } from '@/test/msw/server';
 import { renderWithProviders } from '@/test/utils';

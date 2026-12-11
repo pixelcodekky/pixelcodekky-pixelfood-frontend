@@ -4,7 +4,8 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/shared/ui/input';
 import { LoadingButton } from '@/shared/components/LoadingButton';
 import { Button } from '@/shared/ui/button';
-import { User } from '@/types';
+import type { User } from '../types';
+
 import { useEffect } from 'react';
 import { toast } from 'sonner';
 import UserContactFields from './UserContactFields';

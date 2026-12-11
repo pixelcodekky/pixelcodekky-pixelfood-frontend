@@ -13,3 +13,4 @@ export {
     dataSelectedCuisines,
     dataSortOption,
 } from './searchSlice';
+export type { MenuItem, Restaurant, RestaurantSearchResponse, SearchState } from './types';

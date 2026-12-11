@@ -1,4 +1,4 @@
-import type { MenuItem as MenuItemType } from '@/types';
+import type { MenuItem as MenuItemType } from '../types';
 import MenuItem from './MenuItem';
 
 type Props = {

@@ -2,7 +2,8 @@ import { useState } from 'react';
 import CuisineFilter from '../CuisineFilter';
 import { SearchPageSelector, dataSelectedCuisines } from '../../searchSlice';
 import { Dialog, DialogTrigger, DialogContent } from '@/shared/ui/dialog';
-import { SearchState } from '@/types';
+import type { SearchState } from '../../types';
+
 import { useDispatch } from 'react-redux';
 import { useAppSelector } from '@/app/hooks';
 

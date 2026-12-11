@@ -2,7 +2,8 @@ import { useAuth0 } from '@auth0/auth0-react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { useAuthedApi } from '@/shared/api';
-import { User } from '@/types';
+import type { User } from '../types';
+
 import { userKeys } from './queryKeys';
 
 export const useGetUser = () => {

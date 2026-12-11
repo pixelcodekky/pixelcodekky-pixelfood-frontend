@@ -1,5 +1,5 @@
 import { createContext } from 'react';
-import { UserAddress } from '@/types';
+import type { UserAddress } from './types';
 
 /** Shared state between the map step and the details step of the add/edit address page. */
 export interface Coordinate {

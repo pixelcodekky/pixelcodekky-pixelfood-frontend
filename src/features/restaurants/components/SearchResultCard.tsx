@@ -1,4 +1,5 @@
-import { Restaurant } from '@/types';
+import type { Restaurant } from '../types';
+
 import PopupSearchCard from './cards/PopupSearchCard';
 import MainSearchCard from './cards/MainSearchCard';
 

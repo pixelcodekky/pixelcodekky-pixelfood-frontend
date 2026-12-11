@@ -1,4 +1,4 @@
-import type { Restaurant } from '@/types';
+import type { Restaurant } from '@/features/restaurants';
 
 export const makeRestaurant = (overrides: Partial<Restaurant> = {}): Restaurant => ({
     _id: 'r1',

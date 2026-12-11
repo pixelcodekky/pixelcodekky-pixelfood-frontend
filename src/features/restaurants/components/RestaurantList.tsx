@@ -1,4 +1,5 @@
-import { RestaurantSearchResponse } from '@/types';
+import type { RestaurantSearchResponse } from '../types';
+
 import SearchResultCard from './SearchResultCard';
 import PaginationSelector from '@/shared/components/PaginationSelector';
 import { motion } from 'framer-motion';

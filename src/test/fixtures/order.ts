@@ -1,4 +1,4 @@
-import type { Order } from '@/types';
+import type { Order } from '@/features/orders';
 import { makeRestaurant } from './restaurant';
 import { makeUser } from './user';
 

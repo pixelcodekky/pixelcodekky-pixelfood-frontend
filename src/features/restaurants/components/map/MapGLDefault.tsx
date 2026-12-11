@@ -10,7 +10,8 @@ import Map, {
 } from 'react-map-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
 import { useDispatch } from 'react-redux';
-import { Restaurant, SearchState } from '@/types';
+import type { Restaurant, SearchState } from '../../types';
+
 import { MapViewSelector, setViewport } from '@/features/location';
 import { useAppSelector } from '@/app/hooks';
 import SearchResultCard from '../SearchResultCard';

@@ -2,7 +2,8 @@ import { useQuery } from '@tanstack/react-query';
 import { apiRequest } from '@/shared/api';
 import { env } from '@/shared/config/env';
 import { useAppSelector } from '@/app/hooks';
-import { Restaurant, RestaurantSearchResponse, SearchState } from '@/types';
+import type { Restaurant, RestaurantSearchResponse, SearchState } from '../types';
+
 import { restaurantKeys } from './queryKeys';
 
 /** Restaurants near the delivery location, filtered by the search state. */

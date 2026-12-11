@@ -3,7 +3,8 @@ import AddressMap from '../components/AddressMap';
 import AddressDetails from '../components/AddressDetailsForm';
 import { useAppSelector } from '@/app/hooks';
 import { MapViewSelector } from '@/features/location';
-import { UserAddress } from '@/types';
+import type { UserAddress } from '../types';
+
 import { AddressContext, type Coordinate } from '../addressContext';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';

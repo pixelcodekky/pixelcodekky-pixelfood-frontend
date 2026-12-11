@@ -8,7 +8,8 @@ import { CuisinesSection } from './CuisinesSection';
 import MenuSection from './MenuSection';
 import ImageSection from './ImageSection';
 import DetailsSection from './DetailsSection';
-import { Restaurant } from '@/types';
+import type { Restaurant } from '@/features/restaurants';
+
 import { RestaurantFormData, RestaurantFormSchema } from '../schemas';
 import { toFormData, toFormValues } from '../lib/restaurantForm';
 import { useEffect } from 'react';

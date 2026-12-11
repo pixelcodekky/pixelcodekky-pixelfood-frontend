@@ -1,4 +1,4 @@
-import { OrderStatus } from '@/types';
+import type { OrderStatus } from '../types';
 
 export type OrderStatusInfo = {
     label: string;

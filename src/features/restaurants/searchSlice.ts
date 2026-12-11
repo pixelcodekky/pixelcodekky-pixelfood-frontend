@@ -1,4 +1,5 @@
-import { SearchState } from '@/types';
+import type { SearchState } from './types';
+
 import { PayloadAction, createSlice } from '@reduxjs/toolkit';
 
 const initialState: SearchState = {

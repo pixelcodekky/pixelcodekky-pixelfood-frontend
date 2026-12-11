@@ -1,4 +1,4 @@
-import type { SearchState } from '@/types';
+import type { SearchState } from '../types';
 
 export type Coords = { lat: number; lng: number };
 

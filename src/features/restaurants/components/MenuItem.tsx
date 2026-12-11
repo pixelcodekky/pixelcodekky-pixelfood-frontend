@@ -1,4 +1,4 @@
-import { MenuItem as MenuItemType } from '@/types';
+import type { MenuItem as MenuItemType } from '../types';
 import menuItem_bg from '@/assets/menuItem_bg.jpg';
 import { QuantityButton } from '@/shared/components/QuantityButton';
 

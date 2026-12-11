@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { RestaurantSearchResponse, SearchResultType } from '@/types';
+import type { RestaurantSearchResponse } from '@/features/restaurants';
+import type { SearchResultType } from '../types';
+
 import { makeRestaurant } from '@/test/fixtures/restaurant';
 import { calculateDistanceHelper, haversineDistance } from './geo';
 

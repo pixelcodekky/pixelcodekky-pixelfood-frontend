@@ -2,7 +2,9 @@ import { useAuth0 } from '@auth0/auth0-react';
 import { act, waitFor } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Order, Restaurant } from '@/types';
+import type { Order } from '@/features/orders';
+import type { Restaurant } from '@/features/restaurants';
+
 import { mockAuth0 } from '@/test/auth0';
 import { makeOrder } from '@/test/fixtures/order';
 import { makeRestaurant } from '@/test/fixtures/restaurant';

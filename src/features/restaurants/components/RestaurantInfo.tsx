@@ -1,4 +1,4 @@
-import { Restaurant } from '@/types';
+import type { Restaurant } from '../types';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
 import {
     CircleChevronDown,

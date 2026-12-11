@@ -1,4 +1,4 @@
-import type { UserAddress } from '@/types';
+import type { UserAddress } from '@/features/address';
 
 export const makeAddress = (overrides: Partial<UserAddress> = {}): UserAddress => ({
     _id: 'a1',

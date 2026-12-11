@@ -1,4 +1,5 @@
-import { ViewMapState } from '@/types';
+import type { ViewMapState } from './types';
+
 import { PayloadAction, createSlice } from '@reduxjs/toolkit';
 
 const initialState: ViewMapState = {

@@ -1,5 +1,5 @@
 import { PayloadAction, createSlice } from '@reduxjs/toolkit';
-import { SearchResultType } from '@/types';
+import type { SearchResultType } from './types';
 
 const initialState: SearchResultType = {
     value: '',

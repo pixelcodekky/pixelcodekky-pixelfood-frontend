@@ -1,4 +1,5 @@
-import { Order } from '@/types';
+import type { Order } from '../types';
+
 import { Progress } from '@/shared/ui/progress';
 import { getExpectedDeliveryTime } from '../lib/orderAmounts';
 import { getOrderStatusInfo } from '../lib/orderStatus';

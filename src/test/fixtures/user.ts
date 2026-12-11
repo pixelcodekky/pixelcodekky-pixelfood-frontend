@@ -1,4 +1,4 @@
-import type { User } from '@/types';
+import type { User } from '@/features/profile';
 
 export const makeUser = (overrides: Partial<User> = {}): User => ({
     _id: 'u1',

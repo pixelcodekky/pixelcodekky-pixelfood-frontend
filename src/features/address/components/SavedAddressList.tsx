@@ -1,5 +1,7 @@
 import { useGetUserAddress } from '../api/useAddressApi';
-import { SearchResultType, UserAddress } from '@/types';
+import type { SearchResultType } from '@/features/location';
+import type { UserAddress } from '../types';
+
 import { useAuth0 } from '@auth0/auth0-react';
 import { MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';

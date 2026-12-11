@@ -2,7 +2,9 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { restaurantKeys } from '@/features/restaurants';
 import { useAuthedApi } from '@/shared/api';
-import { Order, OrderStatus, Restaurant } from '@/types';
+import type { Order, OrderStatus } from '@/features/orders';
+import type { Restaurant } from '@/features/restaurants';
+
 import { myRestaurantKeys } from './queryKeys';
 
 /**

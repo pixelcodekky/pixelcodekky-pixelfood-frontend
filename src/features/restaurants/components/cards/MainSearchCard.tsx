@@ -1,4 +1,5 @@
-import { Restaurant } from '@/types';
+import type { Restaurant } from '../../types';
+
 import { Link } from 'react-router-dom';
 import { Clock, MapPin, Truck } from 'lucide-react';
 import { Badge } from '@/shared/ui/badge';

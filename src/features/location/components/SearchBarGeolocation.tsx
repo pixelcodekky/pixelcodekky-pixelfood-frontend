@@ -1,7 +1,7 @@
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
 import { Search, SearchIcon, X } from 'lucide-react';
-import { Feature } from '@/types';
+import type { Feature } from '../types';
 
 type Props = {
     searchQuery?: string;

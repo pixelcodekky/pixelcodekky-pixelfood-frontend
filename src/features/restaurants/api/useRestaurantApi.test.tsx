@@ -1,7 +1,8 @@
 import { waitFor } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
-import type { RestaurantSearchResponse, SearchState } from '@/types';
+import type { RestaurantSearchResponse, SearchState } from '../types';
+
 import { makeRestaurant } from '@/test/fixtures/restaurant';
 import { server } from '@/test/msw/server';
 import { renderHookWithProviders } from '@/test/utils';
