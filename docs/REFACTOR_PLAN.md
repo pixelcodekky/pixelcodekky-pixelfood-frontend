@@ -154,14 +154,14 @@ Rules for the structure:
 **Goal:** clean baseline, no behaviour change.
 
 Tasks
-- [ ] Add `.vite` to `.gitignore`; `git rm -r --cached .vite`
-- [ ] Create `.env.example` listing every `VITE_*` var used in `src` (no real values)
-- [ ] Remove deps: `add`, `aspect-ratio`, `shadcn-ui`, `@types/redux`, `@types/react-redux`; move remaining `@types/*` to `devDependencies`
-- [ ] Rename package to `pixelfood-frontend`
-- [ ] `npm audit fix` (non-breaking only)
-- [ ] Dockerfile: `node:22-alpine`
-- [ ] Add Prettier (`.prettierrc`, `.prettierignore`, `format` + `format:check` scripts) — **do not reformat the whole repo in this PR**; that is a separate formatting-only commit
-- [ ] Add `.nvmrc` (22)
+- [x] Add `.vite` to `.gitignore`; `git rm -r --cached .vite`
+- [x] Create `.env.example` listing every `VITE_*` var used in `src` (no real values)
+- [x] Remove deps: `add`, `aspect-ratio`, `shadcn-ui`, `@types/redux`, `@types/react-redux`; move remaining `@types/*` to `devDependencies`
+- [x] Rename package to `pixelfood-frontend`
+- [x] `npm audit fix` (non-breaking only)
+- [x] Dockerfile: `node:22-alpine`
+- [x] Add Prettier (`.prettierrc`, `.prettierignore`, `format` + `format:check` scripts) — **do not reformat the whole repo in this PR**; that is a separate formatting-only commit
+- [x] Add `.nvmrc` (22)
 
 Prompt
 ```
@@ -170,9 +170,9 @@ After changes run: npm ci, npx tsc --noEmit, npm run build. Show me the package.
 ```
 
 Done when
-- [ ] `npm ci && npm run build` passes
-- [ ] `.vite/` no longer tracked
-- [ ] `.env.example` exists
+- [x] `npm ci && npm run build` passes
+- [x] `.vite/` no longer tracked
+- [x] `.env.example` exists
 
 ---
 
