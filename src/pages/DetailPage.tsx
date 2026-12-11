@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { CircleArrowLeft, ShoppingBasket } from "lucide-react";
 import { Dialog, DialogContent, DialogTrigger, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { CheckoutAddressFormData } from "@/common/FormSchemas";
+import { getCartTotals } from "@/common/cartTotals";
 
 export type CartItem = {
     _id: string;
@@ -139,29 +140,10 @@ const DetailPage = () => {
         return <LoadingSkeleton />
     }
 
-    const getTotalCost = () => {
-        const totalcost = cartItems.reduce((total, cartItem) => total + cartItem.price * cartItem.quantity, 0);
-
-        const totalWithDelivery = totalcost + restaurant.deliveryPrice;
-
-        return (totalWithDelivery / 100).toFixed(2);
-    }
-
-    const getTotalWithoutDelivery = () => {
-        const totalcost = cartItems.reduce((total, cartItem) => total + cartItem.price * cartItem.quantity, 0);
-        return (totalcost / 100).toFixed(2);
-    }
-
-    const getTotalCostWithGST = () => {
-        const total = parseFloat(getTotalCost()) + parseFloat(getGSTcost());
-        return total.toFixed(2);
-    }
-    
-    const getGSTcost = () => {
-        const gettotal = getTotalCost();
-        const total = (parseFloat(gettotal)  * gstvalue) / 100
-        return total.toFixed(2);
-    }
+    const cartTotals = getCartTotals(cartItems, restaurant.deliveryPrice, gstvalue);
+    const getTotalWithoutDelivery = () => cartTotals.subtotal;
+    const getTotalCostWithGST = () => cartTotals.totalWithGst;
+    const getGSTcost = () => cartTotals.gst;
 
     const handleRedirectPrevPage = () => {
         navigate(-1);

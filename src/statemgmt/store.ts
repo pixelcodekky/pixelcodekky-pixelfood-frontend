@@ -36,7 +36,7 @@ const persistConfig = {
     whitelist: ['map', 'profile']
 }
 
-const rootReducer = combineReducers({
+export const rootReducer = combineReducers({
     map: MapViewSlice,
     searchPage: SearchPageReducer,
     restaurants: RestaurantReducer,
