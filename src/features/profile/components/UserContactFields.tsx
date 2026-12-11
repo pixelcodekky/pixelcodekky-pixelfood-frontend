@@ -18,7 +18,7 @@ const UserContactFields = () => {
                             <FormItem className="flex-1">
                                 <FormLabel>Email</FormLabel>
                                 <FormControl>
-                                    <Input {...field} disabled className="bg-white" />
+                                    <Input {...field} disabled className="bg-background" />
                                 </FormControl>
                             </FormItem>
                         )}
@@ -34,7 +34,7 @@ const UserContactFields = () => {
                             <FormItem className="flex-1">
                                 <FormLabel>Name</FormLabel>
                                 <FormControl>
-                                    <Input {...field} className="bg-white" />
+                                    <Input {...field} className="bg-background" />
                                 </FormControl>
                                 <FormMessage />
                             </FormItem>
@@ -86,7 +86,7 @@ const UserContactFields = () => {
                                     <Input
                                         {...field}
                                         type="number"
-                                        className="bg-white"
+                                        className="bg-background"
                                         onChange={(e) => field.onChange(Number(e.target.value))}
                                     />
                                 </FormControl>

@@ -21,7 +21,7 @@
 - [x] Phase 1 — Claude Code foundation
 - [x] Phase 2 — Safety net (tests, lint, hooks, CI)
 - [x] Phase 3 — Architecture refactor (feature by feature)
-- [ ] Phase 4 — Project skills & subagents
+- [x] Phase 4 — Project skills & subagents
 - [ ] Phase 5 — Design system & UI pass
 - [ ] Phase 6 — Optional major upgrades
 
@@ -371,15 +371,20 @@ Done when
 
 ## Phase 5 — Design system & UI pass (~2–4 days)
 
+> **Status:** implemented on `chore/phase-5-design-system` (2026-12-11): tokens + dark mode, all 15
+> audit findings addressed (see `docs/UI_AUDIT.md`), `check:colors` guard in CI, `design-system`
+> skill. Open: logged-in pages (checkout, profile, address, orders, manage-restaurant) checked by
+> code + tests only, not screenshotted.
+
 **Goal:** consistent, polished UI that Claude can extend without drifting.
 
 Tasks
-- [ ] Define design tokens in `global.css` CSS variables + `tailwind.config.js`: brand colors, semantic colors (success/warn/danger), radius, spacing scale, typography scale, shadows
-- [ ] Write `.claude/skills/design-system/SKILL.md`: tokens, when to use which shadcn component, layout patterns (cards, lists, sheets on mobile), empty/loading/error states, motion rules (framer-motion durations)
-- [ ] Connect Playwright MCP (`.mcp.json`) so Claude can open the dev server and take screenshots
+- [x] Define design tokens in `global.css` CSS variables + `tailwind.config.js`: brand colors, semantic colors (success/warn/danger), radius, spacing scale, typography scale, shadows
+- [x] Write `.claude/skills/design-system/SKILL.md`: tokens, when to use which shadcn component, layout patterns (cards, lists, sheets on mobile), empty/loading/error states, motion rules (framer-motion durations)
+- [x] Connect Playwright MCP (`.mcp.json`) so Claude can open the dev server and take screenshots — *provided by the Playwright plugin; no `.mcp.json` needed*
 - [ ] UI audit with screenshots at 375 px and 1280 px for: Home, Search, Map, Detail, Checkout, Order status/tracking, Profile, Address
-- [ ] Fix inconsistencies: spacing, buttons, typography, loading skeletons, empty states, dark mode (`next-themes` already installed)
-- [ ] Accessibility pass: labels, focus states, contrast, keyboard nav for dialogs/sheets
+- [x] Fix inconsistencies: spacing, buttons, typography, loading skeletons, empty states, dark mode (`next-themes` already installed)
+- [x] Accessibility pass: labels, focus states, contrast, keyboard nav for dialogs/sheets
 
 Prompt
 ```
@@ -389,9 +394,9 @@ Then propose design tokens for my approval.
 ```
 
 Done when
-- [ ] Tokens documented and used (no stray hex colours in components)
-- [ ] Before/after screenshots for each main page
-- [ ] `design-system` skill exists
+- [x] Tokens documented and used (no stray hex colours in components) — enforced by `npm run check:colors`
+- [ ] Before/after screenshots for each main page — *after shots of logged-out pages (home, search, detail, map; light + dark) taken locally in `.playwright-mcp/after/` (gitignored); before set was lost with the old session; logged-in pages still to do*
+- [x] `design-system` skill exists
 
 ---
 

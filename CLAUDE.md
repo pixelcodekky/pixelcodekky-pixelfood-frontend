@@ -4,7 +4,7 @@ Singapore food-delivery SPA. Location-first discovery: user sets a delivery loca
 nearby restaurants (list or map) → cart → Stripe-hosted checkout → order tracking.
 
 > Refactor plan and progress: docs/REFACTOR_PLAN.md (Phases 0–4 done: structure, tests, CI,
-> skills/agents). Next: design system (5), upgrades (6).
+> skills/agents; Phase 5 design system implemented on `chore/phase-5-design-system`). Next: upgrades (6).
 
 ## Commands
 
@@ -13,10 +13,13 @@ nearby restaurants (list or map) → cart → Stripe-hosted checkout → order t
 - `npx tsc --noEmit` — type-check only
 - `npm run lint` — ESLint, `--max-warnings 0` (must stay at 0 problems)
 - `npm run check:deps` — feature dependency graph; fails on any cycle (also in CI)
+- `npm run check:colors` — design-token guard: fails on raw palette colours / white / black / hex
+  outside map code (also in CI)
 - `npm run format` / `npm run format:check` — Prettier
 - `npm run test` / `test:watch` / `test:coverage` — Vitest + Testing Library + MSW (helpers in `src/test/`)
 - Node 22 (`.nvmrc`). Docker: `dockerfile` (node:22 build → nginx)
-- CI (`.github/workflows/ci.yml`): tsc → lint → check:deps → format:check → test → build on PRs and main
+- CI (`.github/workflows/ci.yml`): tsc → lint → check:deps → check:colors → format:check → test → build
+  on PRs and main
 - A PostToolUse hook (`.claude/hooks/format-file.mjs`) runs Prettier + ESLint --fix on edited
   `src/**/*.ts(x)` files; exit 2 means lint problems remain — fix them.
 
@@ -54,7 +57,8 @@ React Hook Form + Zod, Sonner toasts, framer-motion.
       layouts wrap pages in `<Suspense>`. Components with a Mapbox map must only be reached from lazy
       pages/overlays and import `mapbox-gl/dist/mapbox-gl.css` themselves.
 - **`src/shared/`** — never imports `features/` or `app/`: `ui/` (shadcn), `components/`
-  (LoadingButton, LoadingSkeleton, PaginationSelector, QuantityButton, `map/` pins), `api/`,
+  (LoadingButton, LoadingSkeleton, PaginationSelector, QuantityButton, ImageWithFallback, `map/`
+  pins), `theme/` (ThemeProvider, ThemeToggle, `useThemedMapStyle`), `api/`,
   `config/env`, `hooks/`, `lib/` (`utils` `cn`, `money` `formatSGD`, `validation`), `animation/`.
 - `src/auth/` — Auth0 provider, `ProtectedRoute`, `AuthCallbackPage`. `src/test/` — test utils,
   MSW, fixtures. `src/main.tsx` — providers.
@@ -67,7 +71,7 @@ React Hook Form + Zod, Sonner toasts, framer-motion.
   factories (`restaurantKeys.detail(id, coords)`); query error toasts via `meta: { errorMessage }`.
 - Env only through `env` from `@/shared/config/env` (never `import.meta.env`). It's validated by hand,
   not with zod, to keep zod out of the main bundle.
-- **Bundle budget: main chunk < 500 KB** (now ~486 KB). `package.json` `sideEffects: ["**/*.css"]` lets
+- **Bundle budget: main chunk < 500 KB** (now ~491 KB). `package.json` `sideEffects: ["**/*.css"]` lets
   unused barrel exports tree-shake. Animations use `m.*` from framer-motion inside
   `MotionProvider` (LazyMotion, strict) — never `motion.*`. Check with `npm run build`.
 - Redux persists `map`, `profile`, `cart` (localStorage key `pixelfoodStateRoot`).
@@ -91,6 +95,17 @@ React Hook Form + Zod, Sonner toasts, framer-motion.
 - GST % from `VITE_GST_PERCENT` (`env.gstPercent`), charged on items + delivery. Prices are stored in
   **cents**; format with `formatSGD(cents)` from `@/shared/lib/money` (always `S$x.xx`).
 
+## Design system
+
+- **Skill: `.claude/skills/design-system/SKILL.md`** — read it before any UI work.
+- Tokens in `src/global.css` (light + `.dark`): brand `primary` = green-700 (green-500 in dark),
+  `primary-hover`, `primary-soft`, `success`, `warning`, `destructive`, shadcn neutrals. Tailwind
+  classes use tokens only (`bg-primary`, `text-muted-foreground`, `bg-card`…) — never
+  `gray-*`/`green-*`/`bg-white`/hex; `check:colors` enforces it.
+- Dark mode: next-themes `class` strategy, default `system`, key `pixelfoodTheme`; toggle in the nav.
+  Every screen must work in both themes. Mapbox styles go through `useThemedMapStyle`.
+- Backend images through `ImageWithFallback` (backend seed `imageUrl`s are placeholders).
+
 ## Conventions
 
 - Imports via `@/` alias. TypeScript strict; no `any`; use `string`/`number`, never `String`/`Number`.
@@ -102,8 +117,8 @@ React Hook Form + Zod, Sonner toasts, framer-motion.
 
 ## Skills & agents (`.claude/`)
 
-- Skills: `add-api-hook`, `new-feature` (`/new-feature <name>`), `add-ui-component`, `write-tests`,
-  `pre-pr` (manual: `/pre-pr` — all CI checks + clean `npm ci` + PR draft; never pushes).
+- Skills: `add-api-hook`, `new-feature` (`/new-feature <name>`), `add-ui-component`, `design-system`,
+  `write-tests`, `pre-pr` (manual: `/pre-pr` — all CI checks + clean `npm ci` + PR draft; never pushes).
 - Agents: `code-reviewer` (read-only review against these rules), `test-writer` (adds tests for
   changed code, never weakens assertions).
 

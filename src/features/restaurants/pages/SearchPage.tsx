@@ -85,7 +85,7 @@ export const SearchPage = () => {
                         onChange={setSelectedCuisines}
                         isExpanded={isExpanded}
                         onExpandedClick={() => setIsExpanded((prev) => !prev)}
-                        className="flex flex-wrap justify-center gap-2"
+                        className="flex flex-wrap gap-2"
                     />
                 </div>
             </div>
@@ -101,7 +101,7 @@ export const SearchPage = () => {
                             <div className="flex flex-row justify-between md:justify-center gap-2">
                                 <Button
                                     onClick={handleShowMap}
-                                    className="flex flex-row justify-center rounded-full bg-green-600 hover:bg-green-700 p-5"
+                                    className="flex flex-row justify-center rounded-full p-5"
                                 >
                                     Show Map
                                     <Map strokeWidth={2.5} className="ml-1 hidden md:block" />
@@ -109,7 +109,8 @@ export const SearchPage = () => {
                                 <div className="md:hidden">
                                     <Button
                                         onClick={() => setIsFilterOpen((prev) => !prev)}
-                                        className="flex flex-row justify-center text-green-500 bg-white-200 rounded-full hover:bg-green-200 p-5"
+                                        variant="outline"
+                                        className="flex flex-row justify-center rounded-full p-5 text-primary"
                                     >
                                         Filters
                                         <ListFilter strokeWidth={2} />
@@ -121,7 +122,7 @@ export const SearchPage = () => {
                         <div className="hidden md:block">{renderFilter()}</div>
                         <div className="md:hidden">
                             <Collapsible open={isFilterOpen} onOpenChange={setIsFilterOpen}>
-                                <CollapsibleContent className="space-y-2 border-1 p-2 rounded-md shadow-md">
+                                <CollapsibleContent className="space-y-2 rounded-md border p-2">
                                     <AnimatedPage>{renderFilter()}</AnimatedPage>
                                 </CollapsibleContent>
                             </Collapsible>

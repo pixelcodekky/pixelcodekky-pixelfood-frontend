@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { env } from '@/shared/config/env';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import 'mapbox-gl/dist/mapbox-gl.css';
+import { useThemedMapStyle } from '@/shared/theme';
 import Map, { Marker, ViewStateChangeEvent, MapRef } from 'react-map-gl';
 import SearchBarGeolocation from './SearchBarGeolocation';
 import { Button } from '@/shared/ui/button';
@@ -40,6 +41,7 @@ const EditLocationMap = ({ customClass, renderSavedAddresses }: Props) => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const mapState = useAppSelector(MapViewSelector);
+    const themedMapStyle = useThemedMapStyle(mapState.mapStyle);
     const mapRef = useRef<MapRef>(null);
 
     const [selectedAddress, setSelectedAddress] = useState('');
@@ -155,7 +157,7 @@ const EditLocationMap = ({ customClass, renderSavedAddresses }: Props) => {
                             <div className="flex flex-row items-center">
                                 <div className="flex flex-col w-full">
                                     <SearchBarGeolocation
-                                        placeHolder="enter street name or postcode and select"
+                                        placeHolder="Street name or postcode"
                                         SetInputValue={onChange}
                                         setGeocodingCollectionState={handleClearAll}
                                         clearInput={hideSuggestion}
@@ -167,7 +169,7 @@ const EditLocationMap = ({ customClass, renderSavedAddresses }: Props) => {
                                 <div className="flex flex-row">
                                     <Button
                                         variant="secondary"
-                                        className="flex flex-row items-center justify-center gap-1 hover:bg-green-500 hover:text-white"
+                                        className="flex flex-row items-center justify-center gap-1"
                                         onClick={handleLocateMe}
                                     >
                                         <Locate size={18} strokeWidth={2.5} />
@@ -178,7 +180,7 @@ const EditLocationMap = ({ customClass, renderSavedAddresses }: Props) => {
 
                             {isDebounceLoading ? (
                                 <div className="w-full flex flex-col relative">
-                                    <div className="flex flex-row p-4 gap-2 z-10 min-h-10 absolute w-full rounded-lg shadow-xl bg-zinc-100">
+                                    <div className="flex flex-row p-4 gap-2 z-10 min-h-10 absolute w-full rounded-lg border bg-popover text-popover-foreground shadow-md">
                                         <Search className="animate-bounce" />
                                         <span className="animate-bounce"> Loading...</span>
                                     </div>
@@ -202,7 +204,7 @@ const EditLocationMap = ({ customClass, renderSavedAddresses }: Props) => {
                                 style={{ width: '100%', height: '100%', zIndex: 0 }}
                                 ref={mapRef}
                                 reuseMaps={true}
-                                mapStyle={mapState.mapStyle}
+                                mapStyle={themedMapStyle}
                                 mapboxAccessToken={TOKEN}
                                 onMoveEnd={onMoveEnd}
                                 testMode={true}
@@ -214,7 +216,7 @@ const EditLocationMap = ({ customClass, renderSavedAddresses }: Props) => {
                                 {RenderMarker()}
                             </Map>
                             {selectedAddress !== '' && (
-                                <div className="absolute flex flex-col w-full items-center justify-center p-2 bg-opacity-70 bg-green-400">
+                                <div className="absolute flex flex-col w-full items-center justify-center p-2 bg-primary-soft/90 text-primary-soft-foreground backdrop-blur-sm">
                                     <label className="font-medium">{selectedAddress}</label>
                                 </div>
                             )}
@@ -223,7 +225,7 @@ const EditLocationMap = ({ customClass, renderSavedAddresses }: Props) => {
                 ) : (
                     <div className="flex flex-col mt-5">
                         {selectedAddress !== '' && (
-                            <div className="flex flex-row w-full items-center justify-center p-2 bg-opacity-70 bg-green-400">
+                            <div className="flex flex-row w-full items-center justify-center p-2 bg-primary-soft/90 text-primary-soft-foreground backdrop-blur-sm">
                                 <label className="font-medium">{selectedAddress}</label>
                             </div>
                         )}
@@ -237,7 +239,6 @@ const EditLocationMap = ({ customClass, renderSavedAddresses }: Props) => {
 
                 <div className="flex flex-row w-full mt-5 justify-between">
                     <Button
-                        className="bg-green-600 hover:bg-white hover:text-green-500"
                         onClick={(e) => {
                             e.stopPropagation();
                             handleUpdateLocation();
@@ -248,7 +249,8 @@ const EditLocationMap = ({ customClass, renderSavedAddresses }: Props) => {
                     </Button>
                     {isAuthenticated && (
                         <Button
-                            className="bg-white text-green-500 hover:bg-green-500 hover:text-white"
+                            variant="outline"
+                            className="text-primary"
                             onClick={(e) => {
                                 e.stopPropagation();
                                 setShowSavedAddress(!showSavedAddress);

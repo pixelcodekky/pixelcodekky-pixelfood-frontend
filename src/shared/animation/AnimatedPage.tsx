@@ -15,8 +15,9 @@ const animations = {
     },
 };
 
+// Motion scale: UI feedback 0.15–0.2 s, page transitions 0.3 s.
 const pageTransition = {
-    duration: 0.8,
+    duration: 0.3,
     ease: [0.04, 0.62, 0.23, 0.98],
 };
 
@@ -47,7 +48,7 @@ export const AnimatedCard = ({ children }: Props) => {
             initial="initial"
             animate="animate"
             exit={'exit'}
-            transition={{ duration: 0.3, delay: 0 }}
+            transition={{ duration: 0.2, delay: 0 }}
         >
             {children}
         </m.div>
@@ -75,7 +76,7 @@ export const LoadingAnimation = ({ children }: Props) => {
 
 export const HoverItem = ({ children }: Props) => {
     return (
-        <m.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 1 }}>
+        <m.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 1 }}>
             {children}
         </m.div>
     );
@@ -83,7 +84,7 @@ export const HoverItem = ({ children }: Props) => {
 
 const accordionVariants = {
     open: { opacity: 1, height: 'auto' },
-    collapsed: { opacity: 0, height: 0, duration: 1 },
+    collapsed: { opacity: 0, height: 0 },
 };
 
 export const AccordionAnimation = ({ children }: Props) => {
@@ -94,7 +95,7 @@ export const AccordionAnimation = ({ children }: Props) => {
             initial="collapsed"
             animate="open"
             exit="collapsed"
-            transition={{ duration: 0.8, ease: [0.04, 0.62, 0.23, 0.98] }}
+            transition={{ duration: 0.2, ease: [0.04, 0.62, 0.23, 0.98] }}
         >
             {children}
         </m.div>

@@ -76,7 +76,7 @@ const AddressPage = () => {
 
     const RenderLoading = () => {
         return (
-            <div className="flex flex-row items-center justify-center w-full bg-opacity-70 bg-white animate-pulse animate-fadeIn h-10">
+            <div className="flex flex-row items-center justify-center w-full bg-background/70 animate-pulse animate-fadeIn h-10">
                 <span>Loading...</span>
             </div>
         );

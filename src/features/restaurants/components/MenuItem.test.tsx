@@ -16,8 +16,8 @@ const setup = (currentQty: number) => {
             currentQty={currentQty}
         />,
     );
-    // QuantityButton renders [minus, plus] icon-only buttons
-    const [minusButton, plusButton] = screen.getAllByRole('button');
+    const plusButton = screen.getByRole('button', { name: 'Add one Chicken Rice' });
+    const minusButton = screen.queryByRole('button', { name: 'Remove one Chicken Rice' });
     return { addquantity, minusquantity, minusButton, plusButton };
 };
 
@@ -34,18 +34,16 @@ describe('MenuItem', () => {
         expect(addquantity).toHaveBeenCalledTimes(1);
     });
 
-    it('cannot remove when quantity is 0 and shows no quantity', async () => {
-        const { minusButton, minusquantity } = setup(0);
-        expect(minusButton).toBeDisabled();
-        expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
-        await userEvent.click(minusButton);
-        expect(minusquantity).not.toHaveBeenCalled();
+    it('cannot remove when quantity is 0 and shows no quantity', () => {
+        const { minusButton } = setup(0);
+        expect(minusButton).not.toBeInTheDocument();
+        expect(screen.queryByText('0')).not.toBeInTheDocument();
     });
 
     it('shows the quantity and removes with the minus button', async () => {
         const { minusButton, minusquantity } = setup(2);
-        expect(screen.getByRole('textbox')).toHaveValue('2');
-        await userEvent.click(minusButton);
+        expect(screen.getByText('2')).toBeInTheDocument();
+        await userEvent.click(minusButton!);
         expect(minusquantity).toHaveBeenCalledTimes(1);
     });
 });

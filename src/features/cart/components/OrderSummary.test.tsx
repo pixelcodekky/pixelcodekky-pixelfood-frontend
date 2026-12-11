@@ -43,4 +43,13 @@ describe('OrderSummary', () => {
         expect(screen.queryByText('Laksa')).not.toBeInTheDocument();
         expect(store.getState().cart.items.map((i) => i._id)).toEqual(['m1']);
     });
+
+    it('shows an empty state with no totals when the cart is empty', () => {
+        renderWithProviders(<OrderSummary restaurant={makeRestaurant({ deliveryPrice: 300 })} />, {
+            preloadedState: { cart: { restaurantId: null, items: [] } },
+        });
+        expect(screen.getByText('Your cart is empty')).toBeInTheDocument();
+        expect(screen.queryByText('Total')).not.toBeInTheDocument();
+        expect(screen.queryByText(/S\$/)).not.toBeInTheDocument();
+    });
 });

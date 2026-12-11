@@ -89,7 +89,6 @@ const AddressDetails = ({ onSave, isLoading, customClass }: Props) => {
                             <div className="flex flex-row items-center justify-between">
                                 <Button
                                     type="button"
-                                    className="bg-green-600"
                                     disabled={isLoading ? true : false}
                                     onClick={() => {
                                         form.reset();
@@ -102,7 +101,7 @@ const AddressDetails = ({ onSave, isLoading, customClass }: Props) => {
                                 {isLoading ? (
                                     <LoadingButton />
                                 ) : (
-                                    <Button type="submit" className="bg-green-600">
+                                    <Button type="submit">
                                         {ctx?.selectedUserAddress._id !== '' ? 'Update ' : 'Add '}
                                         Address
                                     </Button>

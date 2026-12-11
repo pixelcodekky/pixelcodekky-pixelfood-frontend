@@ -12,16 +12,19 @@ const MobileCartBar = (props: Props) => {
     const cart = useCart();
     const { grandTotalCents } = cart.totals(props.restaurant.deliveryPrice);
 
+    // Nothing to review until something is in the cart.
+    if (cart.itemCount === 0) return null;
+
     return (
-        <div className="lg:hidden fixed inset-x-0 bottom-0 w-full h-auto bg-white p-2">
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t bg-background/95 p-2 shadow-md backdrop-blur lg:hidden">
             <Dialog>
                 <DialogTrigger asChild>
-                    <Button className="w-full h-15 bg-green-700 hover:bg-green-600 justify-between shadow-md">
+                    <Button className="h-auto w-full justify-between py-2 shadow-md">
                         <div className="relative">
-                            <span className="absolute w-5 h-5 bottom-6 left-8 bg-white text-green-400 border-black rounded-full font-sm">
+                            <span className="absolute -right-2 -top-1 flex size-5 items-center justify-center rounded-full bg-background text-xs font-bold text-primary">
                                 {cart.itemCount}
                             </span>
-                            <ShoppingBasket size={40} />
+                            <ShoppingBasket className="size-8" aria-hidden />
                         </div>
                         <span className="text-xl">View Order</span>
                         <div className="flex flex-col">
@@ -30,7 +33,7 @@ const MobileCartBar = (props: Props) => {
                         </div>
                     </Button>
                 </DialogTrigger>
-                <DialogContent className="max-w-[625px] md:min-w-[700px] bg-gray-50">
+                <DialogContent className="max-w-[625px] md:min-w-[700px]">
                     <CartPanel {...props} className="mt-5" />
                 </DialogContent>
             </Dialog>

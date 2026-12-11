@@ -21,7 +21,7 @@ const AddressDetailsSection = ({ featureName = '' }: Props) => {
                 </div>
                 <div className="flex flex-row items-center justify-center gap-2 sm:text-sm">
                     <span>
-                        <MapPin className="text-green-500" />
+                        <MapPin className="text-primary" />
                     </span>
                     <label className="font-medium text-sm">
                         {featureName !== '' ? featureName : ctx?.featureName}
@@ -41,7 +41,7 @@ const AddressDetailsSection = ({ featureName = '' }: Props) => {
                                 <FormControl>
                                     <Input
                                         {...field}
-                                        className="bg-white"
+                                        className="bg-background"
                                         placeholder="Home or Work"
                                     />
                                 </FormControl>
@@ -62,7 +62,7 @@ const AddressDetailsSection = ({ featureName = '' }: Props) => {
                                 <FormControl>
                                     <Input
                                         {...field}
-                                        className="bg-white"
+                                        className="bg-background"
                                         placeholder="HDB, Condo, Landed"
                                     />
                                 </FormControl>
@@ -83,7 +83,7 @@ const AddressDetailsSection = ({ featureName = '' }: Props) => {
                                 <FormControl>
                                     <Input
                                         {...field}
-                                        className="bg-white"
+                                        className="bg-background"
                                         placeholder="Floor Number"
                                     />
                                 </FormControl>
@@ -102,7 +102,7 @@ const AddressDetailsSection = ({ featureName = '' }: Props) => {
                                 <FormControl>
                                     <Input
                                         {...field}
-                                        className="bg-white"
+                                        className="bg-background"
                                         placeholder="Unit Number"
                                     />
                                 </FormControl>
@@ -123,7 +123,7 @@ const AddressDetailsSection = ({ featureName = '' }: Props) => {
                                 <FormControl>
                                     <Input
                                         {...field}
-                                        className="bg-white"
+                                        className="bg-background"
                                         placeholder="Note to delivery, Meet me at Lobby"
                                     />
                                 </FormControl>

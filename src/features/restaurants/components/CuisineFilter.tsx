@@ -1,3 +1,4 @@
+import { cn } from '@/shared/lib/utils';
 import { cuisineList } from '../lib/cuisines';
 import { Label } from '@/shared/ui/label';
 import { ChevronDown, ChevronUp, Filter } from 'lucide-react';
@@ -43,14 +44,18 @@ const CuisineFilter = memo(
                                         <input
                                             id={`cuisine_${cuisine}`}
                                             type="checkbox"
-                                            className="hidden"
+                                            className="peer sr-only"
                                             value={cuisine}
                                             checked={isSelected}
                                             onChange={handleCuisinesChange}
                                         />
                                         <Label
                                             htmlFor={`cuisine_${cuisine}`}
-                                            className={`flex flex-1 items-center cursor-pointer rounded-full px-2 py-1 font-semibold ${isSelected ? 'border border-green-600 text-green-600' : 'border border-slate-400'}`}
+                                            className={cn(
+                                                'flex flex-1 cursor-pointer items-center rounded-full border px-3 py-1 font-semibold transition-colors hover:bg-accent peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2',
+                                                isSelected &&
+                                                    'border-primary bg-primary-soft text-primary-soft-foreground hover:bg-primary-soft',
+                                            )}
                                         >
                                             {cuisine}
                                         </Label>
@@ -61,7 +66,8 @@ const CuisineFilter = memo(
                     <div className="item-center flex flex-row justify-center">
                         <Button
                             onClick={onExpandedClick}
-                            className="bg-white-500 text-black hover:bg-green-600 hover:text-white max-w-[200px] mb-5"
+                            variant="ghost"
+                            className="mb-5 max-w-[200px]"
                         >
                             {isExpanded ? (
                                 <span className="flex flex-row items-center">

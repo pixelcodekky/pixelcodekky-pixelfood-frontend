@@ -5,6 +5,7 @@ import { LogIn, ShoppingCart } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useAppSelector } from '@/app/hooks';
 import { selectCartItemCount, selectCartRestaurantId } from '@/features/cart';
+import { ThemeToggle } from '@/shared/theme';
 
 const MainNav = () => {
     const { loginWithRedirect, isAuthenticated } = useAuth0();
@@ -21,10 +22,11 @@ const MainNav = () => {
     return (
         <>
             <span className="flex space-x-2 items-center">
+                <ThemeToggle />
                 {cartRestaurantId && cartItemCount > 0 && (
                     <Link to={`/detail/${cartRestaurantId}`} className="relative flex items-center">
-                        <ShoppingCart className="text-green-500" size={26} />
-                        <span className="absolute -top-2 -right-2 bg-green-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+                        <ShoppingCart className="text-primary" size={26} />
+                        <span className="absolute -top-2 -right-2 bg-primary text-primary-foreground text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
                             {cartItemCount}
                         </span>
                     </Link>
@@ -36,7 +38,7 @@ const MainNav = () => {
                 ) : (
                     <Button
                         variant="ghost"
-                        className="font-bold hover:text-green-500 hover:bg-white gap-2 items-center"
+                        className="font-bold hover:text-primary hover:bg-accent gap-2 items-center"
                         onClick={handleLogin}
                     >
                         <LogIn size={15} /> Log In

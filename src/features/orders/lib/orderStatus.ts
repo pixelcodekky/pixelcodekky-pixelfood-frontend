@@ -18,11 +18,11 @@ export const ORDER_STATUS: OrderStatusInfo[] = [
 export const getOrderStatusInfo = (status: OrderStatus): OrderStatusInfo =>
     ORDER_STATUS.find((s) => s.value === status) ?? ORDER_STATUS[0];
 
-/** Tailwind badge colours per status. */
+/** Badge colours per status (design tokens, so both themes work). */
 export const ORDER_STATUS_COLORS: Record<OrderStatus, string> = {
-    delivered: 'bg-green-100 text-green-700',
-    outForDelivery: 'bg-blue-100 text-blue-700',
-    inProgress: 'bg-orange-100 text-orange-700',
-    paid: 'bg-yellow-100 text-yellow-700',
-    placed: 'bg-gray-100 text-gray-600',
+    delivered: 'bg-success text-success-foreground',
+    outForDelivery: 'bg-primary-soft text-primary-soft-foreground',
+    inProgress: 'bg-warning text-warning-foreground',
+    paid: 'bg-warning/20 text-foreground',
+    placed: 'bg-muted text-muted-foreground',
 };

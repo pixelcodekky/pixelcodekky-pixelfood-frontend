@@ -59,8 +59,9 @@ const CheckoutButton = ({ restaurant }: Props) => {
     if (!isAuthenticated) {
         return (
             <Button
+                disabled={!canCheckout}
                 onClick={() => loginWithRedirect({ appState: { returnTo: pathname } })}
-                className="bg-green-500 flex-1"
+                className="flex-1"
             >
                 Log in to Check out
             </Button>
@@ -74,11 +75,11 @@ const CheckoutButton = ({ restaurant }: Props) => {
     return (
         <Dialog>
             <DialogTrigger asChild>
-                <Button disabled={!canCheckout} className="bg-green-500 flex-1">
+                <Button disabled={!canCheckout} className="flex-1">
                     Review address and Checkout
                 </Button>
             </DialogTrigger>
-            <DialogContent className="max-w-[625px] md:min-w-[700px] bg-gray-50">
+            <DialogContent className="max-w-[625px] md:min-w-[700px]">
                 <CheckoutDeliveryForm
                     currentUser={currentUser}
                     selectedAddress={selectedAddress}

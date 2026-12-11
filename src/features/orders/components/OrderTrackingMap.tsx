@@ -2,6 +2,7 @@ import { env } from '@/shared/config/env';
 import { useState, useEffect, useRef } from 'react';
 import Map, { Source, Layer, Marker, NavigationControl, MapRef } from 'react-map-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
+import { useThemedMapStyle } from '@/shared/theme';
 import Pin from '@/shared/components/map/Pin';
 import CurrentPin from '@/shared/components/map/CurrentPin';
 import { useAppSelector } from '@/app/hooks';
@@ -24,6 +25,7 @@ type RouteInfo = {
 
 const OrderTrackingMap = ({ restaurantCoords, deliveryCoords, restaurantName }: Props) => {
     const mapState = useAppSelector(MapViewSelector);
+    const themedMapStyle = useThemedMapStyle(mapState.mapStyle);
     const mapRef = useRef<MapRef>(null);
     const [routeData, setRouteData] = useState<GeoJSON.Feature | null>(null);
     const [routeInfo, setRouteInfo] = useState<RouteInfo | null>(null);
@@ -114,7 +116,7 @@ const OrderTrackingMap = ({ restaurantCoords, deliveryCoords, restaurantName }: 
                     zoom: 14,
                 }}
                 style={{ width: '100%', height: '100%' }}
-                mapStyle={mapState.mapStyle || 'mapbox://styles/mapbox/streets-v12'}
+                mapStyle={themedMapStyle}
                 mapboxAccessToken={TOKEN}
                 onLoad={handleMapLoad}
             >

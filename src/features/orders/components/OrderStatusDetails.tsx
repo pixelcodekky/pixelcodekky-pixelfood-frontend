@@ -20,7 +20,8 @@ const OrderStatusDetails = ({ order }: Props) => {
         <>
             <div className="flex flex-row items-center justify-center">
                 <Button
-                    className="bg-white text-green-500 hover:bg-green-500 hover:text-white flex items-center justify-center gap-1"
+                    variant="outline"
+                    className="flex items-center justify-center gap-1 text-primary"
                     onClick={() => setIsOpen(!isOpen)}
                 >
                     Order Details
@@ -37,14 +38,14 @@ const OrderStatusDetails = ({ order }: Props) => {
                 <div ref={ref}>
                     <div className="flex flex-col py-2">
                         <div className="flex flex-row items-center gap-1 text-sm">
-                            <MapPin size={18} className="text-green-500" />
+                            <MapPin size={18} className="text-primary" />
                             <span className="font-medium">Order From</span>
                         </div>
                         <span>{order.restaurant.restaurantName}</span>
                     </div>
                     <div className="flex flex-col">
                         <div className="flex flex-row items-center gap-1 text-sm">
-                            <MapPin size={18} className="text-red-500" />
+                            <MapPin size={18} className="text-destructive" />
                             <span className="font-medium">Deliver to</span>
                         </div>
                         <div className="flex flex-col gap-2">

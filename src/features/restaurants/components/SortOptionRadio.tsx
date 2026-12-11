@@ -48,15 +48,15 @@ const SortOptionRadio = ({ onChange, sortOption }: Props) => {
                             return (
                                 <div
                                     key={opt.value}
-                                    className="flex py-1 items-center space-x-2 hover:text-green-500"
+                                    className="flex py-1 items-center space-x-2 hover:text-primary"
                                 >
                                     <RadioGroupItem
-                                        className={`${isSelected ? 'border-green-500 border-2' : ''}`}
+                                        className={`${isSelected ? 'border-primary border-2' : ''}`}
                                         value={opt.value}
                                         id={`${idx}_${opt.value}`}
                                     />
                                     <Label
-                                        className={` ${isSelected ? 'text-green-500 font-bold' : ''}`}
+                                        className={` ${isSelected ? 'text-primary font-bold' : ''}`}
                                         htmlFor={`${idx}_${opt.value}`}
                                     >
                                         {opt.label}

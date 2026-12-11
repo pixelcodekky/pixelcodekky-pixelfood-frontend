@@ -17,7 +17,7 @@ const AddressListPage = () => {
                 </div>
                 <div className="flex flex-row-reverse m-5">
                     <Button
-                        className="flex flex-row justify-center items-center gap-1 bg-green-600 hover:bg-green-500 hover:text-white"
+                        className="flex flex-row justify-center items-center gap-1"
                         onClick={() => {
                             navigate({
                                 pathname: '/address',
@@ -35,7 +35,7 @@ const AddressListPage = () => {
                     getAddress?.map((data) => (
                         <div
                             key={data._id}
-                            className="w-full lg:w-1/2 space-y-3 bg-white border p-5 rounded-lg shadow-lg"
+                            className="w-full lg:w-1/2 space-y-3 bg-card border p-5 rounded-lg shadow-sm"
                         >
                             <div className={`flex flex-row justify-between`}>
                                 <label>{data.addressName}</label>
@@ -45,17 +45,17 @@ const AddressListPage = () => {
                                         aria-label={`Remove ${data.addressName}`}
                                         onClick={() => removeUserAddress(data._id)}
                                     >
-                                        <Trash className="text-red-500 hover:text-red-600 cursor-pointer" />
+                                        <Trash className="text-destructive hover:text-destructive cursor-pointer" />
                                     </button>
                                     <Link
                                         to={`/address/${data._id}`}
                                         aria-label={`Edit ${data.addressName}`}
                                     >
-                                        <Edit className="cursor-pointer hover:text-green-500" />
+                                        <Edit className="cursor-pointer hover:text-primary" />
                                     </Link>
                                 </div>
                             </div>
-                            <div className={`flex flex-col text-gray-500`}>
+                            <div className={`flex flex-col text-muted-foreground`}>
                                 <span className="text-sm">{data.fullName}</span>
                                 <label className="text-sm">Note: {data.deliveryInstruction}</label>
                             </div>

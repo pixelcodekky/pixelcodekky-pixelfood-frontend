@@ -20,11 +20,11 @@ const MenuSection = () => {
             </div>
             <Button
                 type="button"
-                className="bg-white-500 hover:bg-green-100"
+                className=" hover:bg-primary-soft"
                 onClick={() => append({ name: '', price: 0 })}
                 aria-label="Add menu item"
             >
-                <Plus className="text-green-600"></Plus>
+                <Plus className="text-primary"></Plus>
             </Button>
             <FormField
                 control={control}

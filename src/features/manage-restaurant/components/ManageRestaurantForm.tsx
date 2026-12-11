@@ -46,7 +46,7 @@ const ManageRestaurantForm = ({ restaurant, onSave, isLoading }: Props) => {
             <Form {...form}>
                 <form
                     onSubmit={form.handleSubmit(onSubmit, onInvalid)}
-                    className="space-y-4 bg-gray-50 rounded-lg md:p-10"
+                    className="space-y-4 bg-muted rounded-lg md:p-10"
                 >
                     <DetailsSection />
                     <Separator />
@@ -55,13 +55,7 @@ const ManageRestaurantForm = ({ restaurant, onSave, isLoading }: Props) => {
                     <MenuSection />
                     <Separator />
                     <ImageSection />
-                    {isLoading ? (
-                        <LoadingButton />
-                    ) : (
-                        <Button type="submit" className="bg-green-600">
-                            Submit
-                        </Button>
-                    )}
+                    {isLoading ? <LoadingButton /> : <Button type="submit">Submit</Button>}
                 </form>
             </Form>
         </>

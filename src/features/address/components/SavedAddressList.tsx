@@ -32,38 +32,40 @@ const SavedAddressList = ({ className, handler, asAbsoluteClass = true }: Props)
     return (
         <>
             <div
-                className={`flex flex-col ${asAbsoluteClass ? 'z-9 absolute' : ''} w-full rounded-lg shadow-xl bg-zinc-100 ${className ? className : ''} `}
+                className={`flex flex-col ${asAbsoluteClass ? 'z-9 absolute' : ''} w-full rounded-lg border bg-popover text-popover-foreground shadow-md ${className ? className : ''} `}
             >
                 <ul className="flex flex-col rounded-lg overflow-y-auto transition ease-in-out delay-150">
                     <li
                         key="header"
-                        className={`flex flex-col p-1 gap-2 min-h-7 border-l-gray-300 text-sm bg-slate-300`}
+                        className={`flex flex-col p-1 gap-2 min-h-7 border-l-border text-sm bg-muted`}
                     >
                         Saved Address
                     </li>
                     {getLoading ? (
                         <li key="loading">
                             <div className="w-full flex flex-col">
-                                <div className="flex flex-row p-4 gap-2 z-10 min-h-10 w-full rounded-lg shadow-xl bg-zinc-100">
+                                <div className="flex flex-row p-4 gap-2 z-10 min-h-10 w-full rounded-lg border bg-popover text-popover-foreground shadow-md">
                                     <span className="animate-bounce"> Loading...</span>
                                 </div>
                             </div>
                         </li>
                     ) : (getAddress?.length ?? 0) > 0 ? (
                         getAddress?.map((data) => (
-                            <li
-                                key={data._id}
-                                className="flex flex-row p-2 gap-2 min-h-10 border-l-gray-300 text-left cursor-pointer hover:bg-green-200"
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                    handleSavedAddress(data);
-                                }}
-                            >
-                                <MapPin />
-                                <div className="flex flex-col">
-                                    <span>{data.addressName}</span>
-                                    <span>{data.fullName}</span>
-                                </div>
+                            <li key={data._id}>
+                                <button
+                                    type="button"
+                                    className="flex min-h-10 w-full flex-row gap-2 p-2 text-left transition-colors hover:bg-primary-soft focus-visible:bg-primary-soft focus-visible:outline-none"
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        handleSavedAddress(data);
+                                    }}
+                                >
+                                    <MapPin className="shrink-0 text-primary" aria-hidden />
+                                    <div className="flex flex-col">
+                                        <span>{data.addressName}</span>
+                                        <span>{data.fullName}</span>
+                                    </div>
+                                </button>
                             </li>
                         ))
                     ) : (
@@ -71,7 +73,7 @@ const SavedAddressList = ({ className, handler, asAbsoluteClass = true }: Props)
                             <div className="w-full flex flex-col relative p-2">
                                 <span>
                                     No Address Found. Go to{' '}
-                                    <Link to={`/address_list`} className="text-green-600">
+                                    <Link to={`/address_list`} className="text-primary">
                                         Address Page
                                     </Link>{' '}
                                     to add new.

@@ -60,7 +60,7 @@ export const UserProfileForm = ({
                                 <FormItem>
                                     <FormLabel>Country</FormLabel>
                                     <FormControl>
-                                        <Input {...field} className="bg-white" />
+                                        <Input {...field} className="bg-background" />
                                     </FormControl>
                                     <FormMessage />
                                 </FormItem>
@@ -73,7 +73,7 @@ export const UserProfileForm = ({
                                 <FormItem>
                                     <FormLabel>City</FormLabel>
                                     <FormControl>
-                                        <Input {...field} className="bg-white" />
+                                        <Input {...field} className="bg-background" />
                                     </FormControl>
                                     <FormMessage />
                                 </FormItem>
@@ -88,7 +88,7 @@ export const UserProfileForm = ({
                                 <FormItem className="flex-1">
                                     <FormLabel>Address</FormLabel>
                                     <FormControl>
-                                        <Input {...field} className="bg-white" />
+                                        <Input {...field} className="bg-background" />
                                     </FormControl>
                                     <FormMessage />
                                 </FormItem>
@@ -100,12 +100,7 @@ export const UserProfileForm = ({
                         {isLoading ? (
                             <LoadingButton />
                         ) : (
-                            <Button
-                                type="submit"
-                                className="bg-green-500 hover:bg-white hover:text-black"
-                            >
-                                {buttonText}
-                            </Button>
+                            <Button type="submit">{buttonText}</Button>
                         )}
                     </div>
                 </form>

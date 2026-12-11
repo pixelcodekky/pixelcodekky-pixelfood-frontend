@@ -1,36 +1,56 @@
-import { Input } from '@/shared/ui/input';
-import { CircleMinus, CirclePlus, TrashIcon } from 'lucide-react';
+import { Minus, Plus, Trash2 } from 'lucide-react';
+import { Button } from '@/shared/ui/button';
+import { cn } from '@/shared/lib/utils';
 
 type Props = {
+    /** Item name, used in the buttons' accessible names ("Add one Laksa"). */
+    itemName: string;
     addquantity: () => void;
     minusquantity: () => void;
     qty: number;
+    className?: string;
 };
 
-export const QuantityButton = ({ addquantity, minusquantity, qty = 0 }: Props) => {
-    return (
-        <div className={`flex items-center ${qty === 0 ? '' : 'bg-white'} rounded-lg h-7`}>
-            <button
-                className={`font-bold hover:text-red-500 hover:pointer
-                    ${qty === 0 ? 'hidden' : 'block'}
-                    `}
-                disabled={qty === 0 ? true : false}
-                onClick={minusquantity}
-            >
-                {qty === 1 ? <TrashIcon className="text-red-500" /> : <CircleMinus />}
-            </button>
-            {qty > 0 ? (
-                <Input
-                    value={qty}
-                    className="w-10 text-center border-none border-gray-300 rounded-md px-3 py-1 disabled transition duration-5500 ease-in-out transform"
-                />
-            ) : null}
-
-            <button onClick={addquantity}>
-                <CirclePlus
-                    className={`font-bold hover:text-green-500 ${qty === 0 ? 'rounded-full text-black-400 bg-white' : ''} `}
-                />
-            </button>
-        </div>
-    );
-};
+/** Add / remove stepper for a menu item. Shows only "+" until the item is in the cart. */
+export const QuantityButton = ({
+    itemName,
+    addquantity,
+    minusquantity,
+    qty = 0,
+    className,
+}: Props) => (
+    <div
+        className={cn(
+            'inline-flex items-center gap-1 rounded-full',
+            qty > 0 && 'border bg-card p-0.5 shadow-sm',
+            className,
+        )}
+    >
+        {qty > 0 && (
+            <>
+                <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    className="rounded-full hover:bg-destructive/10 hover:text-destructive"
+                    aria-label={`Remove one ${itemName}`}
+                    onClick={minusquantity}
+                >
+                    {qty === 1 ? <Trash2 className="size-4" /> : <Minus className="size-4" />}
+                </Button>
+                <span className="min-w-6 text-center font-semibold tabular-nums" aria-live="polite">
+                    {qty}
+                </span>
+            </>
+        )}
+        <Button
+            type="button"
+            size="icon"
+            className="rounded-full shadow-sm"
+            aria-label={`Add one ${itemName}`}
+            onClick={addquantity}
+        >
+            <Plus className="size-4" />
+        </Button>
+    </div>
+);

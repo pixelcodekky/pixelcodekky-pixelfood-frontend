@@ -20,7 +20,7 @@ const CheckoutDeliveryAddress = () => {
                             <FormControl>
                                 <Input
                                     {...field}
-                                    className="bg-white"
+                                    className="bg-background"
                                     placeholder="HDB, Condo, Landed"
                                 />
                             </FormControl>
@@ -39,7 +39,11 @@ const CheckoutDeliveryAddress = () => {
                                 <FormMessage />
                             </div>
                             <FormControl>
-                                <Input {...field} className="bg-white" placeholder="Floor Number" />
+                                <Input
+                                    {...field}
+                                    className="bg-background"
+                                    placeholder="Floor Number"
+                                />
                             </FormControl>
                         </FormItem>
                     )}
@@ -54,7 +58,11 @@ const CheckoutDeliveryAddress = () => {
                                 <FormMessage />
                             </div>
                             <FormControl>
-                                <Input {...field} className="bg-white" placeholder="Unit Number" />
+                                <Input
+                                    {...field}
+                                    className="bg-background"
+                                    placeholder="Unit Number"
+                                />
                             </FormControl>
                         </FormItem>
                     )}
@@ -73,7 +81,7 @@ const CheckoutDeliveryAddress = () => {
                             <FormControl>
                                 <Input
                                     {...field}
-                                    className="bg-white"
+                                    className="bg-background"
                                     placeholder="Note to delivery, Meet me at Lobby"
                                 />
                             </FormControl>
