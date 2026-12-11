@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
+import { FieldErrors, useForm } from 'react-hook-form';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { LoadingButton } from '@/components/LoadingButton';
@@ -45,7 +45,7 @@ export const UserProfileForm = ({ onSave, isLoading, currentUser,title = "Profil
         form.reset(currentUser);
     },[currentUser, form]);
 
-    const onInvalid = (errors: any) => {
+    const onInvalid = (errors: FieldErrors<UserFormData>) => {
         console.log(errors);
         toast.error(`Something went wrong, please try again.`);
     }

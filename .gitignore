@@ -31,3 +31,6 @@ dist-ssr
 # Claude Code (personal)
 CLAUDE.local.md
 .claude/settings.local.json
+
+# Playwright MCP session output
+.playwright-mcp/

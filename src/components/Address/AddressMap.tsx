@@ -56,18 +56,24 @@ const AddressMap = ({ customClass, BackButton = true }: Props) => {
         locateMeCoord.lat.toString()
     );
 
+    // Stable useState setters from AddressPage; depending on the whole ctx object would loop.
+    const setCtxCoords = ctx?.setCoords;
+    const setCtxFeatureName = ctx?.setFeatureName;
+
     useEffect(() => {
         mapRef.current?.flyTo({ center: [locateMeCoord.lng, locateMeCoord.lat], zoom: 17 });
+    }, [locateMeCoord]);
 
+    useEffect(() => {
         if (locateMeCoord.lat !== 0 && locateMeCoord.lng !== 0 && geocodeReverse) {
             const coords = geocodeReverse.payload;
             if (coords.length > 0) {
                 setSelectedAddress(coords[0].properties.full_address);
-                ctx?.setCoords(locateMeCoord);
-                ctx?.setFeatureName(coords[0].properties.full_address);
+                setCtxCoords?.(locateMeCoord);
+                setCtxFeatureName?.(coords[0].properties.full_address);
             }
         }
-    }, [locateMeCoord]);
+    }, [locateMeCoord, geocodeReverse, setCtxCoords, setCtxFeatureName]);
 
     const handleSearchSubmit = () => {
         if (selectedResult.full_value !== '') {

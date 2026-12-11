@@ -10,12 +10,14 @@ const pinStyle = {
   stroke: 'none'
 };
 
-function Pin({size = 32}) {
+type Props = { size?: number };
+
+const Pin = React.memo(function Pin({ size = 32 }: Props) {
   return (
     <svg height={size} viewBox="0 0 24 24" style={pinStyle}>
       <path d={ICON} />
     </svg>
   );
-}
+});
 
-export default React.memo(Pin);
+export default Pin;

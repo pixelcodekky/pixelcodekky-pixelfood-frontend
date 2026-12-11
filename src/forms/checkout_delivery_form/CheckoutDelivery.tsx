@@ -1,6 +1,6 @@
 import { User, UserAddress } from '@/types';
 import { CheckoutAddressFormData, CheckoutAddressFormSchema } from '@/common/FormSchemas';
-import { useForm } from 'react-hook-form';
+import { FieldErrors, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
 import { Form } from '@/components/ui/form';
@@ -39,7 +39,7 @@ const CheckoutDelivery = ({currentUser, selectedAddress, onSave, isLoading, butt
         onSave(formJson);
     }
 
-    const onInvalid = (error :any) => {
+    const onInvalid = (error: FieldErrors<CheckoutAddressFormData>) => {
         console.log(error);
         toast.error(`Something went wrong, please try again.`);
     }

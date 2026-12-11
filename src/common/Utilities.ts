@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 
 
 type Timer = ReturnType<typeof setTimeout>;
-type handler = (...args: any[]) => void;
+type handler = (...args: never[]) => void;
 
 //Function Debounce
 export const useDebounce = <Func extends handler> (
@@ -14,7 +14,7 @@ export const useDebounce = <Func extends handler> (
     const [isLoading, setIsLoading] = useState(false);
     const timerRef = useRef<Timer | undefined>(timer);
 
-    const debounceFunction = ((...args) => {
+    const debounceFunction = ((...args: Parameters<Func>) => {
         setIsLoading(true);
         clearTimeout(timerRef.current);
         const newTimer = setTimeout(() => {

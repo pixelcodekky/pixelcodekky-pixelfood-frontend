@@ -80,7 +80,7 @@ const EditLocationMap = ({ customClass }: Props) => {
                 setSelectedResult(result);
             }
         }
-    }, [locateMeCoord, geocodeReverse]);
+    }, [locateMeCoord, geocodeReverse, setSelectedResult]);
 
     const handleSearchSelected = (result: SearchResultType) => {
         onSelect(result);

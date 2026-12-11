@@ -1,28 +1,17 @@
 import { useGetUserAddress, useRemoveAddress } from '@/api/MyAddressApi';
 import { Button } from '@/components/ui/button';
 import { Edit, Plus, Trash } from 'lucide-react';
-import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 const AddressListPage = () => {
     const navigate = useNavigate();
     const {getAddress, isLoading: getLoading, refetch: refetchAddress} = useGetUserAddress();
-    const [removeId, setRemoveId] = useState("");
     const {removeUserAddress} = useRemoveAddress();
 
-    useEffect(() => {
-        const load = async () => {
-            if(removeId !== undefined && removeId !== ""){
-                await removeUserAddress(removeId);
-                refetchAddress();
-            }
-        }
-        
-        load();
-    },[removeId]);
-
+    // `removeUserAddress` is react-query's `mutate` (returns void), so refetch in onSuccess
+    // to run only after the delete has completed.
     const handleRemove = (Id: string) => {
-        setRemoveId(Id);
+        removeUserAddress(Id, { onSuccess: () => refetchAddress() });
     }
 
     return (
@@ -35,7 +24,6 @@ const AddressListPage = () => {
                     <Button
                         className='flex flex-row justify-center items-center gap-1 bg-green-600 hover:bg-green-500 hover:text-white'
                         onClick={() => {
-                            setRemoveId("");
                             navigate({
                                 pathname: '/address',
                             })

@@ -4,7 +4,7 @@ import AddressDetails from "@/forms/address_form/AddressDetails";
 import { useAppSelector } from "@/statemgmt/hooks";
 import { MapViewSelector } from "@/statemgmt/map/MapViewSlice";
 import { UserAddress } from "@/types";
-import { createContext, useEffect, useState } from "react";
+import { createContext, useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 const initialUserAddress = {
@@ -40,9 +40,9 @@ interface IAddressContext {
 
 export const AddressContext = createContext<IAddressContext | undefined>({
     coords: { lat: 0, lng: 0 },
-    setCoords: (_newstate: Coordinate) => {},
-    setNextPage: (_value: boolean) => {},
-    setFeatureName: (_value: string) => {},
+    setCoords: () => {},
+    setNextPage: () => {},
+    setFeatureName: () => {},
     featureName: "",
     selectedUserAddress: {
         _id: '',
@@ -77,6 +77,11 @@ const AddressPage = () => {
     const {isLoading: updateLoading, isSuccess: updateSuccess, updateAddress} = useUpdateAddress();
     const [nextpage, setNextPage] = useState<boolean>(false);
 
+    // Latest map centre without making it an effect dependency: `initialCoords` is a new
+    // object every render, so depending on it directly would re-run (and reset) every render.
+    const initialCoordsRef = useRef(initialCoords);
+    initialCoordsRef.current = initialCoords;
+
     useEffect(() => {
         const load = async () => {
             if(Id !== undefined && Id !== ""){
@@ -88,13 +93,13 @@ const AddressPage = () => {
                 }
             }else{
                 setSelectedUserAddress(initialUserAddress);
-                setCoords(initialCoords);
+                setCoords(initialCoordsRef.current);
                 setFeatureName("");
                 setNextPage(false);
             }
         }
         load();
-    },[Id, getAddress]);
+    },[Id, getAddress, getLoading]);
 
     useEffect(() => {
         const load = async () => {
@@ -110,7 +115,7 @@ const AddressPage = () => {
         }
 
         load();
-    },[addSuccess, updateSuccess])
+    },[addSuccess, updateSuccess, navigate])
 
     const RenderLoading = () => {
         return (

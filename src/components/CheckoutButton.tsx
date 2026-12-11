@@ -45,7 +45,7 @@ const CheckoutButton = ({onCheckout, disabled, isLoading}: Props) => {
         const objaddress = getAddress?.find(x => x.fullName === profileState.full_value);
         if(objaddress !== undefined)
             setSelectedAddress(objaddress);
-    }, [getAddress]);
+    }, [getAddress, profileState.full_value]);
 
     const onLogin = async () => {
         await loginWithRedirect({

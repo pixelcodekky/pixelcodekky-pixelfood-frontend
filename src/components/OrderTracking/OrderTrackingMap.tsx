@@ -24,15 +24,17 @@ type RouteInfo = {
 const OrderTrackingMap = ({ restaurantCoords, deliveryCoords, restaurantName }: Props) => {
     const mapState = useAppSelector(MapViewSelector);
     const mapRef = useRef<MapRef>(null);
-    const [routeData, setRouteData] = useState<object | null>(null);
+    const [routeData, setRouteData] = useState<GeoJSON.Feature | null>(null);
     const [routeInfo, setRouteInfo] = useState<RouteInfo | null>(null);
+
+    // Primitive deps so the route refetches only when the coordinates actually change
+    const [rLng, rLat] = restaurantCoords;
+    const dLng = deliveryCoords?.[0];
+    const dLat = deliveryCoords?.[1];
 
     // Fetch route from Mapbox Directions API
     useEffect(() => {
-        if (!deliveryCoords) return;
-
-        const [rLng, rLat] = restaurantCoords;
-        const [dLng, dLat] = deliveryCoords;
+        if (dLng === undefined || dLat === undefined) return;
 
         const fetchRoute = async () => {
             try {
@@ -54,7 +56,7 @@ const OrderTrackingMap = ({ restaurantCoords, deliveryCoords, restaurantName }: 
         };
 
         fetchRoute();
-    }, [restaurantCoords[0], restaurantCoords[1], deliveryCoords?.[0], deliveryCoords?.[1]]);
+    }, [rLng, rLat, dLng, dLat]);
 
     // Fit map bounds to show both markers once map loads
     const handleMapLoad = () => {
@@ -128,7 +130,7 @@ const OrderTrackingMap = ({ restaurantCoords, deliveryCoords, restaurantName }: 
 
                 {/* Route line */}
                 {routeData && (
-                    <Source type="geojson" data={routeData as any}>
+                    <Source type="geojson" data={routeData}>
                         <Layer
                             id="route-line"
                             type="line"

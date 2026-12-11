@@ -6,7 +6,7 @@ import { Form } from '@/components/ui/form'
 import { AddressContext } from '@/pages/Address/AddressPage'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useContext } from 'react'
-import { useForm } from 'react-hook-form'
+import { FieldErrors, useForm } from 'react-hook-form'
 import { toast } from 'sonner'
 
 type Props = {
@@ -70,7 +70,7 @@ const AddressDetails = ({onSave, isLoading, customClass}:Props) => {
        
     }
 
-    const onInvalid = (error :any) => {
+    const onInvalid = (error: FieldErrors<AddressDetailsFormData>) => {
         console.log(error);
         toast.error(`Something went wrong, please try again.`);
     }

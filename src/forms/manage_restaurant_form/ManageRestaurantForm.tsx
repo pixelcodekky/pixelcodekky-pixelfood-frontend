@@ -1,6 +1,6 @@
 import { Form } from '@/components/ui/form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
+import { FieldErrors, useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { LoadingButton } from '@/components/LoadingButton';
 import { Button } from '@/components/ui/button';
@@ -81,7 +81,7 @@ const ManageRestaurantForm = ({ restaurant ,onSave, isLoading }: Props ) => {
 
         form.reset(restaurantMap);
 
-    },[restaurant]);
+    },[restaurant, form]);
 
     const onSubmit = (formDataJson: RestaurantFormData) => {
         const formData = new FormData();
@@ -116,7 +116,7 @@ const ManageRestaurantForm = ({ restaurant ,onSave, isLoading }: Props ) => {
         onSave(formData);
       };
 
-      const onInvalid = (errors: any) => {
+      const onInvalid = (errors: FieldErrors<RestaurantFormData>) => {
         console.log(errors);
         toast.error(`Something went wrong, please try again.`);
       }
