@@ -8,12 +8,12 @@ import { LucideTruck, MapPinned, Search, SquareMousePointer } from 'lucide-react
 import { Separator } from '@/components/ui/separator';
 import { useState } from 'react';
 import {
-    SavedAddressList,
     SearchBarGeolocation,
     SearchResultList,
     setProfile,
     useGeocodingSearch,
 } from '@/features/location';
+import { SavedAddressList } from '@/features/address';
 import { useDispatch } from 'react-redux';
 
 export const HomePage = () => {

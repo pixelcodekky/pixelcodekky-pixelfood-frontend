@@ -11,9 +11,10 @@ import Map, {
 import 'mapbox-gl/dist/mapbox-gl.css';
 import { useDispatch } from 'react-redux';
 import { Restaurant, SearchState } from '@/types';
-import { MapViewSelector, setViewport } from '../mapViewSlice';
+import { MapViewSelector, setViewport } from '@/features/location';
 import { useAppSelector } from '@/statemgmt/hooks';
-import { SearchResultCard, useSearchRestaurants } from '@/features/restaurants';
+import SearchResultCard from '../SearchResultCard';
+import { useSearchRestaurants } from '../../api/useRestaurantApi';
 import CurrentPin from '@/shared/components/map/CurrentPin';
 import Pin from '@/shared/components/map/Pin';
 

@@ -1,5 +1,3 @@
-import { RestaurantSearchResponse, SearchResultType } from '@/types';
-
 /** Great-circle distance in km between two [lon, lat] points. */
 export const haversineDistance = (
     pointAlonlat: [number, number],
@@ -25,35 +23,27 @@ export const haversineDistance = (
     return R * c; // Distance in kilometer
 };
 
-export const calculateDistanceHelper = (
-    profile: SearchResultType,
-    restaurants?: RestaurantSearchResponse,
-): RestaurantSearchResponse => {
-    const results: RestaurantSearchResponse = {
-        data: [],
-        pagination: {
-            total: 0,
-            page: 0,
-            pages: 0,
-        },
-    };
-    if (profile.full_value !== '' && restaurants !== undefined && restaurants.data.length > 0) {
-        const pointA: [number, number] = [profile.lng, profile.lat];
-        for (const restaurant of restaurants.data) {
-            const tmpRestaurant = { ...restaurant };
-            if (tmpRestaurant.address !== undefined) {
-                const pointB: [number, number] = [
-                    tmpRestaurant.address.lon,
-                    tmpRestaurant.address.lat,
-                ];
-                const distance = haversineDistance(pointA, pointB);
+type Located = { address?: { lat: number; lon: number }; distance?: number };
+type Pagination = { total: number; page: number; pages: number };
+type Origin = { full_value: string; lat: number; lng: number };
 
-                tmpRestaurant.distance = distance;
-                results.data.push(tmpRestaurant);
-            }
-        }
-        results.pagination = restaurants.pagination;
+/**
+ * Adds `distance` (km from `origin`) to every item that has an address; items without one are
+ * dropped. Returns an empty page when there is no origin or no items. Inputs are not mutated.
+ */
+export const calculateDistanceHelper = <T extends Located>(
+    origin: Origin,
+    list?: { data: T[]; pagination: Pagination },
+): { data: T[]; pagination: Pagination } => {
+    if (origin.full_value === '' || !list || list.data.length === 0) {
+        return { data: [], pagination: { total: 0, page: 0, pages: 0 } };
     }
-
-    return results;
+    const from: [number, number] = [origin.lng, origin.lat];
+    const data = list.data
+        .filter((item) => item.address !== undefined)
+        .map((item) => ({
+            ...item,
+            distance: haversineDistance(from, [item.address!.lon, item.address!.lat]),
+        }));
+    return { data, pagination: list.pagination };
 };

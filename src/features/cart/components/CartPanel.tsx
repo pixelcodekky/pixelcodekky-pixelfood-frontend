@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
 import { Card, CardFooter } from '@/components/ui/card';
-import type { Restaurant } from '@/types';
+import type { CartRestaurant } from '../types';
 import OrderSummary from './OrderSummary';
 
 export type CartPanelProps = {
-    restaurant: Restaurant;
+    restaurant: CartRestaurant;
     /**
      * The checkout control shown under the summary (e.g. checkout's `<CheckoutButton />`).
      * A slot keeps the cart independent of the checkout feature.

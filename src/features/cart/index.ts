@@ -6,4 +6,4 @@ export { formatSGD } from '@/shared/lib/money';
 export { default as CartPanel } from './components/CartPanel';
 export { default as MobileCartBar } from './components/MobileCartBar';
 export { default as ReplaceCartDialog } from './components/ReplaceCartDialog';
-export type { CartItem, CartState, CartTotals } from './types';
+export type { CartItem, CartMenuItem, CartRestaurant, CartState, CartTotals } from './types';

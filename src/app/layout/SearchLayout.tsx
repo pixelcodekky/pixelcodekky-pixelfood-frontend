@@ -1,9 +1,9 @@
 import { Footer } from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
 import { Hero } from '@/components/layout/Hero';
-import EditLocation from '../components/EditLocation';
 import { useAppSelector } from '@/statemgmt/hooks';
-import { EditLocationSelector, setIsEdit } from '../editLocationSlice';
+import { SavedAddressList } from '@/features/address';
+import { EditLocation, EditLocationSelector, setIsEdit } from '@/features/location';
 import { useDispatch } from 'react-redux';
 
 type Props = {
@@ -30,7 +30,15 @@ const SearchLayout = ({ children, showHero = false }: Props) => {
                         className="flex justify-center pt-24 px-4"
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <EditLocation />
+                        <EditLocation
+                            renderSavedAddresses={(onSelect) => (
+                                <SavedAddressList
+                                    className="block"
+                                    handler={onSelect}
+                                    asAbsoluteClass={false}
+                                />
+                            )}
+                        />
                     </div>
                 </div>
             )}

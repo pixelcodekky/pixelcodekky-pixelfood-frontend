@@ -1,7 +1,6 @@
 import { useCallback, useMemo } from 'react';
 import { env } from '@/shared/config/env';
 import { useAppDispatch, useAppSelector } from '@/statemgmt/hooks';
-import type { MenuItem } from '@/types';
 import {
     addItem,
     clearCart,
@@ -12,6 +11,7 @@ import {
     selectCartRestaurantId,
 } from '../cartSlice';
 import { getCartTotals } from '../lib/cartTotals';
+import type { CartMenuItem } from '../types';
 
 /** The one way components read and change the cart. */
 export const useCart = () => {
@@ -40,7 +40,7 @@ export const useCart = () => {
             quantityOf,
             belongsToOtherRestaurant,
             totals: (deliveryCents: number) => getCartTotals(items, deliveryCents, env.gstPercent),
-            add: (forRestaurantId: string, menuItem: MenuItem) =>
+            add: (forRestaurantId: string, menuItem: CartMenuItem) =>
                 dispatch(
                     addItem({
                         restaurantId: forRestaurantId,

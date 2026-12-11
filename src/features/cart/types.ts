@@ -12,6 +12,12 @@ export type CartState = {
     items: CartItem[];
 };
 
+/** What the cart needs from a restaurant (kept structural so the cart never imports restaurants). */
+export type CartRestaurant = { deliveryPrice: number };
+
+/** What the cart needs from a menu item. */
+export type CartMenuItem = { _id: string; name: string; price: number };
+
 export type CartTotals = {
     subtotalCents: number;
     deliveryCents: number;

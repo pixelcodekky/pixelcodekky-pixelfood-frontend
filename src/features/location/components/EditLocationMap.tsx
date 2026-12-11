@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { env } from '@/shared/config/env';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Map, { Marker, ViewStateChangeEvent, MapRef } from 'react-map-gl';
@@ -15,7 +16,6 @@ import { useGeocodingSearch } from '../hooks/useGeocodingSearch';
 import CurrentPin from '@/shared/components/map/CurrentPin';
 import { setProfile } from '../deliveryLocationSlice';
 import { setIsEdit } from '../editLocationSlice';
-import SavedAddressList from './SavedAddressList';
 import { useAuth0 } from '@auth0/auth0-react';
 
 const TOKEN = env.mapboxToken;
@@ -25,11 +25,15 @@ interface Coordinate {
     lng: number;
 }
 
+/** Renders the user's saved addresses; called with the handler that picks one. */
+export type RenderSavedAddresses = (onSelect: (result: SearchResultType) => void) => ReactNode;
+
 type Props = {
+    renderSavedAddresses?: RenderSavedAddresses;
     customClass: string;
 };
 
-const EditLocationMap = ({ customClass }: Props) => {
+const EditLocationMap = ({ customClass, renderSavedAddresses }: Props) => {
     const { isAuthenticated } = useAuth0();
     const dispatch = useDispatch();
     const navigate = useNavigate();
@@ -221,13 +225,11 @@ const EditLocationMap = ({ customClass }: Props) => {
                                 <label className="font-medium">{selectedAddress}</label>
                             </div>
                         )}
-                        <div className="w-full flex flex-row animate-fadeIn">
-                            <SavedAddressList
-                                className="block"
-                                handler={handleSearchSelected}
-                                asAbsoluteClass={false}
-                            />
-                        </div>
+                        {renderSavedAddresses && (
+                            <div className="w-full flex flex-row animate-fadeIn">
+                                {renderSavedAddresses(handleSearchSelected)}
+                            </div>
+                        )}
                     </div>
                 )}
 

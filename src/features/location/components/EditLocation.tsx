@@ -1,9 +1,13 @@
 import { X } from 'lucide-react';
 import { useDispatch } from 'react-redux';
 import { setIsEdit } from '../editLocationSlice';
-import EditLocationMap from './EditLocationMap';
+import EditLocationMap, { type RenderSavedAddresses } from './EditLocationMap';
 
-const EditLocation = () => {
+type Props = {
+    renderSavedAddresses?: RenderSavedAddresses;
+};
+
+const EditLocation = ({ renderSavedAddresses }: Props) => {
     const dispatch = useDispatch();
 
     const handleClose = () => {
@@ -23,7 +27,10 @@ const EditLocation = () => {
                 </button>
             </div>
             <div className="flex flex-col animate-model-zoom">
-                <EditLocationMap customClass="h-[360px] w-full" />
+                <EditLocationMap
+                    customClass="h-[360px] w-full"
+                    renderSavedAddresses={renderSavedAddresses}
+                />
             </div>
         </div>
     );

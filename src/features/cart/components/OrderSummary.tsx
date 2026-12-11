@@ -2,12 +2,12 @@ import { Trash } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
-import type { Restaurant } from '@/types';
+import type { CartRestaurant } from '../types';
 import { useCart } from '../hooks/useCart';
 import { formatSGD } from '@/shared/lib/money';
 
 type Props = {
-    restaurant: Restaurant;
+    restaurant: CartRestaurant;
 };
 
 const OrderSummary = ({ restaurant }: Props) => {

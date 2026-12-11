@@ -4,7 +4,7 @@ import { FilterIcon, Layers, List } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { MapFilter } from './MapFilter';
 import { useDispatch } from 'react-redux';
-import { MapViewSelector, setMapStyle } from '../mapViewSlice';
+import { MapViewSelector, setMapStyle } from '@/features/location';
 import { useAppSelector } from '@/statemgmt/hooks';
 
 type Props = {

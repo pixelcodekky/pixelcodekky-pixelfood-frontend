@@ -1,7 +1,7 @@
-import MapSideBar from '../components/MapSideBar';
-import { MapGLDefault } from '../components/MapGLDefault';
+import MapSideBar from '../components/map/MapSideBar';
+import { MapGLDefault } from '../components/map/MapGLDefault';
 import { AnimatedPage } from '@/animotion/AnimatedPage';
-import { SearchFooter } from '@/features/restaurants';
+import SearchFooter from '../components/SearchFooter';
 
 export const MapPage = () => {
     return (
