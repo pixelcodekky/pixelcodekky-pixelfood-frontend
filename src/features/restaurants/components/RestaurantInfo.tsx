@@ -1,5 +1,5 @@
 import type { Restaurant } from '../types';
-import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
+import { Card, CardContent, CardHeader } from '@/shared/ui/card';
 import {
     CircleChevronDown,
     CircleChevronUp,
@@ -34,22 +34,20 @@ const RestaurantInfo = ({ restaurant }: Props) => {
     return (
         <Card className="shadow-sm">
             <CardHeader>
-                <CardTitle className="text-2xl font-bold tracking-tight md:text-3xl">
-                    <h1 className="flex flex-row items-center gap-2">
-                        {restaurant.restaurantName}
-                        {address && (
-                            <button
-                                type="button"
-                                onClick={toggleMoreInfo}
-                                aria-expanded={isMoreInfoOpen}
-                                aria-label={isMoreInfoOpen ? 'Hide address' : 'Show address'}
-                                className="rounded-full text-primary transition-colors hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                            >
-                                {isMoreInfoOpen ? <CircleChevronUp /> : <CircleChevronDown />}
-                            </button>
-                        )}
-                    </h1>
-                </CardTitle>
+                <h1 className="flex flex-row items-center gap-2 text-2xl font-bold leading-none tracking-tight md:text-3xl">
+                    {restaurant.restaurantName}
+                    {address && (
+                        <button
+                            type="button"
+                            onClick={toggleMoreInfo}
+                            aria-expanded={isMoreInfoOpen}
+                            aria-label={isMoreInfoOpen ? 'Hide address' : 'Show address'}
+                            className="rounded-full text-primary transition-colors hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        >
+                            {isMoreInfoOpen ? <CircleChevronUp /> : <CircleChevronDown />}
+                        </button>
+                    )}
+                </h1>
             </CardHeader>
             <CardContent className="flex flex-col">
                 <Collapsible open={isMoreInfoOpen} onOpenChange={setIsMoreInfoOpen}>

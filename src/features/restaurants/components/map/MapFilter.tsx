@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import CuisineFilter from '../CuisineFilter';
 import { SearchPageSelector, dataSelectedCuisines } from '../../searchSlice';
-import { Dialog, DialogTrigger, DialogContent } from '@/shared/ui/dialog';
+import { Dialog, DialogTrigger, DialogContent, DialogTitle } from '@/shared/ui/dialog';
 import type { SearchState } from '../../types';
 
 import { useDispatch } from 'react-redux';
@@ -26,9 +26,9 @@ export const MapFilter = ({ children }: Props) => {
     return (
         <Dialog>
             <DialogTrigger asChild>{children}</DialogTrigger>
-            <DialogContent className="max-w-[815px] md:min-w-[400px] min-h-[430px] max-h-[860px] bg-muted">
+            <DialogContent className="max-w-[815px] md:min-w-[400px] min-h-[430px] max-h-[860px]">
                 <div className="">
-                    <span className="text-2xl flex flex-row justify-center">Filters</span>
+                    <DialogTitle className="text-xl font-semibold">Filters</DialogTitle>
                     <CuisineFilter
                         selectedCuisines={searchState.selectedCuisines}
                         onChange={setSelectedCuisines}

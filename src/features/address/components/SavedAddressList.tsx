@@ -51,19 +51,21 @@ const SavedAddressList = ({ className, handler, asAbsoluteClass = true }: Props)
                         </li>
                     ) : (getAddress?.length ?? 0) > 0 ? (
                         getAddress?.map((data) => (
-                            <li
-                                key={data._id}
-                                className="flex flex-row p-2 gap-2 min-h-10 border-l-border text-left cursor-pointer hover:bg-primary-soft"
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                    handleSavedAddress(data);
-                                }}
-                            >
-                                <MapPin />
-                                <div className="flex flex-col">
-                                    <span>{data.addressName}</span>
-                                    <span>{data.fullName}</span>
-                                </div>
+                            <li key={data._id}>
+                                <button
+                                    type="button"
+                                    className="flex min-h-10 w-full flex-row gap-2 p-2 text-left transition-colors hover:bg-primary-soft focus-visible:bg-primary-soft focus-visible:outline-none"
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        handleSavedAddress(data);
+                                    }}
+                                >
+                                    <MapPin className="shrink-0 text-primary" aria-hidden />
+                                    <div className="flex flex-col">
+                                        <span>{data.addressName}</span>
+                                        <span>{data.fullName}</span>
+                                    </div>
+                                </button>
                             </li>
                         ))
                     ) : (

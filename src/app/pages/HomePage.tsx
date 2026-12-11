@@ -48,13 +48,13 @@ export const HomePage = () => {
 
     return (
         <>
-            <div className="relative flex flex-col px-4 md:px-20">
+            <div className="relative flex flex-col md:px-20">
                 <div className="-mt-20 flex flex-col gap-4 rounded-lg border bg-card px-4 py-6 text-center shadow-md md:px-12">
                     <h1 className="text-2xl font-bold tracking-tight text-primary md:text-3xl">
                         Restaurant food, delivered.
                     </h1>
                     <SearchBarGeolocation
-                        placeHolder="Street name or postcode"
+                        placeHolder="Postcode or street"
                         SetInputValue={onChange}
                         setGeocodingCollectionState={clearSearch}
                         clearInput={hideSuggestion}

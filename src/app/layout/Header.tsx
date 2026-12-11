@@ -71,7 +71,11 @@ const Header = () => {
                     aria-label="Pixel Food home"
                     className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                    <img src={pixelfootphoto} alt="" className="size-[60px] object-cover" />
+                    <img
+                        src={pixelfootphoto}
+                        alt=""
+                        className="size-[60px] rounded-full object-cover dark:bg-foreground"
+                    />
                 </button>
                 <div className="flex items-center flex-1 justify-center px-4">
                     {renderAddress()}
@@ -89,7 +93,11 @@ const Header = () => {
                     aria-label="Pixel Food home"
                     className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                    <img src={pixelfootphoto} alt="" className="size-[60px] object-cover" />
+                    <img
+                        src={pixelfootphoto}
+                        alt=""
+                        className="size-[60px] rounded-full object-cover dark:bg-foreground"
+                    />
                 </button>
                 <MobileNav />
             </div>

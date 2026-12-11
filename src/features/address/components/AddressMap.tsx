@@ -138,7 +138,7 @@ const AddressMap = ({ customClass, BackButton = true }: Props) => {
                     <div className="flex flex-row items-center">
                         <div className="flex flex-col w-full">
                             <SearchBarGeolocation
-                                placeHolder="enter street name or postcode and select"
+                                placeHolder="Street name or postcode"
                                 SetInputValue={onChange}
                                 setGeocodingCollectionState={handleClearAll}
                                 clearInput={hideSuggestion}
@@ -206,7 +206,8 @@ const AddressMap = ({ customClass, BackButton = true }: Props) => {
                 <div className="flex flex-row w-full mt-5 justify-between">
                     {BackButton && (
                         <Button
-                            className="bg-background text-primary"
+                            variant="outline"
+                            className="text-primary"
                             onClick={(e) => {
                                 e.preventDefault();
                                 navigate('/address_list');

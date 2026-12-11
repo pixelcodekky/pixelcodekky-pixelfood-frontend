@@ -17,16 +17,18 @@ const SearchResultList = ({ className, results, handler }: Props) => {
                 >
                     <ul className="flex flex-col rounded-lg overflow-y-auto transition ease-in-out delay-150">
                         {results.map((data) => (
-                            <li
-                                key={data.key}
-                                className="flex flex-row p-4 gap-2 min-h-10 border-l-border text-left cursor-pointer hover:bg-primary-soft"
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                    handler(data);
-                                }}
-                            >
-                                <MapPin />
-                                {data.full_value}
+                            <li key={data.key}>
+                                <button
+                                    type="button"
+                                    className="flex min-h-10 w-full flex-row gap-2 p-4 text-left transition-colors hover:bg-primary-soft focus-visible:bg-primary-soft focus-visible:outline-none"
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        handler(data);
+                                    }}
+                                >
+                                    <MapPin className="shrink-0 text-primary" aria-hidden />
+                                    {data.full_value}
+                                </button>
                             </li>
                         ))}
                         <li

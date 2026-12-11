@@ -157,7 +157,7 @@ const EditLocationMap = ({ customClass, renderSavedAddresses }: Props) => {
                             <div className="flex flex-row items-center">
                                 <div className="flex flex-col w-full">
                                     <SearchBarGeolocation
-                                        placeHolder="enter street name or postcode and select"
+                                        placeHolder="Street name or postcode"
                                         SetInputValue={onChange}
                                         setGeocodingCollectionState={handleClearAll}
                                         clearInput={hideSuggestion}

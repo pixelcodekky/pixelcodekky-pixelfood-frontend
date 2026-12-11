@@ -20,7 +20,8 @@ const EditLocation = ({ renderSavedAddresses }: Props) => {
                 <h1 className="font-medium text-xl">Change Location</h1>
                 <button
                     onClick={handleClose}
-                    className="p-1 rounded-full hover:bg-accent transition-colors"
+                    type="button"
+                    className="rounded-full p-1 transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     aria-label="Close"
                 >
                     <X size={20} strokeWidth={2} />
