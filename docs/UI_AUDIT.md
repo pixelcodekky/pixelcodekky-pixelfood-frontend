@@ -53,7 +53,29 @@ detail, map page.
 14. Mobile search placeholder truncated ("…postcod").
 15. Hex colours only in map pins (keep); inline `style` only in map components (library needs it).
 
-## Next steps
+## Status (2026-12-11, branch `chore/phase-5-design-system`)
+
+| # | Fix |
+|---|---|
+| 1 | `ImageWithFallback` tile for missing / placeholder (`placehold`, `dummyimage`) / broken images |
+| 2 | Empty cart: empty state, no totals, mobile cart bar hidden, checkout (incl. guest log-in) disabled |
+| 3 | `QuantityButton` 36 px stepper with "Add one X" / "Remove one X" labels; sits under the item text |
+| 4 | Text hero replaces the image banner (which said "Delishvery"); search card fits at 375 px |
+| 5–6 | Token sweep, 45 files; `npm run check:colors` in CI |
+| 7 | Type/spacing scale on home, detail, cards |
+| 8 | One card style (`border shadow-sm`), overlays `shadow-md` |
+| 9 | Detail page uses `SearchLayout`: location pill + change-location overlay |
+| 10 | RestaurantInfo renders immediately; skeleton only for the static map |
+| 11 | Dark mode: tokens, `ThemeToggle`, dark Mapbox style |
+| 12 | Focus rings; list items / chips / pill / logo are real buttons; chip inputs `sr-only` |
+| 13 | Cuisine chips left-aligned |
+| 14 | Placeholder "Postcode or street" |
+| 15 | Map pin hex colours kept (exempt in the guard) |
+
+Not yet verified visually: checkout dialog, profile, addresses, orders, manage-restaurant (need a
+login) — covered by code review + tests only.
+
+## Next steps (original)
 
 1. Plan mode → implement tokens (global.css light+dark, tailwind config, ThemeProvider + toggle),
    then fixes high → medium → low, one commit per group.
