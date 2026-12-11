@@ -59,3 +59,34 @@ describe('parseEnv', () => {
         );
     });
 });
+
+describe('parseEnv edge cases', () => {
+    it('requires the API base URL to be present (it may be empty)', () => {
+        const { VITE_API_BASE_URL: _omit, ...rest } = {
+            VITE_API_BASE_URL: '',
+            VITE_AUTH0_DOMAIN: 'tenant.auth0.com',
+            VITE_AUTH0_CLIENT_ID: 'client',
+            VITE_AUTH0_CALLBACK_URL: 'http://localhost:5173',
+            VITE_AUTH0_AUDIENCE: 'api',
+            VITE_MAPBOX_API_KEY: 'pk.test',
+            VITE_GST_PERCENT: '9',
+        };
+        void _omit;
+        expect(() => parseEnv(rest)).toThrowError(/VITE_API_BASE_URL: Required/);
+    });
+
+    it('rejects a missing GST percent and a non-URL callback', () => {
+        expect(() =>
+            parseEnv({
+                VITE_API_BASE_URL: '',
+                VITE_AUTH0_DOMAIN: 'd',
+                VITE_AUTH0_CLIENT_ID: 'c',
+                VITE_AUTH0_CALLBACK_URL: 'not a url',
+                VITE_AUTH0_AUDIENCE: 'a',
+                VITE_MAPBOX_API_KEY: 'k',
+            }),
+        ).toThrowError(
+            /VITE_AUTH0_CALLBACK_URL: Invalid url[\s\S]*VITE_GST_PERCENT: Expected a number/,
+        );
+    });
+});

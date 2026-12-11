@@ -1,6 +1,9 @@
 // Public API of the location feature (delivery location, geocoding, map view).
 // Other features import only from here.
-export { default as EditLocation } from './components/EditLocation';
+import { lazy } from 'react';
+
+// Pages are lazy so importing this index never pulls page code (or Mapbox) into the caller's chunk.
+export const EditLocation = lazy(() => import('./components/EditLocation'));
 export { default as LocationFromUrl } from './pages/LocationFromUrl';
 
 // Delivery-location picker, reused by the home page and the address form

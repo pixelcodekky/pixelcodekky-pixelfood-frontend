@@ -1,3 +1,5 @@
+import { Suspense } from 'react';
+import LoadingSkeleton from '@/shared/components/LoadingSkeleton';
 import { Footer } from '@/app/layout/Footer';
 import Header from '@/app/layout/Header';
 import { Hero } from '@/app/layout/Hero';
@@ -19,7 +21,9 @@ const SearchLayout = ({ children, showHero = false }: Props) => {
         <div className="flex flex-col min-h-screen">
             <Header />
             {showHero && <Hero />}
-            <div className="flex-1">{children}</div>
+            <div className="flex-1">
+                <Suspense fallback={<LoadingSkeleton />}>{children}</Suspense>
+            </div>
             <Footer />
             {isEditLocation.isEdit && (
                 <div
@@ -30,15 +34,17 @@ const SearchLayout = ({ children, showHero = false }: Props) => {
                         className="flex justify-center pt-24 px-4"
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <EditLocation
-                            renderSavedAddresses={(onSelect) => (
-                                <SavedAddressList
-                                    className="block"
-                                    handler={onSelect}
-                                    asAbsoluteClass={false}
-                                />
-                            )}
-                        />
+                        <Suspense fallback={null}>
+                            <EditLocation
+                                renderSavedAddresses={(onSelect) => (
+                                    <SavedAddressList
+                                        className="block"
+                                        handler={onSelect}
+                                        asAbsoluteClass={false}
+                                    />
+                                )}
+                            />
+                        </Suspense>
                     </div>
                 </div>
             )}

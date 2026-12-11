@@ -2,7 +2,7 @@ import type { RestaurantSearchResponse } from '../types';
 
 import SearchResultCard from './SearchResultCard';
 import PaginationSelector from '@/shared/components/PaginationSelector';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 
 type Props = {
     data: RestaurantSearchResponse;
@@ -27,19 +27,19 @@ const SearchResultGrid = {
 const RestaurantList = ({ data, setPage }: Props) => {
     return (
         <>
-            <motion.section variants={gridSectionVariants} initial="hidden" animate="show">
+            <m.section variants={gridSectionVariants} initial="hidden" animate="show">
                 <div className="flex flex-col min-h-[400px]">
                     <ul className="grid lg:grid-cols-3 md:grid-cols-2 gap-4">
                         {data?.data.map((d) => (
                             <li key={d._id}>
-                                <motion.div variants={SearchResultGrid}>
+                                <m.div variants={SearchResultGrid}>
                                     <SearchResultCard restaurant={d} />
-                                </motion.div>
+                                </m.div>
                             </li>
                         ))}
                     </ul>
                 </div>
-            </motion.section>
+            </m.section>
             {data.pagination.pages > 1 ? (
                 <PaginationSelector
                     page={data?.pagination.page || 0}

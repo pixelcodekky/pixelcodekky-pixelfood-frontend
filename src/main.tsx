@@ -11,6 +11,7 @@ import { Toaster } from '@/shared/ui/sonner';
 import { Provider } from 'react-redux';
 import { store, persistor } from '@/app/store';
 import { PersistGate } from 'redux-persist/integration/react';
+import { MotionProvider } from '@/shared/animation/MotionProvider';
 
 const queryClient = createQueryClient();
 
@@ -21,7 +22,9 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
                 <Router>
                     <QueryClientProvider client={queryClient}>
                         <Auth0ProviderWithNavigate>
-                            <AppRoutes />
+                            <MotionProvider>
+                                <AppRoutes />
+                            </MotionProvider>
                             <Toaster visibleToasts={1} position="bottom-right" richColors />
                             <ReactQueryDevtools initialIsOpen={false} />
                         </Auth0ProviderWithNavigate>

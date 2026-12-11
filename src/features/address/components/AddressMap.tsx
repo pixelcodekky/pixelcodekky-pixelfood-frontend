@@ -11,6 +11,7 @@ import {
 import { Locate, Search } from 'lucide-react';
 import type { SearchResultType } from '@/features/location';
 
+import 'mapbox-gl/dist/mapbox-gl.css';
 import Map, { Marker, ViewStateChangeEvent, MapRef } from 'react-map-gl';
 import { useDispatch } from 'react-redux';
 import { useAppSelector } from '@/app/hooks';

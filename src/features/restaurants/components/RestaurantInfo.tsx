@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { useGetcodingStaticMap } from '@/features/location';
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Collapsible, CollapsibleContent } from '@/shared/ui/collapsible';
 import { AccordionAnimation } from '@/shared/animation/AnimatedPage';
 import { Skeleton } from '@/shared/ui/skeleton';
@@ -90,7 +90,7 @@ const RestaurantInfo = ({ restaurant }: Props) => {
                                     </div>
                                     <div className="flex flex-col w-full items-center">
                                         {staticMap && (
-                                            <motion.img
+                                            <m.img
                                                 src={staticMap}
                                                 className="rounded-md shadow-md"
                                                 initial={{ opacity: 0, scale: 0.95 }}

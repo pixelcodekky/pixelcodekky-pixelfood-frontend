@@ -1,20 +1,5 @@
-import { z } from 'zod';
-
-const EnvSchema = z.object({
-    // Empty string = same origin. Trailing slash is stripped.
-    VITE_API_BASE_URL: z.string().transform((value) => value.replace(/\/+$/, '')),
-    VITE_AUTH0_DOMAIN: z.string().min(1),
-    VITE_AUTH0_CLIENT_ID: z.string().min(1),
-    VITE_AUTH0_CALLBACK_URL: z.string().url(),
-    VITE_AUTH0_AUDIENCE: z.string().min(1),
-    VITE_MAPBOX_API_KEY: z.string().min(1),
-    VITE_GST_PERCENT: z.coerce.number().min(0).max(100),
-    // City segment of the restaurant search endpoint
-    VITE_SEARCH_CITY: z
-        .string()
-        .optional()
-        .transform((value) => value?.trim() || 'Singapore'),
-});
+// Hand-written (not zod) on purpose: this module runs at startup, and keeping zod out of it keeps
+// ~54 KB of zod out of the main bundle (zod still validates forms, which load lazily).
 
 export type Env = {
     apiBaseUrl: string;
@@ -24,27 +9,65 @@ export type Env = {
     searchCity: string;
 };
 
-/** Validates raw `import.meta.env`-like values; throws one error listing every invalid var. */
-export const parseEnv = (raw: Record<string, unknown>): Env => {
-    const result = EnvSchema.safeParse(raw);
-    if (!result.success) {
-        const problems = result.error.issues
-            .map((issue) => `  - ${issue.path.join('.')}: ${issue.message}`)
-            .join('\n');
-        throw new Error(`Invalid environment configuration (see .env.example):\n${problems}`);
+type Raw = Record<string, unknown>;
+
+const isUrl = (value: string) => {
+    try {
+        new URL(value);
+        return true;
+    } catch {
+        return false;
     }
-    const e = result.data;
+};
+
+/** Validates raw `import.meta.env`-like values; throws one error listing every invalid var. */
+export const parseEnv = (raw: Raw): Env => {
+    const problems: string[] = [];
+    const str = (key: string, { required = true, url = false } = {}): string => {
+        const value = raw[key];
+        if (typeof value !== 'string') {
+            problems.push(`${key}: Required`);
+            return '';
+        }
+        if (required && value.length === 0) problems.push(`${key}: Required`);
+        else if (url && !isUrl(value)) problems.push(`${key}: Invalid url`);
+        return value;
+    };
+
+    // Empty string = same origin. Trailing slash is stripped.
+    const apiBaseUrl = str('VITE_API_BASE_URL', { required: false }).replace(/\/+$/, '');
+    const domain = str('VITE_AUTH0_DOMAIN');
+    const clientId = str('VITE_AUTH0_CLIENT_ID');
+    const callbackUrl = str('VITE_AUTH0_CALLBACK_URL', { url: true });
+    const audience = str('VITE_AUTH0_AUDIENCE');
+    const mapboxToken = str('VITE_MAPBOX_API_KEY');
+
+    const gstPercent = Number(raw.VITE_GST_PERCENT);
+    if (
+        raw.VITE_GST_PERCENT === undefined ||
+        raw.VITE_GST_PERCENT === '' ||
+        Number.isNaN(gstPercent)
+    ) {
+        problems.push('VITE_GST_PERCENT: Expected a number');
+    } else if (gstPercent < 0 || gstPercent > 100) {
+        problems.push('VITE_GST_PERCENT: Must be between 0 and 100');
+    }
+
+    // City segment of the restaurant search endpoint (optional, blank-safe)
+    const city = raw.VITE_SEARCH_CITY;
+    const searchCity = (typeof city === 'string' && city.trim()) || 'Singapore';
+
+    if (problems.length > 0) {
+        throw new Error(
+            `Invalid environment configuration (see .env.example):\n${problems.map((p) => `  - ${p}`).join('\n')}`,
+        );
+    }
     return {
-        apiBaseUrl: e.VITE_API_BASE_URL,
-        auth0: {
-            domain: e.VITE_AUTH0_DOMAIN,
-            clientId: e.VITE_AUTH0_CLIENT_ID,
-            callbackUrl: e.VITE_AUTH0_CALLBACK_URL,
-            audience: e.VITE_AUTH0_AUDIENCE,
-        },
-        mapboxToken: e.VITE_MAPBOX_API_KEY,
-        gstPercent: e.VITE_GST_PERCENT,
-        searchCity: e.VITE_SEARCH_CITY,
+        apiBaseUrl,
+        auth0: { domain, clientId, callbackUrl, audience },
+        mapboxToken,
+        gstPercent,
+        searchCity,
     };
 };
 

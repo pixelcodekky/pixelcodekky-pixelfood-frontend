@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { env } from '@/shared/config/env';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import 'mapbox-gl/dist/mapbox-gl.css';
 import Map, { Marker, ViewStateChangeEvent, MapRef } from 'react-map-gl';
 import SearchBarGeolocation from './SearchBarGeolocation';
 import { Button } from '@/shared/ui/button';
