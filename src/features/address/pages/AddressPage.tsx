@@ -67,22 +67,10 @@ const AddressPage = () => {
         load();
     }, [Id, getAddress, getLoading]);
 
+    // Saved: back to the list (the mutation already invalidated the address queries, and the
+    // success toast lives in the app-level Toaster, so there's nothing to wait for).
     useEffect(() => {
-        const load = async () => {
-            if (addSuccess || updateSuccess) {
-                await new Promise((d) => setTimeout(d, 600));
-                navigate(
-                    {
-                        pathname: '/address_list',
-                    },
-                    {
-                        state: { reFetch: true },
-                    },
-                );
-            }
-        };
-
-        load();
+        if (addSuccess || updateSuccess) navigate('/address_list');
     }, [addSuccess, updateSuccess, navigate]);
 
     const RenderLoading = () => {

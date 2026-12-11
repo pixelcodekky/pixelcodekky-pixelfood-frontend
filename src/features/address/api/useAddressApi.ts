@@ -1,12 +1,19 @@
 import { useAuth0 } from '@auth0/auth0-react';
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { useAuthedApi } from '@/shared/api';
 import { UserAddress } from '@/types';
 import { addressKeys } from './queryKeys';
 
+/** Any address change makes every cached address list/detail stale. */
+const useInvalidateAddresses = () => {
+    const queryClient = useQueryClient();
+    return () => queryClient.invalidateQueries({ queryKey: addressKeys.all });
+};
+
 export const useCreateAddress = () => {
     const api = useAuthedApi();
+    const invalidate = useInvalidateAddresses();
 
     const {
         isPending,
@@ -17,6 +24,7 @@ export const useCreateAddress = () => {
             api<UserAddress>('/api/my/address', { method: 'POST', body: address }),
         onSuccess: () => {
             toast.success('New address has been added');
+            return invalidate();
         },
         onError: () => {
             toast.error('Error creating address');
@@ -28,6 +36,7 @@ export const useCreateAddress = () => {
 
 export const useUpdateAddress = () => {
     const api = useAuthedApi();
+    const invalidate = useInvalidateAddresses();
 
     const {
         isPending,
@@ -38,6 +47,7 @@ export const useUpdateAddress = () => {
             api<UserAddress>('/api/my/address', { method: 'PUT', body: address }),
         onSuccess: () => {
             toast.success('Address has been updated');
+            return invalidate();
         },
         onError: () => {
             toast.error('Error updating address');
@@ -56,7 +66,6 @@ export const useGetUserAddress = (Id = '') => {
         isError,
         isLoading,
         data: getAddress,
-        refetch,
     } = useQuery({
         queryKey: Id ? addressKeys.detail(Id) : addressKeys.list(),
         queryFn: ({ signal }) =>
@@ -65,14 +74,16 @@ export const useGetUserAddress = (Id = '') => {
         meta: { errorMessage: 'Error getting address' },
     });
 
-    return { isLoading, isError, getAddress, refetch };
+    return { isLoading, isError, getAddress };
 };
 
 export const useRemoveAddress = () => {
     const api = useAuthedApi();
+    const invalidate = useInvalidateAddresses();
 
     const { isPending, mutate: removeUserAddress } = useMutation({
         mutationFn: (Id: string) => api<void>(`/api/my/address/${Id}`, { method: 'DELETE' }),
+        onSuccess: () => invalidate(),
         onError: () => {
             toast.error('Error removing address');
         },

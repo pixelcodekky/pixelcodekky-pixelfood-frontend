@@ -5,14 +5,9 @@ import { Link, useNavigate } from 'react-router-dom';
 
 const AddressListPage = () => {
     const navigate = useNavigate();
-    const { getAddress, isLoading: getLoading, refetch: refetchAddress } = useGetUserAddress();
+    const { getAddress, isLoading: getLoading } = useGetUserAddress();
+    // The mutation invalidates the address queries, so the list refreshes after the delete.
     const { removeUserAddress } = useRemoveAddress();
-
-    // `removeUserAddress` is react-query's `mutate` (returns void), so refetch in onSuccess
-    // to run only after the delete has completed.
-    const handleRemove = (Id: string) => {
-        removeUserAddress(Id, { onSuccess: () => refetchAddress() });
-    };
 
     return (
         <>
@@ -45,20 +40,19 @@ const AddressListPage = () => {
                             <div className={`flex flex-row justify-between`}>
                                 <label>{data.addressName}</label>
                                 <div className="flex flex-row gap-2">
-                                    <span>
-                                        <Trash
-                                            className="text-red-500 hover:text-red-600 cursor-pointer"
-                                            onClick={() => {
-                                                //e.stopPropagation();
-                                                handleRemove(data._id);
-                                            }}
-                                        />
-                                    </span>
-                                    <span>
-                                        <Link to={`/address/${data._id}`}>
-                                            <Edit className="cursor-pointer hover:text-green-500" />
-                                        </Link>
-                                    </span>
+                                    <button
+                                        type="button"
+                                        aria-label={`Remove ${data.addressName}`}
+                                        onClick={() => removeUserAddress(data._id)}
+                                    >
+                                        <Trash className="text-red-500 hover:text-red-600 cursor-pointer" />
+                                    </button>
+                                    <Link
+                                        to={`/address/${data._id}`}
+                                        aria-label={`Edit ${data.addressName}`}
+                                    >
+                                        <Edit className="cursor-pointer hover:text-green-500" />
+                                    </Link>
                                 </div>
                             </div>
                             <div className={`flex flex-col text-gray-500`}>

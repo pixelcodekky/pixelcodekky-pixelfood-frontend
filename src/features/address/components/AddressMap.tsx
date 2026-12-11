@@ -10,7 +10,6 @@ import {
 } from '@/features/location';
 import { Locate, Search } from 'lucide-react';
 import { SearchResultType } from '@/types';
-import { generateuuid } from '@/common';
 import Map, { Marker, ViewStateChangeEvent, MapRef } from 'react-map-gl';
 import { useDispatch } from 'react-redux';
 import { useAppSelector } from '@/statemgmt/hooks';
@@ -122,12 +121,7 @@ const AddressMap = ({ customClass, BackButton = true }: Props) => {
     const RenderMarker = () => {
         if (locateMeCoord.lat === 0 && locateMeCoord.lng === 0) return null;
         return (
-            <Marker
-                key={generateuuid()}
-                latitude={locateMeCoord.lat}
-                longitude={locateMeCoord.lng}
-                anchor="bottom"
-            >
+            <Marker latitude={locateMeCoord.lat} longitude={locateMeCoord.lng} anchor="bottom">
                 <CurrentPin className="animate-bounce" />
             </Marker>
         );
