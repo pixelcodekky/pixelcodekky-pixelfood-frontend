@@ -1,4 +1,4 @@
-import landingImage from '@/assets/landing.png';
+import landingImage from '@/assets/landing.webp';
 import appDownloadImage from '@/assets/appDownload.png';
 import { useNavigate } from 'react-router-dom';
 import { AspectRatio } from '@/shared/ui/aspect-ratio';
