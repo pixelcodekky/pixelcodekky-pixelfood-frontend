@@ -1,14 +1,21 @@
 /* The sidepanel menu */
 .sidepanel {
-    height: 100%; /* Specify a height */
-    width: 0; /* 0 width - change this with JavaScript */
-    z-index: 8; /* Stay on top */
+    height: 100%;
+    /* Specify a height */
+    width: 0;
+    /* 0 width - change this with JavaScript */
+    z-index: 8;
+    /* Stay on top */
     top: 0;
     left: -350px;
-    background-color: #f1f1f1; /* Black*/
-    overflow-x: hidden; /* Disable horizontal scroll */
-    padding-top: 30px; /* Place content 60px from the top */
-    transition: 0.3s; /* 0.5 second transition effect to slide in the sidepanel */
+    background-color: #f1f1f1;
+    /* Black*/
+    overflow-x: hidden;
+    /* Disable horizontal scroll */
+    padding-top: 30px;
+    /* Place content 60px from the top */
+    transition: 0.3s;
+    /* 0.5 second transition effect to slide in the sidepanel */
     transition: all 0.3s ease-in-out;
 }
 
@@ -127,4 +134,16 @@
 
 .closebtn:hover {
     color: #1d8a31;
+}
+
+.pixelfood-map-popup .mapboxgl-popup-content {
+    padding: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+/* Optional: match the popup tip color to the card background */
+.pixelfood-map-popup .mapboxgl-popup-tip {
+    border-top-color: #ffffff;
 }

@@ -18,7 +18,7 @@ const MenuItem = ({ menuItem, addquantity, minusquantity, currentQty }: Props) =
                 {formatSGD(menuItem.price)}
             </span>
             <QuantityButton
-                className="mt-auto self-start pt-3"
+                className="mt-auto self-start"
                 itemName={menuItem.name}
                 addquantity={addquantity}
                 minusquantity={minusquantity}

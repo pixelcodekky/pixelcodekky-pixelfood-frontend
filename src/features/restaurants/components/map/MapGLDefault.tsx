@@ -116,6 +116,9 @@ export const MapGLDefault = () => {
                 anchor="bottom"
                 onClose={() => setPopupInfo({ isOpen: false })}
                 closeButton={false}
+                className="pixelfood-map-popup"
+                maxWidth="None"
+                offset={18}
             >
                 <SearchResultCard restaurant={popupInfo.data ?? EMPTY_RESTAURANT} isPopup={false} />
             </Popup>

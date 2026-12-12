@@ -22,7 +22,7 @@ export const QuantityButton = ({
     <div
         className={cn(
             'inline-flex items-center gap-1 rounded-full',
-            qty > 0 && 'border bg-card p-0.5 shadow-sm',
+            qty > 0 && 'border bg-card shadow-sm',
             className,
         )}
     >

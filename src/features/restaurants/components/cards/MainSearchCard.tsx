@@ -14,7 +14,7 @@ const MainSearchCard = ({ restaurant }: Props) => {
     const RenderCrusines = () => {
         return (
             <>
-                <div className="flex flex-start gap-2">
+                <div className="flex flex-start gap-1 flex-wrap text-xs">
                     {restaurant.cuisines.slice(0, 2).map((d) => (
                         <Badge variant="secondary" key={d}>
                             {d}
@@ -27,7 +27,7 @@ const MainSearchCard = ({ restaurant }: Props) => {
 
     return (
         <>
-            <div className="min-w-48 overflow-hidden rounded-lg border bg-card shadow-sm transition-shadow hover:shadow-md">
+            <div className="min-w-48 overflow-hidden border bg-card shadow-sm transition-shadow hover:shadow-md">
                 <div className="flex flex-col">
                     <div className="relative flex h-[90px]">
                         <ImageWithFallback
